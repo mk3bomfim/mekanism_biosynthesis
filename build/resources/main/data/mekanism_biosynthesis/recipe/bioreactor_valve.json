@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "mekanism_biosynthesis:alloy_biocarbon"
+    },
+    "C": {
+      "item": "mekanism_biosynthesis:bioreactor_casing"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "R": {
+      "tag": "c:circuits/basic"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "RHR",
+    "ACA"
+  ],
+  "result": {
+    "count": 2,
+    "id": "mekanism_biosynthesis:bioreactor_valve"
+  }
+}

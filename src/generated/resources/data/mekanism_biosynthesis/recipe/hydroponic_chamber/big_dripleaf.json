@@ -1,0 +1,13 @@
+{
+  "type": "mekanism_biosynthesis:hydroponic_chamber",
+  "min_tier": "elite",
+  "outputs": [
+    {
+      "count": 2,
+      "id": "minecraft:big_dripleaf"
+    }
+  ],
+  "seed": {
+    "item": "minecraft:big_dripleaf"
+  }
+}

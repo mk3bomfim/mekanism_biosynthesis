@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:metallurgic_infusing",
+  "chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism_biosynthesis:biochar"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:ingots/steel"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:alloy_biocarbon"
+  },
+  "per_tick_usage": false
+}

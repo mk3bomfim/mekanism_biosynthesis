@@ -1,0 +1,20 @@
+{
+  "type": "mekanism_biosynthesis:pyrolytic_retort",
+  "chemical_output": {
+    "amount": 200,
+    "id": "mekanism_biosynthesis:syngas"
+  },
+  "fluid_output": {
+    "amount": 100,
+    "id": "mekanism_biosynthesis:wood_vinegar"
+  },
+  "input": {
+    "item": "minecraft:wheat"
+  },
+  "input_count": 2,
+  "item_output": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:activated_biochar"
+  },
+  "ticks": 160
+}

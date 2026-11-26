@@ -1,0 +1,21 @@
+{
+  "type": "mekanism:reaction",
+  "chemical_input": {
+    "amount": 200,
+    "chemical": "mekanism_biosynthesis:ammonia"
+  },
+  "duration": 80,
+  "energy_required": 800,
+  "fluid_input": {
+    "amount": 250,
+    "tag": "minecraft:water"
+  },
+  "item_input": {
+    "count": 1,
+    "item": "minecraft:bone_meal"
+  },
+  "item_output": {
+    "count": 4,
+    "id": "mekanism_biosynthesis:humic_compost"
+  }
+}

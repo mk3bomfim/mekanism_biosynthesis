@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "mekanism_biosynthesis:block/black_dirt",
+    "top": "mekanism_biosynthesis:block/black_dirt_top"
+  }
+}

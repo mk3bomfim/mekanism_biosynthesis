@@ -1,0 +1,20 @@
+{
+  "type": "mekanism_biosynthesis:pyrolytic_retort",
+  "chemical_output": {
+    "amount": 300,
+    "id": "mekanism_biosynthesis:syngas"
+  },
+  "fluid_output": {
+    "amount": 150,
+    "id": "mekanism_biosynthesis:wood_vinegar"
+  },
+  "input": {
+    "item": "minecraft:bamboo"
+  },
+  "input_count": 4,
+  "item_output": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:activated_biochar"
+  },
+  "ticks": 180
+}

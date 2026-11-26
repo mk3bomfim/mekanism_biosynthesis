@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:evaporating",
+  "input": {
+    "amount": 200,
+    "fluid": "mekanism_biosynthesis:wood_vinegar"
+  },
+  "output": {
+    "amount": 100,
+    "id": "mekanism_biosynthesis:liquid_npk"
+  }
+}

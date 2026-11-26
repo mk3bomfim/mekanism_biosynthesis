@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "mekanism_biosynthesis:activated_biochar"
+    },
+    "F": {
+      "item": "mekanism_biosynthesis:mycelial_fiber"
+    },
+    "I": {
+      "item": "minecraft:iron_bars"
+    },
+    "V": {
+      "item": "mekanism_biosynthesis:bioreactor_valve"
+    }
+  },
+  "pattern": [
+    "FBF",
+    "IVI",
+    "FBF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:bioreactor_intake_valve"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "mekanism_biosynthesis:hydroponic_chamber",
+  "min_tier": "ultimate",
+  "outputs": [
+    {
+      "count": 1,
+      "id": "minecraft:pitcher_plant"
+    }
+  ],
+  "seed": {
+    "item": "minecraft:pitcher_pod"
+  }
+}

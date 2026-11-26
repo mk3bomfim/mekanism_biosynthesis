@@ -1,0 +1,12 @@
+{
+  "type": "mekanism_biosynthesis:hydroponic_chamber",
+  "outputs": [
+    {
+      "count": 2,
+      "id": "minecraft:red_mushroom"
+    }
+  ],
+  "seed": {
+    "item": "minecraft:red_mushroom"
+  }
+}

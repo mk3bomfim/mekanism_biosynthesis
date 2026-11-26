@@ -1,0 +1,88 @@
+#Machine Energy Costs (FE/t) & Capacities (FE)
+[energy]
+	#Base FE/t consumed by the Pyrolytic Retort.
+	# Default: 60
+	# Range: 1 ~ 100000
+	pyrolyticRetortFePerTick = 60
+	#Base FE/t consumed by the Microbial Fermenter.
+	# Default: 40
+	# Range: 1 ~ 100000
+	microbialFermenterFePerTick = 40
+	#Base FE/t consumed by the Hydroponic Growth Chamber.
+	# Default: 80
+	# Range: 1 ~ 100000
+	hydroponicChamberFePerTick = 80
+	#Base FE/t consumed by the Atmospheric Nitrogen Fixer.
+	# Default: 250
+	# Range: 1 ~ 100000
+	nitrogenFixerFePerTick = 250
+	#FE/t consumed by the Myco-Bioreactor in Mode A (Bio-Synthesis).
+	# Default: 400
+	# Range: 1 ~ 1000000
+	bioreactorModeAFePerTick = 400
+	#FE/t consumed by the Myco-Bioreactor in Mode B (Myco-Remediation).
+	# Default: 800
+	# Range: 1 ~ 1000000
+	bioreactorModeBFePerTick = 800
+	#Internal energy capacity of the Pyrolytic Retort in FE.
+	# Default: 40000
+	# Range: 1000 ~ 10000000
+	pyrolyticRetortEnergyCapacity = 40000
+	#Internal energy capacity of the Microbial Fermenter in FE.
+	# Default: 24000
+	# Range: 1000 ~ 10000000
+	microbialFermenterEnergyCapacity = 24000
+	#Internal energy capacity of the Hydroponic Growth Chamber in FE.
+	# Default: 64000
+	# Range: 1000 ~ 10000000
+	hydroponicChamberEnergyCapacity = 64000
+	#Internal energy capacity of the Atmospheric Nitrogen Fixer in FE.
+	# Default: 120000
+	# Range: 1000 ~ 10000000
+	nitrogenFixerEnergyCapacity = 120000
+
+#Fuels & Syngas Burn Values
+[fuels]
+	#Ticks per mB of Syngas burned in a Gas-Burning Generator (burn rate = 2 mB/t at default).
+	# Default: 1
+	# Range: 1 ~ 200
+	syngasBurnTicks = 1
+	#Energy density of Syngas in FE/mB.
+	# Default: 120
+	# Range: 1 ~ 1000000
+	syngasEnergyDensity = 120
+	#Furnace burn time in ticks for Activated Biochar.
+	# Default: 3200
+	# Range: 1 ~ 200000
+	activatedBiocharBurnTicks = 3200
+
+#Hydroponic Growth Chamber Options
+[hydroponics]
+	#Allow Ultimate Spectrum Grow Bulb to cultivate modded resource crops.
+	allowModdedCrops = true
+	#Explicitly whitelisted crop/seed item IDs (e.g. 'minecraft:wheat_seeds').
+	cropWhitelist = []
+	#Blacklisted crop/seed item IDs disallowed in the Hydroponic Growth Chamber.
+	cropBlacklist = []
+
+#Portable Equipment
+[equipment]
+	#Internal energy capacity of the Botanical Scanner in FE.
+	# Default: 50000
+	# Range: 1000 ~ 10000000
+	botanicalScannerCapacity = 50000
+	#Energy consumed per Botanical Scanner scan in FE.
+	# Default: 100
+	# Range: 0 ~ 50000
+	botanicalScannerCostPerUse = 100
+	#Fluid capacity of the Nutrient Paste Capsule in mB.
+	# Default: 8000
+	# Range: 1000 ~ 128000
+	nutrientCapsuleCapacity = 8000
+
+#Black Dirt Living Soil
+[black_dirt]
+	#Random-tick growth multiplier applied to crops planted on Black Dirt.
+	# Default: 3
+	# Range: 1 ~ 16
+	tickMultiplier = 3

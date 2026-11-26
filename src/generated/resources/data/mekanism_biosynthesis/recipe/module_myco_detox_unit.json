@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "mekanism_biosynthesis:alloy_biocarbon"
+    },
+    "C": {
+      "tag": "c:circuits/ultimate"
+    },
+    "F": {
+      "item": "mekanism_biosynthesis:mycelial_fiber"
+    },
+    "M": {
+      "item": "mekanism:module_base"
+    },
+    "N": {
+      "item": "mekanism_biosynthesis:microbial_inoculant_bucket"
+    },
+    "U": {
+      "tag": "mekanism:alloys/atomic"
+    }
+  },
+  "pattern": [
+    "FNF",
+    "AMA",
+    "CUC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:module_myco_detox_unit"
+  }
+}

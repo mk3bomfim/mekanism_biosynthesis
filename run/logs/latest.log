@@ -1,0 +1,51 @@
+[26nov.2026 04:27:36.369] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgedatadev, --assetIndex, 17, --assetsDir, C:\\Users\\amadeus\\.gradle\\caches\\neoformruntime\\assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.262, --fml.neoFormVersion, 20240808.144430, --mod, mekanism_biosynthesis, --all, --output, C:\\Users\\amadeus\\Documents\\Mods_e_Jogos\\mekanism_biosynthesis\\src\\generated\\resources, --existing, C:\\Users\\amadeus\\Documents\\Mods_e_Jogos\\mekanism_biosynthesis\\src\\main\\resources]
+[26nov.2026 04:27:36.380] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Microsoft OpenJDK 64-Bit Server VM 21.0.7+6-LTS
+[26nov.2026 04:27:36.385] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.7 by Microsoft; OS Windows 10 arch amd64 version 10.0
+[26nov.2026 04:27:36.662] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgedatadev
+[26nov.2026 04:27:36.804] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/amadeus/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23138!/ Service=ModLauncher Env=CLIENT
+[26nov.2026 04:27:37.868] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[26nov.2026 04:27:37.876] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Just Enough Items 19.76.1.481 (jei)
+		Just Enough Mekanism Multiblocks 7.21 (jei_mekanism_multiblocks)
+		Mekanism 10.7.19 (mekanism)
+		Mekanism: Bio-Synthesis 1.21.1-1.0.0 (mekanism_biosynthesis)
+		Mekanism: Generators 10.7.19 (mekanismgenerators)
+		MezzConfig 0.7.1 (mezz_config)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.262 (neoforge)
+[26nov.2026 04:27:41.049] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[26nov.2026 04:27:41.097] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgedatadev' with arguments [--gameDir, ., --assetsDir, C:\Users\amadeus\.gradle\caches\neoformruntime\assets, --assetIndex, 17, --mod, mekanism_biosynthesis, --all, --output, C:\\Users\\amadeus\\Documents\\Mods_e_Jogos\\mekanism_biosynthesis\\src\\generated\\resources, --existing, C:\\Users\\amadeus\\Documents\\Mods_e_Jogos\\mekanism_biosynthesis\\src\\main\\resources]
+[26nov.2026 04:27:41.819] [main/WARN] [mixin/]: Error loading class: dev/emi/emi/jemi/JemiPlugin (java.lang.ClassNotFoundException: dev.emi.emi.jemi.JemiPlugin)
+[26nov.2026 04:27:41.821] [main/WARN] [mixin/]: @Mixin target dev.emi.emi.jemi.JemiPlugin was not found jei_mekanism_multiblocks.mixin.client.json:emi.JemiPluginMixin from mod jei_mekanism_multiblocks
+[26nov.2026 04:27:42.274] [main/INFO] [net.neoforged.neoforge.data.loading.DatagenModLoader/]: Initializing Data Gatherer for mods [mekanism_biosynthesis]
+[26nov.2026 04:27:42.296] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[26nov.2026 04:27:54.815] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.262, for MC 1.21.1
+[26nov.2026 04:27:55.768] [modloading-worker-0/INFO] [mezz.jei.library.load.PluginCaller/]: Sending ConfigManager...
+[26nov.2026 04:27:55.777] [modloading-worker-0/INFO] [mezz.jei.library.load.PluginCaller/]: Sending ConfigManager took 7.100 milliseconds
+[26nov.2026 04:28:00.325] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/amadeus/Documents/Mods_e_Jogos/mekanism_biosynthesis/build/moddev/artifacts/neoforge-21.1.262.jar%23189!/assets/.mcassetsroot' uses unexpected schema
+[26nov.2026 04:28:00.325] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/amadeus/Documents/Mods_e_Jogos/mekanism_biosynthesis/build/moddev/artifacts/neoforge-21.1.262.jar%23189!/data/.mcassetsroot' uses unexpected schema
+[26nov.2026 04:28:00.785] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Languages: en_us for mod: mekanism_biosynthesis
+[26nov.2026 04:28:00.798] [main/INFO] [net.minecraft.data.DataGenerator/]: Languages: en_us for mod: mekanism_biosynthesis finished after 11 ms
+[26nov.2026 04:28:00.798] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Block States: mekanism_biosynthesis
+[26nov.2026 04:28:00.926] [main/INFO] [net.minecraft.data.DataGenerator/]: Block States: mekanism_biosynthesis finished after 127 ms
+[26nov.2026 04:28:00.926] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Item Models: mekanism_biosynthesis
+[26nov.2026 04:28:00.940] [main/INFO] [net.minecraft.data.DataGenerator/]: Item Models: mekanism_biosynthesis finished after 13 ms
+[26nov.2026 04:28:00.941] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Loot Tables
+[26nov.2026 04:28:00.981] [main/INFO] [net.minecraft.data.DataGenerator/]: Loot Tables finished after 40 ms
+[26nov.2026 04:28:00.982] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Tags for minecraft:block mod id mekanism_biosynthesis
+[26nov.2026 04:28:00.996] [main/INFO] [net.minecraft.data.DataGenerator/]: Tags for minecraft:block mod id mekanism_biosynthesis finished after 14 ms
+[26nov.2026 04:28:00.996] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Tags for minecraft:item mod id mekanism_biosynthesis
+[26nov.2026 04:28:00.999] [main/INFO] [net.minecraft.data.DataGenerator/]: Tags for minecraft:item mod id mekanism_biosynthesis finished after 2 ms
+[26nov.2026 04:28:01.000] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Tags for minecraft:fluid mod id mekanism_biosynthesis
+[26nov.2026 04:28:01.001] [main/INFO] [net.minecraft.data.DataGenerator/]: Tags for minecraft:fluid mod id mekanism_biosynthesis finished after 1 ms
+[26nov.2026 04:28:01.003] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Tags for mekanism:chemical mod id mekanism_biosynthesis
+[26nov.2026 04:28:01.007] [main/INFO] [net.minecraft.data.DataGenerator/]: Tags for mekanism:chemical mod id mekanism_biosynthesis finished after 3 ms
+[26nov.2026 04:28:01.007] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Data Maps
+[26nov.2026 04:28:01.025] [main/INFO] [net.minecraft.data.DataGenerator/]: Data Maps finished after 16 ms
+[26nov.2026 04:28:01.025] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Recipes
+[26nov.2026 04:28:01.161] [main/INFO] [net.minecraft.data.DataGenerator/]: Recipes finished after 136 ms
+[26nov.2026 04:28:01.162] [main/INFO] [net.minecraft.data.DataGenerator/]: All providers took: 377 ms
+[26nov.2026 04:28:01.183] [main/INFO] [net.minecraft.data.HashCache/]: Caching: total files: 166, old count: 166, new count: 167, removed stale: 0, written: 0

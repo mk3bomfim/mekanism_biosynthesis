@@ -1,0 +1,16 @@
+{
+  "type": "mekanism_biosynthesis:hydroponic_chamber",
+  "outputs": [
+    {
+      "count": 2,
+      "id": "minecraft:beetroot"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:beetroot_seeds"
+    }
+  ],
+  "seed": {
+    "item": "minecraft:beetroot_seeds"
+  }
+}

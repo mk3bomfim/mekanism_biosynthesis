@@ -1,0 +1,8 @@
+{
+  "values": {
+    "mekanism_biosynthesis:syngas": {
+      "burn_time": 1,
+      "energy": 300
+    }
+  }
+}

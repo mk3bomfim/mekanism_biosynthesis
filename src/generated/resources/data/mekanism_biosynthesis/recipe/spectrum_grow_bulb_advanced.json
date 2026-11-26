@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "mekanism_biosynthesis:spectrum_grow_bulb_basic"
+    },
+    "C": {
+      "tag": "c:circuits/advanced"
+    },
+    "I": {
+      "tag": "mekanism:alloys/infused"
+    },
+    "W": {
+      "item": "minecraft:nether_wart"
+    }
+  },
+  "pattern": [
+    "IWI",
+    "CBC",
+    "IWI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:spectrum_grow_bulb_advanced"
+  }
+}

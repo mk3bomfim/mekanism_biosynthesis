@@ -1,0 +1,33 @@
+{
+  "bioreactor.form": {
+    "subtitle": "subtitle.mekanism_biosynthesis.bioreactor.form",
+    "sounds": [
+      { "name": "minecraft:block/beacon/activate", "volume": 0.85, "pitch": 0.78 },
+      { "name": "minecraft:block/piston/in", "volume": 0.65, "pitch": 0.65 }
+    ]
+  },
+  "bioreactor.loop.synthesis": {
+    "subtitle": "subtitle.mekanism_biosynthesis.bioreactor.synthesis",
+    "sounds": [
+      { "name": "minecraft:block/beacon/ambient", "volume": 0.55, "pitch": 0.72, "stream": false }
+    ]
+  },
+  "bioreactor.loop.remediation": {
+    "subtitle": "subtitle.mekanism_biosynthesis.bioreactor.remediation",
+    "sounds": [
+      { "name": "minecraft:block/conduit/ambient", "volume": 0.60, "pitch": 0.85, "stream": false }
+    ]
+  },
+  "bioreactor.mode_switch": {
+    "subtitle": "subtitle.mekanism_biosynthesis.bioreactor.mode_switch",
+    "sounds": [
+      { "name": "minecraft:block/copper_bulb/turn_on", "volume": 0.80, "pitch": 1.10 }
+    ]
+  },
+  "bioreactor.batch_complete": {
+    "subtitle": "subtitle.mekanism_biosynthesis.bioreactor.batch_complete",
+    "sounds": [
+      { "name": "minecraft:block/bubble_column/upwards_inside", "volume": 0.60, "pitch": 1.25 }
+    ]
+  }
+}

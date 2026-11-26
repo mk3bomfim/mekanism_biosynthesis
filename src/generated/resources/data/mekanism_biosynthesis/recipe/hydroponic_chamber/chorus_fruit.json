@@ -1,0 +1,13 @@
+{
+  "type": "mekanism_biosynthesis:hydroponic_chamber",
+  "min_tier": "ultimate",
+  "outputs": [
+    {
+      "count": 2,
+      "id": "minecraft:chorus_fruit"
+    }
+  ],
+  "seed": {
+    "item": "minecraft:chorus_fruit"
+  }
+}

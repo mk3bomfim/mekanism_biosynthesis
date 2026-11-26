@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mekanism_biosynthesis:block/bioreactor_intake_valve"
+    }
+  }
+}

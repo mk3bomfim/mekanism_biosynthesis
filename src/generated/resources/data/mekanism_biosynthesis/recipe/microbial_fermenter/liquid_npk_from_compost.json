@@ -1,0 +1,24 @@
+{
+  "type": "mekanism_biosynthesis:microbial_fermenter",
+  "fluid_input": {
+    "amount": 500,
+    "id": "mekanism_biosynthesis:wood_vinegar"
+  },
+  "fluid_output": {
+    "amount": 1000,
+    "id": "mekanism_biosynthesis:liquid_npk"
+  },
+  "item_output": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:activated_biochar"
+  },
+  "primary_count": 2,
+  "primary_input": {
+    "item": "mekanism_biosynthesis:humic_compost"
+  },
+  "secondary_chance": 0.25,
+  "secondary_count": 1,
+  "secondary_input": {
+    "item": "mekanism:bio_fuel"
+  }
+}

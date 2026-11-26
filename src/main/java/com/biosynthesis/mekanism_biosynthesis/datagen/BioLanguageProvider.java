@@ -1,0 +1,160 @@
+// language: Java, file: BioLanguageProvider.java, target: NeoForge 1.21.1
+package com.biosynthesis.mekanism_biosynthesis.datagen;
+
+import com.biosynthesis.mekanism_biosynthesis.MekaBioSynthesis;
+import com.biosynthesis.mekanism_biosynthesis.common.registries.BioBlocks;
+import com.biosynthesis.mekanism_biosynthesis.common.registries.BioChemicals;
+import com.biosynthesis.mekanism_biosynthesis.common.registries.BioFluids;
+import com.biosynthesis.mekanism_biosynthesis.common.registries.BioItems;
+import com.biosynthesis.mekanism_biosynthesis.common.registries.BioLang;
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.common.data.LanguageProvider;
+
+/**
+ * English (en_us) localization provider for Phase 1 entries.
+ */
+public class BioLanguageProvider extends LanguageProvider {
+
+    public BioLanguageProvider(PackOutput output) {
+        super(output, MekaBioSynthesis.MOD_ID, "en_us");
+    }
+
+    @Override
+    protected void addTranslations() {
+        add("itemGroup." + MekaBioSynthesis.MOD_ID + ".main", "Mekanism: Bio-Synthesis");
+
+        // Blocks
+        addBlock(BioBlocks.BLACK_DIRT, "Black Dirt");
+        addBlock(BioBlocks.BIOREACTOR_CASING, "Myco-Bioreactor Casing");
+        addBlock(BioBlocks.BIOREACTOR_GLASS, "Myco-Bioreactor Glass");
+        addBlock(BioBlocks.BIOREACTOR_VALVE, "Myco-Bioreactor Valve");
+        addBlock(BioBlocks.BIOREACTOR_INTAKE_VALVE, "Myco-Bioreactor Intake Valve");
+        addBlock(BioBlocks.PYROLYTIC_RETORT, "Pyrolytic Retort");
+        addBlock(BioBlocks.MICROBIAL_FERMENTER, "Microbial Fermenter");
+        addBlock(BioBlocks.HYDROPONIC_CHAMBER, "Hydroponic Growth Chamber");
+        addBlock(BioBlocks.NITROGEN_FIXER, "Atmospheric Nitrogen Fixer");
+
+        // Container titles (fallback for Mekanism/Vanilla container keys)
+        add("container.mekanism_biosynthesis.pyrolytic_retort", "Pyrolytic Retort");
+        add("container.mekanism_biosynthesis.microbial_fermenter", "Microbial Fermenter");
+        add("container.mekanism_biosynthesis.hydroponic_chamber", "Hydroponic Growth Chamber");
+        add("container.mekanism_biosynthesis.nitrogen_fixer", "Atmospheric Nitrogen Fixer");
+
+        // Items
+        addItem(BioItems.ACTIVATED_BIOCHAR, "Activated Biochar");
+        addItem(BioItems.HUMIC_COMPOST, "Humic Compost");
+        addItem(BioItems.ALLOY_BIOCARBON, "Bio-Carbon Alloy");
+        addItem(BioItems.MYCELIAL_FIBER, "Mycelial Fiber");
+        addItem(BioItems.BIO_POLYMER_SHEET, "Bio-Polymer Sheet");
+        addItem(BioItems.NEUTRALIZED_ASH, "Neutralized Ash");
+        addItem(BioItems.NUTRIENT_CAPSULE, "Nutrient Paste Capsule");
+        addItem(BioItems.BOTANICAL_SCANNER, "Botanical Scanner");
+        addItem(BioItems.SPECTRUM_GROW_BULB_BASIC, "Basic Spectrum Grow Bulb");
+        addItem(BioItems.SPECTRUM_GROW_BULB_ADVANCED, "Advanced Spectrum Grow Bulb");
+        addItem(BioItems.SPECTRUM_GROW_BULB_ELITE, "Elite Spectrum Grow Bulb");
+        addItem(BioItems.SPECTRUM_GROW_BULB_ULTIMATE, "Ultimate Spectrum Grow Bulb");
+
+        // Fluids, Fluid Types, and Buckets
+        addFluidTranslation(BioFluids.WOOD_VINEGAR.getTranslationKey(), BioFluids.WOOD_VINEGAR.getFluidType().getDescriptionId(), "Wood Vinegar");
+        addItem(BioFluids.WOOD_VINEGAR.getBucket(), "Wood Vinegar Bucket");
+
+        addFluidTranslation(BioFluids.MICROBIAL_INOCULANT.getTranslationKey(), BioFluids.MICROBIAL_INOCULANT.getFluidType().getDescriptionId(), "Microbial Inoculant");
+        addItem(BioFluids.MICROBIAL_INOCULANT.getBucket(), "Microbial Inoculant Bucket");
+
+        addFluidTranslation(BioFluids.LIQUID_NPK.getTranslationKey(), BioFluids.LIQUID_NPK.getFluidType().getDescriptionId(), "Liquid NPK Slurry");
+        addItem(BioFluids.LIQUID_NPK.getBucket(), "Liquid NPK Slurry Bucket");
+
+        addFluidTranslation(BioFluids.BIO_RESIN.getTranslationKey(), BioFluids.BIO_RESIN.getFluidType().getDescriptionId(), "Bio-Resin");
+        addItem(BioFluids.BIO_RESIN.getBucket(), "Bio-Resin Bucket");
+
+        // Chemicals
+        add(BioChemicals.SYNGAS.getTranslationKey(), "Syngas");
+        add(BioChemicals.AMMONIA.getTranslationKey(), "Ammonia");
+        add(BioChemicals.BIOCHAR.getTranslationKey(), "Biochar");
+
+        // Tooltips & Actionbar Messages
+        add("tooltip.mekanism_biosynthesis.grow_bulb.yield", "Hydroponic Yield: %sx");
+        add("tooltip.mekanism_biosynthesis.grow_bulb.tier.basic", "Supports Overworld crops & saplings");
+        add("tooltip.mekanism_biosynthesis.grow_bulb.tier.advanced", "Unlocks Nether crops & fungi");
+        add("tooltip.mekanism_biosynthesis.grow_bulb.tier.elite", "Unlocks Aquatic & Cave crops");
+        add("tooltip.mekanism_biosynthesis.grow_bulb.tier.ultimate", "Unlocks End & modded resource crops");
+
+        add("tooltip.mekanism_biosynthesis.scanner.energy", "Stored Energy: %s / %s FE");
+        add("message.mekanism_biosynthesis.scanner.no_energy", "Botanical Scanner out of energy!");
+        add("message.mekanism_biosynthesis.scanner.scan", "Crop: %s | Soil: %s | Radiation: %s Sv/h | Humidity: %s%%");
+        add("message.mekanism_biosynthesis.scanner.ambient", "Radiation: %s Sv/h | Biome Humidity: %s%%");
+
+        add("tooltip.mekanism_biosynthesis.nutrient_capsule.empty", "Empty (0 / %s mB)");
+        add("tooltip.mekanism_biosynthesis.nutrient_capsule.filled", "%s: %s / %s mB");
+        add("message.mekanism_biosynthesis.nutrient_capsule.empty", "Nutrient Capsule is empty!");
+
+        // Tags
+        add("tag.item.mekanism.hdpe_sheets", "HDPE Sheets");
+        add("tag.item.mekanism_biosynthesis.bioreactor_substrates", "Bioreactor Substrates");
+        add("tag.fluid.mekanism_biosynthesis.bioreactor_fluids", "Bio-Synthesis Fluids");
+
+        // Machine Descriptions, JEI Categories, and Machine GUI Strings
+        add(BioLang.DESCRIPTION_PYROLYTIC_RETORT.getTranslationKey(),
+                "Oxygen-free thermal decomposition chamber converting organic biomass into Activated Biochar, Wood Vinegar, and Syngas.");
+        add(BioLang.DESCRIPTION_MICROBIAL_FERMENTER.getTranslationKey(),
+                "Cultivates beneficial bacteria and fungi to produce microbial inoculants and nutrient slurries.");
+        add(BioLang.DESCRIPTION_HYDROPONIC_CHAMBER.getTranslationKey(),
+                "Closed-loop vertical cultivation chamber powered by Spectrum Grow Bulbs and nutrient fluids.");
+        add(BioLang.DESCRIPTION_NITROGEN_FIXER.getTranslationKey(),
+                "Haber-Bosch reactor fixing atmospheric nitrogen with Hydrogen into Ammonia.");
+
+        add(BioLang.JEI_PYROLYTIC_RETORT.getTranslationKey(), "Pyrolytic Retort");
+        add(BioLang.JEI_MICROBIAL_FERMENTER.getTranslationKey(), "Microbial Fermenter");
+        add(BioLang.JEI_HYDROPONIC_CHAMBER.getTranslationKey(), "Hydroponic Growth");
+        add(BioLang.JEI_NITROGEN_FIXER.getTranslationKey(), "Nitrogen Fixation");
+
+        add(BioLang.GUI_TEMPERATURE.getTranslationKey(), "Temp: %s");
+        add(BioLang.GUI_HEAT_BONUS.getTranslationKey(), "Speed: %sx | FE Cost: %s%%");
+        add(BioLang.GUI_AIR_EFFICIENCY.getTranslationKey(), "Air Intake: %s%%");
+        add(BioLang.GUI_BULB_TIER.getTranslationKey(), "Bulb: %s (%sx Yield)");
+        add(BioLang.GUI_FERTILIZER_BONUS.getTranslationKey(), "NPK Boost: 4x Speed, 2x Yield");
+        add(BioLang.GUI_SECONDARY_CHANCE.getTranslationKey(), "Byproduct Chance: %s%%");
+        add(BioLang.GUI_CATALYST_NOT_CONSUMED.getTranslationKey(), "Seed catalyst (not consumed)");
+        add(BioLang.GUI_REQUIRE_AIR_FACE.getTranslationKey(), "Blocked: Requires open air face");
+        add(BioLang.TOOLTIP_REQUIRES_BULB.getTranslationKey(), "Requires %s+ Spectrum Grow Bulb");
+
+        // Phase 4 Multiblock
+        add(BioLang.MYCO_BIOREACTOR.getTranslationKey(), "Myco-Bioreactor");
+        add(BioLang.JEI_MYCO_BIOREACTOR.getTranslationKey(), "Myco-Bioreactor");
+        add(BioLang.DESCRIPTION_BIOREACTOR_CASING.getTranslationKey(),
+                "Reinforced bio-containment frame for the Myco-Bioreactor multiblock.");
+        add(BioLang.DESCRIPTION_BIOREACTOR_GLASS.getTranslationKey(),
+                "Borosilicate viewing wall displaying internal mycelial cultivation.");
+        add(BioLang.DESCRIPTION_BIOREACTOR_VALVE.getTranslationKey(),
+                "Multiblock I/O port transferring items, fluids, chemicals, and energy.");
+        add(BioLang.DESCRIPTION_BIOREACTOR_INTAKE_VALVE.getTranslationKey(),
+                "Radiation scrubber intake port drawing ambient chunk radiation during Myco-Remediation.");
+        add(BioLang.GUI_BIOREACTOR_MODE_SYNTHESIS.getTranslationKey(), "Mode A: Bio-Synthesis");
+        add(BioLang.GUI_BIOREACTOR_MODE_REMEDIATION.getTranslationKey(), "Mode B: Myco-Remediation");
+        add(BioLang.GUI_BIOREACTOR_STATS.getTranslationKey(), "Vol: %s | Parallel: %sx | Cap: %s mB");
+
+        // Phase 4 MekaSuit Modules (ItemModule.getDescriptionId() resolves to module.<modid>.<name>)
+        addItem(BioItems.MODULE_PHOTOSYNTHETIC_UNIT, "Photosynthetic Plating Unit");
+        add("description." + MekaBioSynthesis.MOD_ID + ".photosynthetic_unit",
+                "Recharges MekaSuit armor in sunlight (+50 FE/t per unit) and boosts health regeneration on Grass or Black Dirt.");
+
+        addItem(BioItems.MODULE_MYCO_DETOX_UNIT, "Myco-Detoxification Unit");
+        add("description." + MekaBioSynthesis.MOD_ID + ".myco_detox_unit",
+                "Consumes FE and Microbial Inoculant to scrub player radiation dosage during nuclear emergencies.");
+
+        // Sound Subtitles
+        add("sound.mekanism_biosynthesis.pyrolytic_retort", "Pyrolytic Retort decomposes biomass");
+        add("sound.mekanism_biosynthesis.microbial_fermenter", "Microbial Fermenter churns");
+        add("sound.mekanism_biosynthesis.hydroponic_chamber", "Hydroponic Chamber hums");
+        add("sound.mekanism_biosynthesis.nitrogen_fixer", "Atmospheric Nitrogen Fixer pressurizes");
+        add("sound.mekanism_biosynthesis.bioreactor", "Myco-Bioreactor pulses");
+        add("sound.mekanism_biosynthesis.botanical_scanner", "Botanical Scanner pings");
+    }
+
+    private void addFluidTranslation(String fluidKey, String fluidTypeKey, String displayName) {
+        add(fluidKey, displayName);
+        if (!fluidTypeKey.equals(fluidKey)) {
+            add(fluidTypeKey, displayName);
+        }
+    }
+}

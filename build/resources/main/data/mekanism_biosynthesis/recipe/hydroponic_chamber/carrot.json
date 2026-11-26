@@ -1,0 +1,12 @@
+{
+  "type": "mekanism_biosynthesis:hydroponic_chamber",
+  "outputs": [
+    {
+      "count": 3,
+      "id": "minecraft:carrot"
+    }
+  ],
+  "seed": {
+    "item": "minecraft:carrot"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "mekanism_biosynthesis:alloy_biocarbon"
+    },
+    "B": {
+      "item": "mekanism_biosynthesis:activated_biochar"
+    },
+    "C": {
+      "tag": "c:circuits/basic"
+    },
+    "F": {
+      "item": "minecraft:blast_furnace"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "T": {
+      "item": "mekanism:basic_chemical_tank"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "FST",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:pyrolytic_retort"
+  }
+}

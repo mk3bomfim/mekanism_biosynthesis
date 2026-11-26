@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "mekanism_biosynthesis:spectrum_grow_bulb_elite"
+    },
+    "C": {
+      "tag": "c:circuits/ultimate"
+    },
+    "F": {
+      "item": "minecraft:chorus_fruit"
+    },
+    "U": {
+      "tag": "mekanism:alloys/atomic"
+    }
+  },
+  "pattern": [
+    "UFU",
+    "CBC",
+    "UFU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:spectrum_grow_bulb_ultimate"
+  }
+}

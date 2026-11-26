@@ -1,0 +1,13 @@
+{
+  "type": "mekanism_biosynthesis:hydroponic_chamber",
+  "min_tier": "elite",
+  "outputs": [
+    {
+      "count": 4,
+      "id": "minecraft:kelp"
+    }
+  ],
+  "seed": {
+    "item": "minecraft:kelp"
+  }
+}
