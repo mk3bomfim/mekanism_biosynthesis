@@ -1,0 +1,22 @@
+# Gradle & build outputs
+.gradle/
+build/
+out/
+bin/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Minecraft run directory (worlds, saves, configs, logs)
+run/
+*.log
+
+# External authoring/helper scripts and raw workspace notes (not part of mod runtime)
+scripts/
+tools/
+models/
+SYSTEM.md

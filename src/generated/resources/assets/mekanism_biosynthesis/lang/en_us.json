@@ -78,6 +78,8 @@
   "tag.fluid.mekanism_biosynthesis.bioreactor_fluids": "Bio-Synthesis Fluids",
   "tag.item.mekanism.hdpe_sheets": "HDPE Sheets",
   "tag.item.mekanism_biosynthesis.bioreactor_substrates": "Bioreactor Substrates",
+  "tooltip.mekanism_biosynthesis.black_dirt.growth": "Growth Speed: %sx",
+  "tooltip.mekanism_biosynthesis.black_dirt.traits": "Permanently hydrated, trample-proof living soil for all plants",
   "tooltip.mekanism_biosynthesis.grow_bulb.tier.advanced": "Unlocks Nether crops & fungi",
   "tooltip.mekanism_biosynthesis.grow_bulb.tier.basic": "Supports Overworld crops & saplings",
   "tooltip.mekanism_biosynthesis.grow_bulb.tier.elite": "Unlocks Aquatic & Cave crops",

@@ -87,6 +87,8 @@ public class BioLanguageProvider extends LanguageProvider {
         add("tooltip.mekanism_biosynthesis.nutrient_capsule.empty", "Empty (0 / %s mB)");
         add("tooltip.mekanism_biosynthesis.nutrient_capsule.filled", "%s: %s / %s mB");
         add("message.mekanism_biosynthesis.nutrient_capsule.empty", "Nutrient Capsule is empty!");
+        add("tooltip.mekanism_biosynthesis.black_dirt.growth", "Growth Speed: %sx");
+        add("tooltip.mekanism_biosynthesis.black_dirt.traits", "Permanently hydrated, trample-proof living soil for all plants");
 
         // Tags
         add("tag.item.mekanism.hdpe_sheets", "HDPE Sheets");

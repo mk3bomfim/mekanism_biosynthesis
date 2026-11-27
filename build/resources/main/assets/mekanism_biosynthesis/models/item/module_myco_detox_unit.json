@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mekanism_biosynthesis:item/module_myco_detox_unit"
-  }
-}

@@ -7,15 +7,26 @@ import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiMycoBioreactor;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.client.render.RenderHydroponicChamber;
 import com.biosynthesis.mekanism_biosynthesis.client.render.RenderMycoBioreactor;
+import com.biosynthesis.mekanism_biosynthesis.client.render.model.ConnectedStructureBakedModel;
+import com.biosynthesis.mekanism_biosynthesis.common.registries.BioBlocks;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioContainerTypes;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioFluids;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioTileEntityTypes;
+import java.util.Map;
 import mekanism.client.ClientRegistrationUtil;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
@@ -52,5 +63,51 @@ public final class BioClient {
                 BioTileEntityTypes.BIOREACTOR_VALVE,
                 BioTileEntityTypes.BIOREACTOR_INTAKE_VALVE
         );
+        ClientRegistrationUtil.bindTileEntityRenderer(
+                event,
+                RenderHydroponicChamber::new,
+                BioTileEntityTypes.HYDROPONIC_CHAMBER
+        );
+    }
+
+    @SubscribeEvent
+    public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
+        Map<ModelResourceLocation, BakedModel> models = event.getModels();
+        var textureGetter = event.getTextureGetter();
+
+        TextureAtlasSprite glassBase = textureGetter.apply(blockMaterial("block/bioreactor_glass"));
+        TextureAtlasSprite glassCtm = textureGetter.apply(blockMaterial("block/bioreactor_glass_ctm"));
+        TextureAtlasSprite casingBase = textureGetter.apply(blockMaterial("block/bioreactor_casing"));
+        TextureAtlasSprite casingCtm = textureGetter.apply(blockMaterial("block/bioreactor_casing_ctm"));
+        TextureAtlasSprite valveBase = textureGetter.apply(blockMaterial("block/bioreactor_valve"));
+        TextureAtlasSprite valveCtm = textureGetter.apply(blockMaterial("block/bioreactor_valve_ctm"));
+        TextureAtlasSprite intakeBase = textureGetter.apply(blockMaterial("block/bioreactor_intake_valve"));
+        TextureAtlasSprite intakeCtm = textureGetter.apply(blockMaterial("block/bioreactor_intake_valve_ctm"));
+
+        ResourceLocation glassId = BioBlocks.BIOREACTOR_GLASS.getId();
+        ResourceLocation casingId = BioBlocks.BIOREACTOR_CASING.getId();
+        ResourceLocation valveId = BioBlocks.BIOREACTOR_VALVE.getId();
+        ResourceLocation intakeId = BioBlocks.BIOREACTOR_INTAKE_VALVE.getId();
+
+        for (Map.Entry<ModelResourceLocation, BakedModel> entry : models.entrySet()) {
+            ModelResourceLocation key = entry.getKey();
+            if (ModelResourceLocation.INVENTORY_VARIANT.equals(key.variant())) {
+                continue;
+            }
+            ResourceLocation id = key.id();
+            if (id.equals(glassId)) {
+                entry.setValue(new ConnectedStructureBakedModel(entry.getValue(), glassBase, glassCtm, true));
+            } else if (id.equals(casingId)) {
+                entry.setValue(new ConnectedStructureBakedModel(entry.getValue(), casingBase, casingCtm, false));
+            } else if (id.equals(valveId)) {
+                entry.setValue(new ConnectedStructureBakedModel(entry.getValue(), valveBase, valveCtm, false));
+            } else if (id.equals(intakeId)) {
+                entry.setValue(new ConnectedStructureBakedModel(entry.getValue(), intakeBase, intakeCtm, false));
+            }
+        }
+    }
+
+    private static Material blockMaterial(String path) {
+        return new Material(InventoryMenu.BLOCK_ATLAS, ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, path));
     }
 }

@@ -1,4 +1,7 @@
-// 1.21.1	2026-11-25T00:14:44.5116089	Tags for minecraft:block mod id mekanism_biosynthesis
+// 1.21.1	2026-11-27T03:20:50.3784794	Tags for minecraft:block mod id mekanism_biosynthesis
+738fef7538524c737eb84697ca3add340699b112 data/minecraft/tags/block/dirt.json
+738fef7538524c737eb84697ca3add340699b112 data/minecraft/tags/block/maintains_farmland.json
 6edd957c62a1c8d476f8b806c2ec10fb33084595 data/minecraft/tags/block/mineable/pickaxe.json
 738fef7538524c737eb84697ca3add340699b112 data/minecraft/tags/block/mineable/shovel.json
+738fef7538524c737eb84697ca3add340699b112 data/minecraft/tags/block/mushroom_grow_block.json
 6edd957c62a1c8d476f8b806c2ec10fb33084595 data/minecraft/tags/block/needs_iron_tool.json

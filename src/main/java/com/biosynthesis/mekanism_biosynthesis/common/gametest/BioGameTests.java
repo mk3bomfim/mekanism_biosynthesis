@@ -186,6 +186,18 @@ public final class BioGameTests {
         BlockState soilState = helper.getBlockState(soilPos);
         helper.assertValueEqual(BlackDirtBlock.MAX_MOISTURE, soilState.getValue(BlackDirtBlock.MOISTURE), "blackDirtMoisture");
         helper.assertTrue(soilState.isFertile(level, absSoil), "Black Dirt must be fertile");
+        helper.assertTrue(
+                soilState.canSustainPlant(level, absSoil, net.minecraft.core.Direction.UP, Blocks.SUGAR_CANE.defaultBlockState()).isTrue(),
+                "Black Dirt must sustain Sugar Cane without adjacent water"
+        );
+        helper.assertTrue(
+                soilState.canSustainPlant(level, absSoil, net.minecraft.core.Direction.UP, Blocks.OAK_SAPLING.defaultBlockState()).isTrue(),
+                "Black Dirt must sustain Oak Sapling"
+        );
+        helper.assertTrue(
+                soilState.canSustainPlant(level, absSoil, net.minecraft.core.Direction.UP, Blocks.NETHER_WART.defaultBlockState()).isTrue(),
+                "Black Dirt must sustain Nether Wart"
+        );
 
         Sheep sheep = helper.spawnWithNoFreeWill(EntityType.SHEEP, cropPos);
         soilState.getBlock().fallOn(level, soilState, absSoil, sheep, 6.0F);

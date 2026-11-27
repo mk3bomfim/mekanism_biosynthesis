@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mekanism_biosynthesis:item/spectrum_grow_bulb_basic"
-  }
-}

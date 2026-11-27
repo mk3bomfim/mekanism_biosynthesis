@@ -8,7 +8,10 @@ import com.biosynthesis.mekanism_biosynthesis.common.recipe.HydroponicRecipe;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioBlocks;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioFluids;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioRecipeTypes;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import mekanism.api.Action;
 import mekanism.api.AutomationType;
 import mekanism.api.IContentsListener;
@@ -46,12 +49,37 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BambooSaplingBlock;
+import net.minecraft.world.level.block.BambooStalkBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.CactusBlock;
+import net.minecraft.world.level.block.CocoaBlock;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.FungusBlock;
+import net.minecraft.world.level.block.GrowingPlantBlock;
+import mekanism.common.util.MekanismUtils;
+import net.minecraft.world.level.block.MushroomBlock;
+import net.minecraft.world.level.block.NetherWartBlock;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.StemBlock;
+import net.minecraft.world.level.block.SugarCaneBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.BlockCapability;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -96,6 +124,10 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
 
     @Nullable
     private RecipeHolder<HydroponicRecipe> cachedRecipe;
+    @Nullable
+    private Item cachedDynamicSeedItem;
+    @Nullable
+    private HydroponicRecipe cachedDynamicRecipe;
     private boolean recipeCacheDirty = true;
 
     public TileEntityHydroponicChamber(BlockPos pos, BlockState state) {
@@ -200,7 +232,7 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
                 return true;
             }
         }
-        return false;
+        return isDynamicPlantCandidate(stack);
     }
 
     private static boolean isSeedAllowedByConfig(ItemStack stack, @Nullable BulbTier installedTier) {
@@ -212,7 +244,7 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
                 return false;
             }
         }
-        if (installedTier == BulbTier.ULTIMATE && !BioConfig.getBoolean(BioConfig.HYDROPONIC_ALLOW_MODDED_CROPS)) {
+        if (installedTier != null && !BioConfig.getBoolean(BioConfig.HYDROPONIC_ALLOW_MODDED_CROPS)) {
             if (!"minecraft".equals(itemId.getNamespace())) {
                 List<? extends String> whitelist = BioConfig.HYDROPONIC_CROP_WHITELIST.get();
                 boolean whitelisted = false;
@@ -228,6 +260,44 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
             }
         }
         return true;
+    }
+
+    private static boolean isDynamicPlantCandidate(ItemStack stack) {
+        if (stack.is(Tags.Items.SEEDS)
+                || stack.is(Tags.Items.CROPS)
+                || stack.is(Tags.Items.MUSHROOMS)
+                || stack.is(ItemTags.SAPLINGS)
+                || stack.is(ItemTags.FLOWERS)
+                || stack.is(ItemTags.SMALL_FLOWERS)
+                || stack.is(ItemTags.TALL_FLOWERS)
+                || stack.is(ItemTags.VILLAGER_PLANTABLE_SEEDS)) {
+            return true;
+        }
+        if (stack.getItem() instanceof BlockItem blockItem) {
+            Block block = blockItem.getBlock();
+            BlockState defaultState = block.defaultBlockState();
+            if (defaultState.is(BlockTags.CROPS)
+                    || defaultState.is(BlockTags.SAPLINGS)
+                    || defaultState.is(BlockTags.FLOWERS)
+                    || defaultState.is(BlockTags.BEE_GROWABLES)) {
+                return true;
+            }
+            return block instanceof CropBlock
+                    || block instanceof BushBlock
+                    || block instanceof SaplingBlock
+                    || block instanceof StemBlock
+                    || block instanceof FungusBlock
+                    || block instanceof MushroomBlock
+                    || block instanceof CactusBlock
+                    || block instanceof SugarCaneBlock
+                    || block instanceof BambooStalkBlock
+                    || block instanceof BambooSaplingBlock
+                    || block instanceof NetherWartBlock
+                    || block instanceof VineBlock
+                    || block instanceof CocoaBlock
+                    || block instanceof GrowingPlantBlock;
+        }
+        return false;
     }
 
     @Override
@@ -266,11 +336,15 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
         energyContainer.extract(energyPerTick, Action.EXECUTE, AutomationType.INTERNAL);
         setActive(true);
         operatingTicks += speedMultiplier;
+        if (operatingTicks % 5 == 0) {
+            sendUpdatePacket = true;
+        }
 
         if (operatingTicks >= ticksRequired) {
             int fluidCost = usingNpk ? NPK_COST_PER_CYCLE : WATER_COST_PER_CYCLE;
             completeCycle(recipe, fluidCost, yieldMultiplier);
             operatingTicks = 0;
+            sendUpdatePacket = true;
         }
 
         return sendUpdatePacket;
@@ -300,9 +374,16 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
                 return recipe;
             }
         }
+        if (!recipeCacheDirty && cachedDynamicRecipe != null && cachedDynamicSeedItem == seedStack.getItem()) {
+            if (cachedDynamicRecipe.matches(seedStack, installedTier)) {
+                return cachedDynamicRecipe;
+            }
+        }
 
         recipeCacheDirty = false;
         cachedRecipe = null;
+        cachedDynamicRecipe = null;
+        cachedDynamicSeedItem = null;
         if (!isSeedAllowedByConfig(seedStack, installedTier)) {
             updateTicksRequired(BASE_TICKS_REQUIRED);
             return null;
@@ -319,8 +400,89 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
             }
         }
 
+        if (currentLevel instanceof ServerLevel serverLevel && isDynamicPlantCandidate(seedStack)) {
+            HydroponicRecipe dynamicRecipe = buildDynamicPlantRecipe(serverLevel, seedStack);
+            if (dynamicRecipe.matches(seedStack, installedTier)) {
+                cachedDynamicSeedItem = seedStack.getItem();
+                cachedDynamicRecipe = dynamicRecipe;
+                updateTicksRequired(dynamicRecipe.getTicks());
+                return dynamicRecipe;
+            }
+        }
+
         updateTicksRequired(BASE_TICKS_REQUIRED);
         return null;
+    }
+
+    private HydroponicRecipe buildDynamicPlantRecipe(ServerLevel serverLevel, ItemStack seedStack) {
+        List<ItemStack> outputs = new ArrayList<>();
+        if (seedStack.getItem() instanceof BlockItem blockItem) {
+            Block block = blockItem.getBlock();
+            if (block instanceof SaplingBlock) {
+                ResourceLocation saplingId = BuiltInRegistries.BLOCK.getKey(block);
+                if (saplingId.getPath().endsWith("_sapling")) {
+                    String logPath = saplingId.getPath().substring(0, saplingId.getPath().length() - "_sapling".length()) + "_log";
+                    Block logBlock = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(saplingId.getNamespace(), logPath));
+                    if (logBlock != Blocks.AIR) {
+                        outputs.add(new ItemStack(logBlock, 4));
+                    }
+                }
+                outputs.add(seedStack.copyWithCount(2));
+            } else {
+                BlockState matureState = resolveMatureBlockState(block);
+                List<ItemStack> drops = Block.getDrops(matureState, serverLevel, worldPosition, null, null, ItemStack.EMPTY);
+                Map<Item, ItemStack> merged = new LinkedHashMap<>();
+                for (ItemStack drop : drops) {
+                    if (!drop.isEmpty()) {
+                        merged.merge(drop.getItem(), drop.copy(), (existing, added) -> {
+                            existing.grow(added.getCount());
+                            return existing;
+                        });
+                    }
+                }
+                if (!merged.isEmpty()) {
+                    for (ItemStack drop : merged.values()) {
+                        if (outputs.size() >= OUTPUT_SLOT_COUNT) {
+                            break;
+                        }
+                        outputs.add(drop);
+                    }
+                    if (outputs.size() == 1 && outputs.getFirst().is(seedStack.getItem()) && outputs.getFirst().getCount() <= 1) {
+                        outputs.getFirst().setCount(2);
+                    }
+                }
+            }
+        }
+        if (outputs.isEmpty()) {
+            outputs.add(seedStack.copyWithCount(2));
+        }
+        return new HydroponicRecipe(Ingredient.of(seedStack.getItem()), BulbTier.BASIC, outputs, BASE_TICKS_REQUIRED);
+    }
+
+    private static BlockState resolveMatureBlockState(Block block) {
+        BlockState state = block.defaultBlockState();
+        if (block instanceof CropBlock crop) {
+            return crop.getStateForAge(crop.getMaxAge());
+        }
+        if (state.hasProperty(BlockStateProperties.AGE_7)) {
+            return state.setValue(BlockStateProperties.AGE_7, 7);
+        }
+        if (state.hasProperty(BlockStateProperties.AGE_5)) {
+            return state.setValue(BlockStateProperties.AGE_5, 5);
+        }
+        if (state.hasProperty(BlockStateProperties.AGE_4)) {
+            return state.setValue(BlockStateProperties.AGE_4, 4);
+        }
+        if (state.hasProperty(BlockStateProperties.AGE_3)) {
+            return state.setValue(BlockStateProperties.AGE_3, 3);
+        }
+        if (state.hasProperty(BlockStateProperties.AGE_2)) {
+            return state.setValue(BlockStateProperties.AGE_2, 2);
+        }
+        if (state.hasProperty(BlockStateProperties.AGE_1)) {
+            return state.setValue(BlockStateProperties.AGE_1, 1);
+        }
+        return state;
     }
 
     private boolean planAndCheckOutputSpace(HydroponicRecipe recipe, float totalYieldMultiplier) {
@@ -546,5 +708,41 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
 
     public List<OutputInventorySlot> getOutputSlots() {
         return outputSlots;
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getReducedUpdateTag(net.minecraft.core.HolderLookup.Provider provider) {
+        net.minecraft.nbt.CompoundTag updateTag = super.getReducedUpdateTag(provider);
+        updateTag.putInt("operatingTicks", operatingTicks);
+        updateTag.putInt("ticksRequired", ticksRequired);
+        updateTag.putInt("speedMultiplier", speedMultiplier);
+        updateTag.putInt("bulbOrdinal", installedBulbOrdinal);
+        ItemStack seed = seedSlot.getStack();
+        if (!seed.isEmpty()) {
+            updateTag.put("seedRender", seed.save(provider));
+        }
+        return updateTag;
+    }
+
+    @Override
+    public void handleUpdateTag(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider provider) {
+        super.handleUpdateTag(tag, provider);
+        if (tag.contains("operatingTicks")) {
+            operatingTicks = tag.getInt("operatingTicks");
+        }
+        if (tag.contains("ticksRequired")) {
+            ticksRequired = Math.max(1, tag.getInt("ticksRequired"));
+        }
+        if (tag.contains("speedMultiplier")) {
+            speedMultiplier = Math.max(1, tag.getInt("speedMultiplier"));
+        }
+        if (tag.contains("bulbOrdinal")) {
+            installedBulbOrdinal = tag.getInt("bulbOrdinal");
+        }
+        if (tag.contains("seedRender")) {
+            seedSlot.setStack(ItemStack.parseOptional(provider, tag.getCompound("seedRender")));
+        } else {
+            seedSlot.setStack(ItemStack.EMPTY);
+        }
     }
 }

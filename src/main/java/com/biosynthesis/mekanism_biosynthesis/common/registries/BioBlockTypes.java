@@ -17,6 +17,7 @@ import mekanism.common.content.blocktype.BlockTypeTile.BlockTileBuilder;
 import mekanism.common.content.blocktype.Machine;
 import mekanism.common.content.blocktype.Machine.MachineBuilder;
 import mekanism.common.lib.transmitter.TransmissionType;
+import mekanism.common.registries.MekanismSounds;
 import mekanism.common.util.UnitDisplayUtils.EnergyUnit;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -33,7 +34,7 @@ public final class BioBlockTypes {
     public static final Machine<TileEntityPyrolyticRetort> PYROLYTIC_RETORT = MachineBuilder
             .createMachine(() -> BioTileEntityTypes.PYROLYTIC_RETORT, BioLang.DESCRIPTION_PYROLYTIC_RETORT)
             .withGui(() -> BioContainerTypes.PYROLYTIC_RETORT)
-            .withSound(BioSounds.PYROLYTIC_RETORT)
+            .withSound(MekanismSounds.PRESSURIZED_REACTION_CHAMBER)
             .withEnergyConfig(
                     () -> feToJoules(BioConfig.getInt(BioConfig.PYROLYTIC_RETORT_FE_PER_TICK)),
                     () -> feToJoules(BioConfig.getInt(BioConfig.PYROLYTIC_RETORT_ENERGY_CAPACITY))
@@ -51,7 +52,7 @@ public final class BioBlockTypes {
     public static final Machine<TileEntityMicrobialFermenter> MICROBIAL_FERMENTER = MachineBuilder
             .createMachine(() -> BioTileEntityTypes.MICROBIAL_FERMENTER, BioLang.DESCRIPTION_MICROBIAL_FERMENTER)
             .withGui(() -> BioContainerTypes.MICROBIAL_FERMENTER)
-            .withSound(BioSounds.MICROBIAL_FERMENTER)
+            .withSound(MekanismSounds.NUTRITIONAL_LIQUIFIER)
             .withEnergyConfig(
                     () -> feToJoules(BioConfig.getInt(BioConfig.MICROBIAL_FERMENTER_FE_PER_TICK)),
                     () -> feToJoules(BioConfig.getInt(BioConfig.MICROBIAL_FERMENTER_ENERGY_CAPACITY))
@@ -67,7 +68,7 @@ public final class BioBlockTypes {
     public static final Machine<TileEntityHydroponicChamber> HYDROPONIC_CHAMBER = MachineBuilder
             .createMachine(() -> BioTileEntityTypes.HYDROPONIC_CHAMBER, BioLang.DESCRIPTION_HYDROPONIC_CHAMBER)
             .withGui(() -> BioContainerTypes.HYDROPONIC_CHAMBER)
-            .withSound(BioSounds.HYDROPONIC_CHAMBER)
+            .withSound(MekanismSounds.ENRICHMENT_CHAMBER)
             .withEnergyConfig(
                     () -> feToJoules(BioConfig.getInt(BioConfig.HYDROPONIC_CHAMBER_FE_PER_TICK)),
                     () -> feToJoules(BioConfig.getInt(BioConfig.HYDROPONIC_CHAMBER_ENERGY_CAPACITY))
@@ -85,7 +86,7 @@ public final class BioBlockTypes {
     public static final Machine<TileEntityNitrogenFixer> NITROGEN_FIXER = MachineBuilder
             .createMachine(() -> BioTileEntityTypes.NITROGEN_FIXER, BioLang.DESCRIPTION_NITROGEN_FIXER)
             .withGui(() -> BioContainerTypes.NITROGEN_FIXER)
-            .withSound(BioSounds.NITROGEN_FIXER)
+            .withSound(MekanismSounds.CHEMICAL_INFUSER)
             .withEnergyConfig(
                     () -> feToJoules(BioConfig.getInt(BioConfig.NITROGEN_FIXER_FE_PER_TICK)),
                     () -> feToJoules(BioConfig.getInt(BioConfig.NITROGEN_FIXER_ENERGY_CAPACITY))
@@ -101,7 +102,7 @@ public final class BioBlockTypes {
     public static final BlockTypeTile<TileEntityBioreactorCasing> BIOREACTOR_CASING = BlockTileBuilder
             .createBlock(() -> BioTileEntityTypes.BIOREACTOR_CASING, BioLang.DESCRIPTION_BIOREACTOR_CASING)
             .withGui(() -> BioContainerTypes.MYCO_BIOREACTOR, BioLang.MYCO_BIOREACTOR)
-            .withSound(BioSounds.BIOREACTOR)
+            .withSound(MekanismSounds.SPS)
             .with(Attributes.INVENTORY, Attributes.COMPARATOR, Attributes.REDSTONE)
             .externalMultiblock()
             .build();
@@ -109,7 +110,7 @@ public final class BioBlockTypes {
     public static final BlockTypeTile<TileEntityBioreactorCasing> BIOREACTOR_GLASS = BlockTileBuilder
             .createBlock(() -> BioTileEntityTypes.BIOREACTOR_GLASS, BioLang.DESCRIPTION_BIOREACTOR_GLASS)
             .withGui(() -> BioContainerTypes.MYCO_BIOREACTOR, BioLang.MYCO_BIOREACTOR)
-            .withSound(BioSounds.BIOREACTOR)
+            .withSound(MekanismSounds.SPS)
             .with(Attributes.INVENTORY)
             .externalMultiblock()
             .build();
@@ -117,7 +118,7 @@ public final class BioBlockTypes {
     public static final BlockTypeTile<TileEntityBioreactorValve> BIOREACTOR_VALVE = BlockTileBuilder
             .createBlock(() -> BioTileEntityTypes.BIOREACTOR_VALVE, BioLang.DESCRIPTION_BIOREACTOR_VALVE)
             .withGui(() -> BioContainerTypes.MYCO_BIOREACTOR, BioLang.MYCO_BIOREACTOR)
-            .withSound(BioSounds.BIOREACTOR)
+            .withSound(MekanismSounds.SPS)
             .with(Attributes.INVENTORY, Attributes.COMPARATOR, Attributes.REDSTONE)
             .externalMultiblock()
             .build();
@@ -125,7 +126,7 @@ public final class BioBlockTypes {
     public static final BlockTypeTile<TileEntityBioreactorIntakeValve> BIOREACTOR_INTAKE_VALVE = BlockTileBuilder
             .createBlock(() -> BioTileEntityTypes.BIOREACTOR_INTAKE_VALVE, BioLang.DESCRIPTION_BIOREACTOR_INTAKE_VALVE)
             .withGui(() -> BioContainerTypes.MYCO_BIOREACTOR, BioLang.MYCO_BIOREACTOR)
-            .withSound(BioSounds.BIOREACTOR)
+            .withSound(MekanismSounds.SPS)
             .with(Attributes.INVENTORY, Attributes.COMPARATOR, Attributes.REDSTONE)
             .externalMultiblock()
             .build();

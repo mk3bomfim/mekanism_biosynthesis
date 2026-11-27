@@ -55,6 +55,9 @@
           "cullface": "south",
           "texture": "#back"
         },
+        "up": {
+          "texture": "#top"
+        },
         "west": {
           "cullface": "west",
           "texture": "#side"
@@ -74,30 +77,286 @@
     {
       "faces": {
         "east": {
+          "texture": "#soil",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#soil",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#soil",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#soil"
+        },
+        "west": {
+          "texture": "#soil",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            1.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        15.5,
+        2
+      ],
+      "to": [
+        14,
+        16.5,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        0,
+        16,
+        0
+      ],
+      "to": [
+        2,
+        30,
+        2
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        14,
+        16,
+        0
+      ],
+      "to": [
+        16,
+        30,
+        2
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        0,
+        16,
+        14
+      ],
+      "to": [
+        2,
+        30,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        14,
+        16,
+        14
+      ],
+      "to": [
+        16,
+        30,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#top"
+        },
+        "east": {
           "texture": "#side",
           "uv": [
             0.0,
             0.0,
             16.0,
-            16.0
+            2.0
           ]
         },
         "north": {
-          "texture": "#top_front",
+          "texture": "#side",
           "uv": [
             0.0,
             0.0,
             16.0,
-            16.0
+            2.0
           ]
         },
         "south": {
-          "texture": "#back",
+          "texture": "#side",
           "uv": [
             0.0,
             0.0,
             16.0,
-            16.0
+            2.0
           ]
         },
         "up": {
@@ -109,13 +368,13 @@
             0.0,
             0.0,
             16.0,
-            16.0
+            2.0
           ]
         }
       },
       "from": [
         0,
-        16,
+        30,
         0
       ],
       "to": [
@@ -127,29 +386,151 @@
     {
       "faces": {
         "north": {
-          "neoforge_data": {
-            "block_light": 15,
-            "sky_light": 15
-          },
-          "texture": "#emissive_top",
+          "texture": "#glass",
           "uv": [
-            0.0,
-            0.0,
-            16.0,
+            2.0,
+            2.0,
+            14.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
             16.0
           ]
         }
       },
       "from": [
-        0,
+        2,
         16,
-        -0.01
+        0.4
+      ],
+      "to": [
+        14,
+        30,
+        0.9
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        16,
+        15.1
+      ],
+      "to": [
+        14,
+        30,
+        15.6
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        0.4,
+        16,
+        2
+      ],
+      "to": [
+        0.9,
+        30,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            2.0,
+            2.0,
+            14.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        15.1,
+        16,
+        2
+      ],
+      "to": [
+        15.6,
+        30,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#emissive_top"
+        }
+      },
+      "from": [
+        3,
+        29.8,
+        3
       ],
       "shade": false,
       "to": [
-        16,
-        32,
-        0
+        13,
+        30,
+        13
       ]
     }
   ],
@@ -159,9 +540,10 @@
     "bottom": "mekanism_biosynthesis:block/machine_bottom",
     "bottom_front": "mekanism_biosynthesis:block/hydroponic_chamber_bottom_front_active",
     "emissive_top": "mekanism_biosynthesis:block/hydroponic_chamber_top_front_emissive",
+    "glass": "mekanism_biosynthesis:block/bioreactor_glass",
     "particle": "mekanism_biosynthesis:block/machine_side",
     "side": "mekanism_biosynthesis:block/machine_side",
-    "top": "mekanism_biosynthesis:block/machine_top",
-    "top_front": "mekanism_biosynthesis:block/hydroponic_chamber_top_front_active"
+    "soil": "mekanism_biosynthesis:block/black_dirt_top",
+    "top": "mekanism_biosynthesis:block/machine_top"
   }
 }

@@ -60,6 +60,12 @@ public final class BioTagProvider {
         protected void addTags(HolderLookup.Provider provider) {
             tag(BlockTags.MINEABLE_WITH_SHOVEL)
                     .add(BioBlocks.BLACK_DIRT.get());
+            tag(BlockTags.DIRT)
+                    .add(BioBlocks.BLACK_DIRT.get());
+            tag(BlockTags.MAINTAINS_FARMLAND)
+                    .add(BioBlocks.BLACK_DIRT.get());
+            tag(BlockTags.MUSHROOM_GROW_BLOCK)
+                    .add(BioBlocks.BLACK_DIRT.get());
 
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(

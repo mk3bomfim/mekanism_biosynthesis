@@ -47,20 +47,24 @@
 
 ---
 
+- **Guia para Novos Jogadores:** consulte [GUIA_INICIANTES.md](GUIA_INICIANTES.md) para progressão passo a passo.
+- **Documentação Técnica:** consulte [MOD_DOCUMENTATION.md](MOD_DOCUMENTATION.md).
+
+---
+
 ## Building from Source
 
-Requires **Java 21 LTS** and **Python 3** (with `Pillow`) for texture generation:
+Requires **Java 21 LTS**:
 
 ```powershell
-# Windows (generates textures, runs datagen, and builds the mod jar)
+# Windows (runs datagen, compiles and packages the mod jar)
 .\build_mod.bat
 ```
 
 Or manually with Gradle:
 
 ```powershell
-python scripts/generate_textures.py
-.\gradlew.bat runData build --no-daemon
+.\gradlew.bat runData build runGameTestServer --no-daemon
 ```
 
 The compiled `.jar` is output to `build/libs/mekanism_biosynthesis-1.21.1-1.0.0.jar`.

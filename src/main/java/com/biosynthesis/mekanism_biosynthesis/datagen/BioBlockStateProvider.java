@@ -43,7 +43,7 @@ public class BioBlockStateProvider extends BlockStateProvider {
 
         ModelFile glassModel = models()
                 .cubeAll("bioreactor_glass", modLoc("block/bioreactor_glass"))
-                .renderType("translucent");
+                .renderType("cutout");
         simpleBlockWithItem(BioBlocks.BIOREACTOR_GLASS.get(), glassModel);
 
         registerFluidBlock(BioFluids.WOOD_VINEGAR, "wood_vinegar");
@@ -172,57 +172,114 @@ public class BioBlockStateProvider extends BlockStateProvider {
         ResourceLocation bottomFront = modLoc(active
                 ? "block/hydroponic_chamber_bottom_front_active"
                 : "block/hydroponic_chamber_bottom_front");
-        ResourceLocation topFront = modLoc(active
-                ? "block/hydroponic_chamber_top_front_active"
-                : "block/hydroponic_chamber_top_front");
         ResourceLocation sideTex = modLoc("block/machine_side");
         ResourceLocation backTex = modLoc("block/machine_back");
         ResourceLocation topTex = modLoc("block/machine_top");
         ResourceLocation bottomTex = modLoc("block/machine_bottom");
+        ResourceLocation soilTex = modLoc("block/black_dirt_top");
+        ResourceLocation glassTex = modLoc("block/bioreactor_glass");
 
         BlockModelBuilder builder = models().getBuilder(modelName)
                 .parent(models().getExistingFile(mcLoc("block/block")))
+                .renderType("cutout")
                 .texture("particle", sideTex)
                 .texture("bottom", bottomTex)
                 .texture("top", topTex)
                 .texture("side", sideTex)
                 .texture("back", backTex)
                 .texture("bottom_front", bottomFront)
-                .texture("top_front", topFront);
+                .texture("soil", soilTex)
+                .texture("glass", glassTex);
 
         if (active) {
-            builder.renderType("cutout")
-                    .texture("emissive_top", modLoc("block/hydroponic_chamber_top_front_emissive"));
+            builder.texture("emissive_top", modLoc("block/hydroponic_chamber_top_front_emissive"));
         }
 
         // Bottom 1x1x1 housing (y: 0..16)
         builder.element()
                 .from(0.0F, 0.0F, 0.0F)
                 .to(16.0F, 16.0F, 16.0F)
-                .face(Direction.DOWN).texture("#bottom").cullface(Direction.DOWN).end()
-                .face(Direction.NORTH).texture("#bottom_front").cullface(Direction.NORTH).end()
-                .face(Direction.SOUTH).texture("#back").cullface(Direction.SOUTH).end()
-                .face(Direction.EAST).texture("#side").cullface(Direction.EAST).end()
-                .face(Direction.WEST).texture("#side").cullface(Direction.WEST).end()
+                .face(Direction.DOWN).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#bottom").cullface(Direction.DOWN).end()
+                .face(Direction.UP).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#top").end()
+                .face(Direction.NORTH).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#bottom_front").cullface(Direction.NORTH).end()
+                .face(Direction.SOUTH).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#back").cullface(Direction.SOUTH).end()
+                .face(Direction.EAST).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#side").cullface(Direction.EAST).end()
+                .face(Direction.WEST).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#side").cullface(Direction.WEST).end()
                 .end();
 
-        // Top 1x1x1 growth chamber (y: 16..32, explicit 0..16 UVs to prevent negative auto-UVs)
+        // Biochar soil tray bed inside upper chamber (y: 15.5..16.5)
         builder.element()
-                .from(0.0F, 16.0F, 0.0F)
+                .from(2.0F, 15.5F, 2.0F)
+                .to(14.0F, 16.5F, 14.0F)
+                .face(Direction.UP).uvs(2.0F, 2.0F, 14.0F, 14.0F).texture("#soil").end()
+                .face(Direction.NORTH).uvs(2.0F, 0.0F, 14.0F, 1.0F).texture("#soil").end()
+                .face(Direction.SOUTH).uvs(2.0F, 0.0F, 14.0F, 1.0F).texture("#soil").end()
+                .face(Direction.EAST).uvs(2.0F, 0.0F, 14.0F, 1.0F).texture("#soil").end()
+                .face(Direction.WEST).uvs(2.0F, 0.0F, 14.0F, 1.0F).texture("#soil").end()
+                .end();
+
+        // 4 corner pillars (y: 16..30)
+        float[][] pillars = {
+                {0.0F, 0.0F, 2.0F, 2.0F},
+                {14.0F, 0.0F, 16.0F, 2.0F},
+                {0.0F, 14.0F, 2.0F, 16.0F},
+                {14.0F, 14.0F, 16.0F, 16.0F}
+        };
+        for (float[] p : pillars) {
+            builder.element()
+                    .from(p[0], 16.0F, p[1])
+                    .to(p[2], 30.0F, p[3])
+                    .face(Direction.NORTH).uvs(0.0F, 2.0F, 2.0F, 16.0F).texture("#side").end()
+                    .face(Direction.SOUTH).uvs(0.0F, 2.0F, 2.0F, 16.0F).texture("#side").end()
+                    .face(Direction.EAST).uvs(0.0F, 2.0F, 2.0F, 16.0F).texture("#side").end()
+                    .face(Direction.WEST).uvs(0.0F, 2.0F, 2.0F, 16.0F).texture("#side").end()
+                    .end();
+        }
+
+        // Top lamp housing cap (y: 30..32)
+        builder.element()
+                .from(0.0F, 30.0F, 0.0F)
                 .to(16.0F, 32.0F, 16.0F)
                 .face(Direction.UP).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#top").end()
-                .face(Direction.NORTH).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#top_front").end()
-                .face(Direction.SOUTH).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#back").end()
-                .face(Direction.EAST).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#side").end()
-                .face(Direction.WEST).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#side").end()
+                .face(Direction.DOWN).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#top").end()
+                .face(Direction.NORTH).uvs(0.0F, 0.0F, 16.0F, 2.0F).texture("#side").end()
+                .face(Direction.SOUTH).uvs(0.0F, 0.0F, 16.0F, 2.0F).texture("#side").end()
+                .face(Direction.EAST).uvs(0.0F, 0.0F, 16.0F, 2.0F).texture("#side").end()
+                .face(Direction.WEST).uvs(0.0F, 0.0F, 16.0F, 2.0F).texture("#side").end()
+                .end();
+
+        // 4 translucent glass panes (y: 16..30, UV 2..14 x 2..16)
+        builder.element()
+                .from(2.0F, 16.0F, 0.4F)
+                .to(14.0F, 30.0F, 0.9F)
+                .face(Direction.NORTH).uvs(2.0F, 2.0F, 14.0F, 16.0F).texture("#glass").end()
+                .face(Direction.SOUTH).uvs(2.0F, 2.0F, 14.0F, 16.0F).texture("#glass").end()
+                .end();
+        builder.element()
+                .from(2.0F, 16.0F, 15.1F)
+                .to(14.0F, 30.0F, 15.6F)
+                .face(Direction.NORTH).uvs(2.0F, 2.0F, 14.0F, 16.0F).texture("#glass").end()
+                .face(Direction.SOUTH).uvs(2.0F, 2.0F, 14.0F, 16.0F).texture("#glass").end()
+                .end();
+        builder.element()
+                .from(0.4F, 16.0F, 2.0F)
+                .to(0.9F, 30.0F, 14.0F)
+                .face(Direction.WEST).uvs(2.0F, 2.0F, 14.0F, 16.0F).texture("#glass").end()
+                .face(Direction.EAST).uvs(2.0F, 2.0F, 14.0F, 16.0F).texture("#glass").end()
+                .end();
+        builder.element()
+                .from(15.1F, 16.0F, 2.0F)
+                .to(15.6F, 30.0F, 14.0F)
+                .face(Direction.WEST).uvs(2.0F, 2.0F, 14.0F, 16.0F).texture("#glass").end()
+                .face(Direction.EAST).uvs(2.0F, 2.0F, 14.0F, 16.0F).texture("#glass").end()
                 .end();
 
         if (active) {
             builder.element()
-                    .from(0.0F, 16.0F, -0.01F)
-                    .to(16.0F, 32.0F, 0.0F)
+                    .from(3.0F, 29.8F, 3.0F)
+                    .to(13.0F, 30.0F, 13.0F)
                     .shade(false)
-                    .face(Direction.NORTH).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#emissive_top").emissivity(15, 15).end()
+                    .face(Direction.DOWN).uvs(3.0F, 3.0F, 13.0F, 13.0F).texture("#emissive_top").emissivity(15, 15).end()
                     .end();
         }
 

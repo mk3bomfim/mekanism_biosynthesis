@@ -3,7 +3,7 @@ package com.biosynthesis.mekanism_biosynthesis.common.content.item;
 
 import com.biosynthesis.mekanism_biosynthesis.common.config.BioConfig;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioDataComponents;
-import com.biosynthesis.mekanism_biosynthesis.common.registries.BioSounds;
+import mekanism.common.registries.MekanismSounds;
 import java.util.List;
 import java.util.Locale;
 import mekanism.api.radiation.IRadiationManager;
@@ -71,7 +71,7 @@ public class BotanicalScannerItem extends Item {
                 ),
                 true
         );
-        level.playSound(null, pos, BioSounds.BOTANICAL_SCANNER.get(), SoundSource.PLAYERS, 0.65F, 1.1F);
+        level.playSound(null, pos, MekanismSounds.BEEP_ON.get(), SoundSource.PLAYERS, 0.65F, 1.1F);
 
         return InteractionResult.CONSUME;
     }
@@ -100,7 +100,7 @@ public class BotanicalScannerItem extends Item {
                 ),
                 true
         );
-        level.playSound(null, pos, BioSounds.BOTANICAL_SCANNER.get(), SoundSource.PLAYERS, 0.65F, 1.1F);
+        level.playSound(null, pos, MekanismSounds.BEEP_ON.get(), SoundSource.PLAYERS, 0.65F, 1.1F);
 
         return InteractionResultHolder.consume(stack);
     }
