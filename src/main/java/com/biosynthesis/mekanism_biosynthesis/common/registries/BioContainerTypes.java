@@ -14,6 +14,10 @@ import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEnti
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityElitePyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimatePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorCasing;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.registration.impl.ContainerTypeDeferredRegister;
@@ -77,6 +81,26 @@ public final class BioContainerTypes {
     public static final ContainerTypeRegistryObject<MekanismTileContainer<TileEntityEliteNitrogenFixer>> ELITE_NITROGEN_FIXER =
             CONTAINER_TYPES.custom(BioBlocks.ELITE_NITROGEN_FIXER, TileEntityEliteNitrogenFixer.class)
                     .offset(10, 24)
+                    .build();
+
+    public static final ContainerTypeRegistryObject<MekanismTileContainer<TileEntityUltimatePyrolyticRetort>> ULTIMATE_PYROLYTIC_RETORT =
+            CONTAINER_TYPES.custom(BioBlocks.ULTIMATE_PYROLYTIC_RETORT, TileEntityUltimatePyrolyticRetort.class)
+                    .offset(45, 14)
+                    .build();
+
+    public static final ContainerTypeRegistryObject<MekanismTileContainer<TileEntityUltimateMicrobialFermenter>> ULTIMATE_MICROBIAL_FERMENTER =
+            CONTAINER_TYPES.custom(BioBlocks.ULTIMATE_MICROBIAL_FERMENTER, TileEntityUltimateMicrobialFermenter.class)
+                    .offset(45, 34)
+                    .build();
+
+    public static final ContainerTypeRegistryObject<MekanismTileContainer<TileEntityUltimateHydroponicChamber>> ULTIMATE_HYDROPONIC_CHAMBER =
+            CONTAINER_TYPES.custom(BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER, TileEntityUltimateHydroponicChamber.class)
+                    .offset(45, 26)
+                    .build();
+
+    public static final ContainerTypeRegistryObject<MekanismTileContainer<TileEntityUltimateNitrogenFixer>> ULTIMATE_NITROGEN_FIXER =
+            CONTAINER_TYPES.custom(BioBlocks.ULTIMATE_NITROGEN_FIXER, TileEntityUltimateNitrogenFixer.class)
+                    .offset(16, 34)
                     .build();
 
     public static final ContainerTypeRegistryObject<MekanismTileContainer<TileEntityBioreactorCasing>> MYCO_BIOREACTOR =

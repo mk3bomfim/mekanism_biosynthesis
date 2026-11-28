@@ -13,7 +13,7 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Renders 3 crops (Advanced) or 5 crops (Elite) growing simultaneously inside the 1x2x1 glowing rack.
+ * Renders 3 crops (Advanced), 5 crops (Elite), or 7 crops (Ultimate) growing inside the 1x2x1 chamber.
  */
 public class RenderTieredHydroponicChamber<T extends TileEntityTieredHydroponicChamber> implements BlockEntityRenderer<T> {
 
@@ -29,6 +29,15 @@ public class RenderTieredHydroponicChamber<T extends TileEntityTieredHydroponicC
             { 0.50D, 0.50D },
             { 0.27D, 0.72D },
             { 0.73D, 0.72D }
+    };
+    private static final double[][] OFFSETS_7 = {
+            { 0.33D, 0.24D },
+            { 0.67D, 0.24D },
+            { 0.22D, 0.50D },
+            { 0.50D, 0.50D },
+            { 0.78D, 0.50D },
+            { 0.33D, 0.76D },
+            { 0.67D, 0.76D }
     };
 
     public RenderTieredHydroponicChamber(BlockEntityRendererProvider.Context context) {
@@ -49,8 +58,8 @@ public class RenderTieredHydroponicChamber<T extends TileEntityTieredHydroponicC
         int renderLight = active ? LightTexture.FULL_BRIGHT : packedLight;
 
         int lanes = tile.getLaneCount();
-        double[][] offsets = lanes >= 5 ? OFFSETS_5 : OFFSETS_3;
-        float maxScale = lanes >= 5 ? 0.46F : 0.58F;
+        double[][] offsets = lanes >= 7 ? OFFSETS_7 : (lanes >= 5 ? OFFSETS_5 : OFFSETS_3);
+        float maxScale = lanes >= 7 ? 0.38F : (lanes >= 5 ? 0.46F : 0.58F);
 
         poseStack.pushPose();
         BioRenderUtil.applyFacingRotation(poseStack, tile.getBlockState());

@@ -15,6 +15,10 @@ import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEnti
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityElitePyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimatePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorCasing;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorIntakeValve;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorValve;
@@ -153,6 +157,30 @@ public final class BioBlocks {
             registerSafeDetails(
                     "elite_nitrogen_fixer",
                     () -> new BlockTileModel<>(BioBlockTypes.ELITE_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL))
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityUltimatePyrolyticRetort, Machine<TileEntityUltimatePyrolyticRetort>>, ItemBlockTooltip<BlockTileModel<TileEntityUltimatePyrolyticRetort, Machine<TileEntityUltimatePyrolyticRetort>>>> ULTIMATE_PYROLYTIC_RETORT =
+            registerSafeDetails(
+                    "ultimate_pyrolytic_retort",
+                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL))
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityUltimateMicrobialFermenter, Machine<TileEntityUltimateMicrobialFermenter>>, ItemBlockTooltip<BlockTileModel<TileEntityUltimateMicrobialFermenter, Machine<TileEntityUltimateMicrobialFermenter>>>> ULTIMATE_MICROBIAL_FERMENTER =
+            registerSafeDetails(
+                    "ultimate_microbial_fermenter",
+                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL))
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityUltimateHydroponicChamber, Machine<TileEntityUltimateHydroponicChamber>>, ItemBlockTooltip<BlockTileModel<TileEntityUltimateHydroponicChamber, Machine<TileEntityUltimateHydroponicChamber>>>> ULTIMATE_HYDROPONIC_CHAMBER =
+            registerSafeDetails(
+                    "ultimate_hydroponic_chamber",
+                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_HYDROPONIC_CHAMBER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityUltimateNitrogenFixer, Machine<TileEntityUltimateNitrogenFixer>>, ItemBlockTooltip<BlockTileModel<TileEntityUltimateNitrogenFixer, Machine<TileEntityUltimateNitrogenFixer>>>> ULTIMATE_NITROGEN_FIXER =
+            registerSafeDetails(
+                    "ultimate_nitrogen_fixer",
+                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL))
             );
 
     private static <B extends Block & IHasDescription> BlockRegistryObject<B, ItemBlockTooltip<B>> registerSafeDetails(String name, Supplier<B> blockSupplier) {

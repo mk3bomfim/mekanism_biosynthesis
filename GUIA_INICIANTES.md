@@ -92,20 +92,21 @@ A Câmara Hidropônica ocupa **2 blocos de altura (`1×2×1`)**: deixe pelo meno
 
 ---
 
-## Passo 5B — Evoluindo Máquinas para `Advanced` (3 Trilhas) e `Elite` (5 Trilhas)
+## Passo 5B — Evoluindo Máquinas para `Advanced` (3 Trilhas), `Elite` (5 Trilhas) e `Ultimate` (7 Trilhas)
 
 Você não precisa quebrar nem esvaziar suas máquinas para evoluir de tier:
 
-1. **Upgrade direto no mundo:** clique com o botão direito usando o **`Advanced Tier Installer`** do Mekanism em uma máquina `Basic`, ou o **`Elite Tier Installer`** em uma máquina `Advanced`. Todos os fluidos, gases, calor, itens, `Side Config` e upgrades (`Speed` / `Energy` / `Muffling`) são preservados.
-2. **Craft na bancada:** você também pode cercar a máquina anterior com `Biocarbon Alloy` (ou `Bio-Polymer Sheet` na Hidropônica), circuitos e ligas do tier (`Advanced` = `Infused Alloy` + `Advanced Circuit`; `Elite` = `Reinforced Alloy` + `Elite Circuit`).
+1. **Upgrade direto no mundo:** clique com o botão direito usando o **`Advanced Tier Installer`** em uma máquina `Basic`, **`Elite Tier Installer`** em uma `Advanced`, ou **`Ultimate Tier Installer`** em uma `Elite`. Todos os fluidos, gases, calor, itens, `Side Config` e upgrades (`Speed` / `Energy` / `Muffling`) são preservados.
+2. **Craft na bancada:** você também pode cercar a máquina anterior com `Biocarbon Alloy` (ou `Bio-Polymer Sheet` na Hidropônica), circuitos e ligas do tier (`Advanced` = `Infused Alloy` + `Advanced Circuit`; `Elite` = `Reinforced Alloy` + `Elite Circuit`; `Ultimate` = `Atomic Alloy` + `Ultimate Circuit`).
 
 | Tier | Trilhas | Tanques | Bônus por Máquina |
 | :--- | :---: | :---: | :--- |
 | **Advanced** *(Vermelho `#C9071F`)* | `3` | `30.000 mB/L` | **Retort:** `+50%` vel. / `+25%` fluido+gás `>500 K` · **Fermenter:** `-25%` fluido + `2x` subproduto (`>=75%`) · **Hydroponic:** `25%` reciclo · **Nitrogen:** `100%–200%` vel. + Compost a cada `8` ciclos |
 | **Elite** *(Ciano `#2CB7BD`)* | `5` | `50.000 mB/L` | **Retort:** `+100%` vel. / `+50%` fluido+gás `>500 K` · **Fermenter:** `-40%` fluido + `3x` subproduto (`>=60%`) · **Hydroponic:** `50%` reciclo · **Nitrogen:** `150%–250%` vel. + Compost a cada `4` ciclos |
+| **Ultimate** *(Roxo `#AB5AAF`)* | `7` | `100.000 mB/L` | **Retort:** `+150%` vel. / `+100%` fluido+gás `>500 K` · **Fermenter:** `-50%` fluido + `4x` subproduto (`>=45%`) · **Hydroponic:** `75%` reciclo · **Nitrogen:** `200%–300%` vel. + Compost a cada `2` ciclos |
 
 > [!TIP]
-> Nas variantes **Advanced** e **Elite** do `Pyrolytic Retort`, `Microbial Fermenter` e `Hydroponic Chamber`, clique no botão **Auto-Sort** na GUI para dividir os itens de entrada automaticamente entre as 3 ou 5 pistas paralelas.
+> Nas variantes **Advanced**, **Elite** e **Ultimate** do `Pyrolytic Retort`, `Microbial Fermenter` e `Hydroponic Chamber`, clique no botão **Auto-Sort** na GUI para dividir os itens de entrada automaticamente entre as 3, 5 ou 7 pistas paralelas.
 
 ---
 

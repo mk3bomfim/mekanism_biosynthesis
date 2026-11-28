@@ -1,0 +1,586 @@
+{
+  "parent": "minecraft:block/block",
+  "children": {
+    "base": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "cullface": "down",
+              "texture": "#chassis"
+            },
+            "east": {
+              "cullface": "east",
+              "texture": "#port"
+            },
+            "north": {
+              "cullface": "north",
+              "texture": "#front"
+            },
+            "south": {
+              "cullface": "south",
+              "texture": "#port"
+            },
+            "up": {
+              "texture": "#chassis"
+            },
+            "west": {
+              "cullface": "west",
+              "texture": "#port"
+            }
+          },
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#soil",
+              "uv": [
+                2.0,
+                0.0,
+                14.0,
+                1.0
+              ]
+            },
+            "north": {
+              "texture": "#soil",
+              "uv": [
+                2.0,
+                0.0,
+                14.0,
+                1.0
+              ]
+            },
+            "south": {
+              "texture": "#soil",
+              "uv": [
+                2.0,
+                0.0,
+                14.0,
+                1.0
+              ]
+            },
+            "up": {
+              "texture": "#soil"
+            },
+            "west": {
+              "texture": "#soil",
+              "uv": [
+                2.0,
+                0.0,
+                14.0,
+                1.0
+              ]
+            }
+          },
+          "from": [
+            2,
+            15.5,
+            2
+          ],
+          "to": [
+            14,
+            16.5,
+            14
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "north": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "west": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            0,
+            16,
+            0
+          ],
+          "to": [
+            2,
+            30,
+            2
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "north": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "west": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            14,
+            16,
+            0
+          ],
+          "to": [
+            16,
+            30,
+            2
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "north": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "west": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            0,
+            16,
+            14
+          ],
+          "to": [
+            2,
+            30,
+            16
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "north": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            },
+            "west": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            14,
+            16,
+            14
+          ],
+          "to": [
+            16,
+            30,
+            16
+          ]
+        },
+        {
+          "faces": {
+            "down": {
+              "texture": "#chassis"
+            },
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                0.0,
+                16.0,
+                2.0
+              ]
+            },
+            "north": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                0.0,
+                16.0,
+                2.0
+              ]
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                0.0,
+                16.0,
+                2.0
+              ]
+            },
+            "up": {
+              "texture": "#chassis"
+            },
+            "west": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                0.0,
+                16.0,
+                2.0
+              ]
+            }
+          },
+          "from": [
+            0,
+            30,
+            0
+          ],
+          "to": [
+            16,
+            32,
+            16
+          ]
+        },
+        {
+          "faces": {
+            "north": {
+              "texture": "#glass",
+              "uv": [
+                2.0,
+                2.0,
+                14.0,
+                16.0
+              ]
+            },
+            "south": {
+              "texture": "#glass",
+              "uv": [
+                2.0,
+                2.0,
+                14.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            2,
+            16,
+            0.4
+          ],
+          "to": [
+            14,
+            30,
+            0.9
+          ]
+        },
+        {
+          "faces": {
+            "north": {
+              "texture": "#glass",
+              "uv": [
+                2.0,
+                2.0,
+                14.0,
+                16.0
+              ]
+            },
+            "south": {
+              "texture": "#glass",
+              "uv": [
+                2.0,
+                2.0,
+                14.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            2,
+            16,
+            15.1
+          ],
+          "to": [
+            14,
+            30,
+            15.6
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#glass",
+              "uv": [
+                2.0,
+                2.0,
+                14.0,
+                16.0
+              ]
+            },
+            "west": {
+              "texture": "#glass",
+              "uv": [
+                2.0,
+                2.0,
+                14.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            0.4,
+            16,
+            2
+          ],
+          "to": [
+            0.9,
+            30,
+            14
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#glass",
+              "uv": [
+                2.0,
+                2.0,
+                14.0,
+                16.0
+              ]
+            },
+            "west": {
+              "texture": "#glass",
+              "uv": [
+                2.0,
+                2.0,
+                14.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            15.1,
+            16,
+            2
+          ],
+          "to": [
+            15.6,
+            30,
+            14
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "chassis": "mekanism_biosynthesis:block/ultimate/ultimate_chassis",
+        "front": "mekanism_biosynthesis:block/ultimate/ultimate_hydroponic_front",
+        "glass": "mekanism_biosynthesis:block/bioreactor_glass",
+        "port": "mekanism_biosynthesis:block/ultimate/ultimate_port_rim",
+        "soil": "mekanism_biosynthesis:block/black_dirt_top"
+      }
+    },
+    "leds": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#lamp",
+              "uv": [
+                2.0,
+                2.0,
+                14.0,
+                14.0
+              ]
+            }
+          },
+          "from": [
+            2.5,
+            29.75,
+            2.5
+          ],
+          "shade": false,
+          "to": [
+            13.5,
+            30,
+            13.5
+          ]
+        },
+        {
+          "faces": {
+            "north": {
+              "texture": "#led"
+            }
+          },
+          "from": [
+            0,
+            0,
+            -0.02
+          ],
+          "shade": false,
+          "to": [
+            16,
+            16,
+            0
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "lamp": "mekanism_biosynthesis:block/ultimate/ultimate_hydroponic_lamp",
+        "led": "mekanism_biosynthesis:block/ultimate/ultimate_led"
+      }
+    }
+  },
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "translation": [
+        0,
+        -3.5,
+        0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ],
+      "translation": [
+        0,
+        -3.5,
+        0
+      ]
+    }
+  },
+  "item_render_order": [
+    "base",
+    "leds"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "mekanism_biosynthesis:block/ultimate/ultimate_chassis"
+  }
+}

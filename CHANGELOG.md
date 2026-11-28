@@ -4,6 +4,23 @@ All notable changes to **Mekanism: Bio-Synthesis** (`mekanism_biosynthesis`, Min
 
 ---
 
+## [1.1.0] — Ultimate Machine Tier
+
+### Added
+- **Ultimate Tier Machines (`#AB5AAF / #EC8DE2` Mekanism Ultimate Purple, `7` parallel lanes/cores, `100,000 mB / 100,000 L` tanks):**
+  - `ultimate_pyrolytic_retort` (`500 FE/t`, `500,000 FE`, Heat Capacity `300.0`): Hyper-Thermal Overdrive above `500 K` granting up to `+150%` thermal speed and `+100%` (`2x`) **Wood Vinegar** & **Syngas** yield.
+  - `ultimate_microbial_fermenter` (`350 FE/t`, `350,000 FE`): Symbiotic Continuous Culture activates at `>= 45%` maturity, saving `50%` input fluid, accelerating speed to `1.65x`, and quadrupling (`4x`) solid byproduct odds.
+  - `ultimate_hydroponic_chamber` (`700 FE/t`, `800,000 FE`, `1x2x1`): Hepta-Rack renders and cultivates `7` simultaneous crops in staggered rows sharing `1` **Spectrum Grow Bulb**, `14` output slots, and `75%` closed-loop nutrient cycle recycling.
+  - `ultimate_nitrogen_fixer` (`2,000 FE/t`, `1,000,000 FE`): 7-core quantum intake operating at `200%` enclosed up to `300%` open speed, generating bonus `1x Humic Compost` every `2` cycles.
+- **Ultimate Purple Textures, BERs & Full `Basic -> Ultimate` Upgrade Chain:**
+  - 16 new animated Mekanism 10.7 Ultimate Purple textures (`#52315C`–`#FFE4FC`) mapped to the same sculpted `neoforge:composite` 3D geometry and emissive `15/15` LEDs.
+  - Upgraded `RenderTiered*` BlockEntityRenderers and `266 px` / `208 px` parallel GUIs with Auto-Sort, shaped crafting (`CIRCUITS_ULTIMATE` + `ALLOYS_ATOMIC`), and direct in-world upgrades from Elite using Mekanism's `Ultimate Tier Installer`.
+- **Automated Verification & Refactor:**
+  - Unified internal `FactoryTier` parameterization across `TileEntityTiered*`, `GuiTiered*`, and `RenderTiered*`.
+  - Expanded NeoForge GameTest suite to `23` automated server tests covering Ultimate parallel processing and `Elite -> Ultimate` upgrade state preservation.
+
+---
+
 ## [1.0.1] — Advanced & Elite Machine Tiers
 
 ### Added

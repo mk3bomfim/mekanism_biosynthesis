@@ -15,6 +15,10 @@ import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiMycoBioreactor;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiUltimateHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiUltimateMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiUltimateNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiUltimatePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.client.render.RenderAdvancedHydroponicChamber;
 import com.biosynthesis.mekanism_biosynthesis.client.render.RenderAdvancedMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.client.render.RenderAdvancedNitrogenFixer;
@@ -74,6 +78,10 @@ public final class BioClient {
         ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ELITE_MICROBIAL_FERMENTER, GuiEliteMicrobialFermenter::new);
         ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ELITE_HYDROPONIC_CHAMBER, GuiEliteHydroponicChamber::new);
         ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ELITE_NITROGEN_FIXER, GuiEliteNitrogenFixer::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ULTIMATE_PYROLYTIC_RETORT, GuiUltimatePyrolyticRetort::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ULTIMATE_MICROBIAL_FERMENTER, GuiUltimateMicrobialFermenter::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ULTIMATE_HYDROPONIC_CHAMBER, GuiUltimateHydroponicChamber::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ULTIMATE_NITROGEN_FIXER, GuiUltimateNitrogenFixer::new);
         ClientRegistrationUtil.registerScreen(event, BioContainerTypes.MYCO_BIOREACTOR, GuiMycoBioreactor::new);
     }
 
@@ -115,22 +123,26 @@ public final class BioClient {
         ClientRegistrationUtil.bindTileEntityRenderer(
                 event,
                 RenderTieredPyrolyticRetort::new,
-                BioTileEntityTypes.ELITE_PYROLYTIC_RETORT
+                BioTileEntityTypes.ELITE_PYROLYTIC_RETORT,
+                BioTileEntityTypes.ULTIMATE_PYROLYTIC_RETORT
         );
         ClientRegistrationUtil.bindTileEntityRenderer(
                 event,
                 RenderTieredMicrobialFermenter::new,
-                BioTileEntityTypes.ELITE_MICROBIAL_FERMENTER
+                BioTileEntityTypes.ELITE_MICROBIAL_FERMENTER,
+                BioTileEntityTypes.ULTIMATE_MICROBIAL_FERMENTER
         );
         ClientRegistrationUtil.bindTileEntityRenderer(
                 event,
                 RenderTieredHydroponicChamber::new,
-                BioTileEntityTypes.ELITE_HYDROPONIC_CHAMBER
+                BioTileEntityTypes.ELITE_HYDROPONIC_CHAMBER,
+                BioTileEntityTypes.ULTIMATE_HYDROPONIC_CHAMBER
         );
         ClientRegistrationUtil.bindTileEntityRenderer(
                 event,
                 RenderTieredNitrogenFixer::new,
-                BioTileEntityTypes.ELITE_NITROGEN_FIXER
+                BioTileEntityTypes.ELITE_NITROGEN_FIXER,
+                BioTileEntityTypes.ULTIMATE_NITROGEN_FIXER
         );
     }
 

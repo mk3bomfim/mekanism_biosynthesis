@@ -15,6 +15,10 @@ import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiMycoBioreactor;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiUltimateHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiUltimateMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiUltimateNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiUltimatePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.client.jei.MycoBioreactorCategory.BioreactorJeiRecipe;
 import com.biosynthesis.mekanism_biosynthesis.common.config.BioConfig;
 import com.biosynthesis.mekanism_biosynthesis.common.recipe.FermenterRecipe;
@@ -197,15 +201,19 @@ public final class BioJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.PYROLYTIC_RETORT), PYROLYTIC_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.ADVANCED_PYROLYTIC_RETORT), PYROLYTIC_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.ELITE_PYROLYTIC_RETORT), PYROLYTIC_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(BioBlocks.ULTIMATE_PYROLYTIC_RETORT), PYROLYTIC_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.MICROBIAL_FERMENTER), FERMENTER_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.ADVANCED_MICROBIAL_FERMENTER), FERMENTER_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.ELITE_MICROBIAL_FERMENTER), FERMENTER_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(BioBlocks.ULTIMATE_MICROBIAL_FERMENTER), FERMENTER_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.HYDROPONIC_CHAMBER), HYDROPONIC_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.ADVANCED_HYDROPONIC_CHAMBER), HYDROPONIC_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.ELITE_HYDROPONIC_CHAMBER), HYDROPONIC_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER), HYDROPONIC_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.NITROGEN_FIXER), NITROGEN_FIXER_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.ADVANCED_NITROGEN_FIXER), NITROGEN_FIXER_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.ELITE_NITROGEN_FIXER), NITROGEN_FIXER_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(BioBlocks.ULTIMATE_NITROGEN_FIXER), NITROGEN_FIXER_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.BIOREACTOR_CASING), MYCO_BIOREACTOR_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.BIOREACTOR_GLASS), MYCO_BIOREACTOR_TYPE);
         registration.addRecipeCatalyst(new ItemStack(BioBlocks.BIOREACTOR_VALVE), MYCO_BIOREACTOR_TYPE);
@@ -311,6 +319,38 @@ public final class BioJeiPlugin implements IModPlugin {
                 GuiEliteNitrogenFixer.PROGRESS_Y,
                 GuiEliteNitrogenFixer.PROGRESS_WIDTH,
                 GuiEliteNitrogenFixer.PROGRESS_HEIGHT,
+                NITROGEN_FIXER_TYPE
+        );
+        registration.addRecipeClickArea(
+                GuiUltimatePyrolyticRetort.class,
+                GuiUltimatePyrolyticRetort.PROGRESS_X,
+                GuiUltimatePyrolyticRetort.PROGRESS_Y,
+                GuiUltimatePyrolyticRetort.PROGRESS_WIDTH,
+                GuiUltimatePyrolyticRetort.PROGRESS_HEIGHT,
+                PYROLYTIC_TYPE
+        );
+        registration.addRecipeClickArea(
+                GuiUltimateMicrobialFermenter.class,
+                GuiUltimateMicrobialFermenter.PROGRESS_X,
+                GuiUltimateMicrobialFermenter.PROGRESS_Y,
+                GuiUltimateMicrobialFermenter.PROGRESS_WIDTH,
+                GuiUltimateMicrobialFermenter.PROGRESS_HEIGHT,
+                FERMENTER_TYPE
+        );
+        registration.addRecipeClickArea(
+                GuiUltimateHydroponicChamber.class,
+                GuiUltimateHydroponicChamber.PROGRESS_X,
+                GuiUltimateHydroponicChamber.PROGRESS_Y,
+                GuiUltimateHydroponicChamber.PROGRESS_WIDTH,
+                GuiUltimateHydroponicChamber.PROGRESS_HEIGHT,
+                HYDROPONIC_TYPE
+        );
+        registration.addRecipeClickArea(
+                GuiUltimateNitrogenFixer.class,
+                GuiUltimateNitrogenFixer.PROGRESS_X,
+                GuiUltimateNitrogenFixer.PROGRESS_Y,
+                GuiUltimateNitrogenFixer.PROGRESS_WIDTH,
+                GuiUltimateNitrogenFixer.PROGRESS_HEIGHT,
                 NITROGEN_FIXER_TYPE
         );
         registration.addRecipeClickArea(

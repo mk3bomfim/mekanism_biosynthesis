@@ -1,0 +1,350 @@
+{
+  "parent": "minecraft:block/block",
+  "children": {
+    "base": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "cullface": "down",
+              "texture": "#chassis"
+            },
+            "east": {
+              "cullface": "east",
+              "texture": "#chassis"
+            },
+            "north": {
+              "cullface": "north",
+              "texture": "#chassis"
+            },
+            "south": {
+              "cullface": "south",
+              "texture": "#chassis"
+            },
+            "up": {
+              "texture": "#chassis"
+            },
+            "west": {
+              "cullface": "west",
+              "texture": "#chassis"
+            }
+          },
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            16,
+            4,
+            16
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                1.5,
+                2.5,
+                15.5,
+                12.0
+              ]
+            },
+            "north": {
+              "texture": "#front"
+            },
+            "south": {
+              "texture": "#port"
+            },
+            "up": {
+              "texture": "#chassis"
+            },
+            "west": {
+              "texture": "#chassis"
+            }
+          },
+          "from": [
+            1.5,
+            4,
+            1.5
+          ],
+          "to": [
+            14.5,
+            13.5,
+            15.5
+          ]
+        },
+        {
+          "faces": {
+            "down": {
+              "texture": "#fins",
+              "uv": [
+                3.0,
+                0.0,
+                13.0,
+                1.5
+              ]
+            },
+            "east": {
+              "texture": "#fins"
+            },
+            "north": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                3.5,
+                1.5,
+                11.0
+              ]
+            },
+            "south": {
+              "texture": "#chassis"
+            },
+            "up": {
+              "texture": "#fins",
+              "uv": [
+                3.0,
+                0.0,
+                13.0,
+                1.5
+              ]
+            },
+            "west": {
+              "texture": "#fins"
+            }
+          },
+          "from": [
+            0,
+            5,
+            3
+          ],
+          "to": [
+            1.5,
+            12.5,
+            13
+          ]
+        },
+        {
+          "faces": {
+            "down": {
+              "texture": "#fins",
+              "uv": [
+                3.0,
+                0.0,
+                13.0,
+                1.5
+              ]
+            },
+            "east": {
+              "texture": "#fins"
+            },
+            "north": {
+              "texture": "#chassis"
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                3.5,
+                1.5,
+                11.0
+              ]
+            },
+            "up": {
+              "texture": "#fins",
+              "uv": [
+                3.0,
+                0.0,
+                13.0,
+                1.5
+              ]
+            },
+            "west": {
+              "texture": "#fins"
+            }
+          },
+          "from": [
+            14.5,
+            5,
+            3
+          ],
+          "to": [
+            16,
+            12.5,
+            13
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                2.0,
+                0.0,
+                14.0,
+                2.3
+              ]
+            },
+            "north": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                0.0,
+                2.0,
+                2.3
+              ]
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                0.0,
+                2.0,
+                2.3
+              ]
+            },
+            "up": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                14.0
+              ]
+            },
+            "west": {
+              "texture": "#chassis",
+              "uv": [
+                2.0,
+                0.0,
+                14.0,
+                2.3
+              ]
+            }
+          },
+          "from": [
+            1.5,
+            13.5,
+            2
+          ],
+          "to": [
+            3.5,
+            15.8,
+            14
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                2.0,
+                0.0,
+                14.0,
+                2.3
+              ]
+            },
+            "north": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                0.0,
+                2.0,
+                2.3
+              ]
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                0.0,
+                2.0,
+                2.3
+              ]
+            },
+            "up": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                2.0,
+                2.0,
+                14.0
+              ]
+            },
+            "west": {
+              "texture": "#chassis",
+              "uv": [
+                2.0,
+                0.0,
+                14.0,
+                2.3
+              ]
+            }
+          },
+          "from": [
+            12.5,
+            13.5,
+            2
+          ],
+          "to": [
+            14.5,
+            15.8,
+            14
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "chassis": "mekanism_biosynthesis:block/ultimate/ultimate_chassis",
+        "fins": "mekanism_biosynthesis:block/ultimate/ultimate_heat_fins",
+        "front": "mekanism_biosynthesis:block/ultimate/ultimate_pyrolytic_front_active",
+        "port": "mekanism_biosynthesis:block/ultimate/ultimate_port_rim"
+      }
+    },
+    "leds": {
+      "elements": [
+        {
+          "faces": {
+            "north": {
+              "neoforge_data": {
+                "block_light": 15,
+                "sky_light": 15
+              },
+              "texture": "#led",
+              "uv": [
+                0.0,
+                0.0,
+                16.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            1.5,
+            4,
+            1.48
+          ],
+          "shade": false,
+          "to": [
+            14.5,
+            13.5,
+            1.5
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "led": "mekanism_biosynthesis:block/ultimate/ultimate_led_active"
+      }
+    }
+  },
+  "item_render_order": [
+    "base",
+    "leds"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "mekanism_biosynthesis:block/ultimate/ultimate_chassis"
+  }
+}

@@ -52,6 +52,10 @@ public class BioLootTableProvider extends LootTableProvider {
             dropSelf(BioBlocks.ELITE_MICROBIAL_FERMENTER.get());
             dropSelf(BioBlocks.ELITE_HYDROPONIC_CHAMBER.get());
             dropSelf(BioBlocks.ELITE_NITROGEN_FIXER.get());
+            dropSelf(BioBlocks.ULTIMATE_PYROLYTIC_RETORT.get());
+            dropSelf(BioBlocks.ULTIMATE_MICROBIAL_FERMENTER.get());
+            dropSelf(BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER.get());
+            dropSelf(BioBlocks.ULTIMATE_NITROGEN_FIXER.get());
         }
 
         @Override
@@ -73,7 +77,11 @@ public class BioLootTableProvider extends LootTableProvider {
                     BioBlocks.ELITE_PYROLYTIC_RETORT.get(),
                     BioBlocks.ELITE_MICROBIAL_FERMENTER.get(),
                     BioBlocks.ELITE_HYDROPONIC_CHAMBER.get(),
-                    BioBlocks.ELITE_NITROGEN_FIXER.get()
+                    BioBlocks.ELITE_NITROGEN_FIXER.get(),
+                    BioBlocks.ULTIMATE_PYROLYTIC_RETORT.get(),
+                    BioBlocks.ULTIMATE_MICROBIAL_FERMENTER.get(),
+                    BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER.get(),
+                    BioBlocks.ULTIMATE_NITROGEN_FIXER.get()
             );
         }
     }

@@ -11,7 +11,7 @@ Documentação técnica e guia completo de mecânicas, blocos, itens, fluidos, q
 | Propriedade | Valor |
 | :--- | :--- |
 | **Mod ID** | `mekanism_biosynthesis` |
-| **Versão** | `1.0.1` (MC `1.21.1` · NeoForge `21.1+` · Mekanism `10.7.19+`) |
+| **Versão** | `1.1.0` (MC `1.21.1` · NeoForge `21.1+` · Mekanism `10.7.19+`) |
 | **Pacote Base** | `com.biosynthesis.mekanism_biosynthesis` |
 | **Java** | Java 21 LTS |
 | **Integrações** | JEI (`jei`), Just Enough Mekanism Multiblocks (`jei_mekanism_multiblocks`), MekaSuit Modules |
@@ -23,13 +23,13 @@ Documentação técnica e guia completo de mecânicas, blocos, itens, fluidos, q
 ### Solo Vivo
 - **`black_dirt` (`BlackDirtBlock`)**: Solo vivo permanentemente hidratado, imune a pisoteio e compatível com qualquer planta (`canSustainPlant` para crops, mudas, flores, fungos, cogumelos, cana-de-açúcar, cacto, bambu e Nether Wart sem necessidade de água adjacente). Acelera o crescimento em coluna até 4 blocos de altura via *random ticks* com multiplicador configurável (**padrão: `3x`**, faixa `1..16`).
 
-### Máquinas (Basic, Advanced & Elite — Upgrade In-World via Tier Installers)
-Todas as 4 máquinas abaixo utilizam modelos 3D `neoforge:composite` (`cutout` + LEDs emissivos `15/15`), renderizadores animados em tempo real (`BlockEntityRenderer`) nos tiers `Advanced`/`Elite` e upgrade direto em mundo via **`Advanced Tier Installer`** (`Basic -> Advanced`) e **`Elite Tier Installer`** (`Advanced -> Elite`):
+### Máquinas (Basic, Advanced, Elite & Ultimate — Upgrade In-World via Tier Installers)
+Todas as 4 máquinas abaixo utilizam modelos 3D `neoforge:composite` (`cutout` + LEDs emissivos `15/15`), renderizadores animados em tempo real (`BlockEntityRenderer`) nos tiers `Advanced`/`Elite`/`Ultimate` e upgrade direto em mundo via **`Advanced Tier Installer`**, **`Elite Tier Installer`** e **`Ultimate Tier Installer`**:
 
-- **`pyrolytic_retort` / `advanced_pyrolytic_retort` / `elite_pyrolytic_retort`**: Retorta pirolítica de `1×1×1` (`1` / `3` / `5` trilhas paralelas).
-- **`microbial_fermenter` / `advanced_microbial_fermenter` / `elite_microbial_fermenter`**: Fermentador microbiano de `1×1×1` (`1` / `3` / `5` trilhas paralelas com Auto-Sort).
-- **`hydroponic_chamber` / `advanced_hydroponic_chamber` / `elite_hydroponic_chamber`**: Câmara hidropônica de **`1×2×1` de altura**, renderizando `1`, `3` ou `5` cultivos simultâneos em quincôncio (vanilla + modded universal via tags/drops).
-- **`nitrogen_fixer` / `advanced_nitrogen_fixer` / `elite_nitrogen_fixer`**: Fixador de nitrogênio atmosférico de `1×1×1` (`1` / `3` / `5` núcleos compressores).
+- **`pyrolytic_retort` / `advanced_*` / `elite_*` / `ultimate_pyrolytic_retort`**: Retorta pirolítica de `1×1×1` (`1` / `3` / `5` / `7` trilhas paralelas).
+- **`microbial_fermenter` / `advanced_*` / `elite_*` / `ultimate_microbial_fermenter`**: Fermentador microbiano de `1×1×1` (`1` / `3` / `5` / `7` trilhas paralelas com Auto-Sort).
+- **`hydroponic_chamber` / `advanced_*` / `elite_*` / `ultimate_hydroponic_chamber`**: Câmara hidropônica de **`1×2×1` de altura**, renderizando `1`, `3`, `5` ou `7` cultivos simultâneos (vanilla + modded universal via tags/drops).
+- **`nitrogen_fixer` / `advanced_*` / `elite_*` / `ultimate_nitrogen_fixer`**: Fixador de nitrogênio atmosférico de `1×1×1` (`1` / `3` / `5` / `7` núcleos compressores).
 
 ### Componentes do Multibloco (`Myco-Bioreactor`)
 - **`bioreactor_casing`**: Estrutura principal estilo Steel Casing Mekanism (obrigatória nas **12 arestas e 8 cantos**) com sistema CTM nativo em 4 quadrantes conectando com casings e válvulas adjacentes.
@@ -93,15 +93,19 @@ Todas as 4 máquinas abaixo utilizam modelos 3D `neoforge:composite` (`cutout` +
 | **Pyrolytic Retort (Basic)** | `60 FE/t` | `40.000 FE` | `1` trilha · Pirólise de biomassa/madeira em `Activated Biochar`, `Wood Vinegar` e `Syngas`. |
 | **Advanced Pyrolytic Retort** | `180 FE/t` | `120.000 FE` | `3` trilhas · `30.000 mB/L` · Overdrive `> 500 K` (`+50%` velocidade térmica, `+25%` `Wood Vinegar`/`Syngas`). |
 | **Elite Pyrolytic Retort** | `300 FE/t` | `250.000 FE` | `5` trilhas · `50.000 mB/L` · Overdrive `> 500 K` (`+100%` velocidade térmica, `+50%` `Wood Vinegar`/`Syngas`). |
+| **Ultimate Pyrolytic Retort** | `500 FE/t` | `500.000 FE` | `7` trilhas · `100.000 mB/L` · Overdrive `> 500 K` (`+150%` velocidade térmica, `+100%` `Wood Vinegar`/`Syngas`). |
 | **Microbial Fermenter (Basic)** | `40 FE/t` | `24.000 FE` | `1` trilha · Fermentação de nutrientes em `Microbial Inoculant` e `Liquid NPK`. |
 | **Advanced Microbial Fermenter** | `120 FE/t` | `72.000 FE` | `3` trilhas · `30.000 mB` · Maturidade `>= 75%` (`-25%` fluido, `+15%` vel., `2x` chance subproduto). |
 | **Elite Microbial Fermenter** | `200 FE/t` | `150.000 FE` | `5` trilhas · `50.000 mB` · Maturidade `>= 60%` (`-40%` fluido, `1.35x` vel., `3x` chance subproduto). |
+| **Ultimate Microbial Fermenter** | `350 FE/t` | `350.000 FE` | `7` trilhas · `100.000 mB` · Maturidade `>= 45%` (`-50%` fluido, `1.65x` vel., `4x` chance subproduto). |
 | **Hydroponic Growth Chamber (Basic)** | `80 FE/t` | `64.000 FE` | `1` cultivo `1×2` · `Water` ou `Liquid NPK` (`4×` vel. + `2×` drops) + `Spectrum Grow Bulb`. |
 | **Advanced Hydroponic Chamber** | `240 FE/t` | `192.000 FE` | `3` cultivos · `6` saídas · `30.000 mB` · Recicla `25%` dos ciclos de fluido. |
 | **Elite Hydroponic Chamber** | `400 FE/t` | `400.000 FE` | `5` cultivos · `10` saídas · `50.000 mB` · Recicla `50%` dos ciclos de fluido (1 a cada 2). |
+| **Ultimate Hydroponic Chamber** | `700 FE/t` | `800.000 FE` | `7` cultivos · `14` saídas · `100.000 mB` · Recicla `75%` dos ciclos de fluido (3 a cada 4). |
 | **Atmospheric Nitrogen Fixer (Basic)** | `250 FE/t` | `120.000 FE` | `1` núcleo · Extrai nitrogênio pelas faces abertas gerando `Ammonia`. |
 | **Advanced Nitrogen Fixer** | `750 FE/t` | `360.000 FE` | `3` núcleos · `30.000 L` · `100%–200%` admissão (sem penalidade) + `1x Humic Compost` a cada `8` ciclos. |
 | **Elite Nitrogen Fixer** | `1.250 FE/t` | `600.000 FE` | `5` núcleos · `50.000 L` · `150%–250%` admissão + `1x Humic Compost` a cada `4` ciclos. |
+| **Ultimate Nitrogen Fixer** | `2.000 FE/t` | `1.000.000 FE` | `7` núcleos · `100.000 L` · `200%–300%` admissão + `1x Humic Compost` a cada `2` ciclos. |
 
 ---
 
@@ -146,10 +150,10 @@ Consome **`100 mB Spent Nuclear Waste`** (ou **`0,5 Sv` de radiação ambiente**
 # Datagen + Build do .jar (Java 21 LTS)
 .\build_mod.bat
 
-# Rodar suíte de GameTests (18 testes automatizados)
+# Rodar suíte de GameTests (23 testes automatizados)
 $env:JAVA_HOME = 'C:\Users\amadeus\AppData\Roaming\PrismLauncher\java\java-runtime-delta'
 .\gradlew.bat runGameTestServer --no-daemon
 ```
 
-- **Artefato gerado**: `build/libs/mekanism_biosynthesis-1.21.1-1.0.1.jar`
+- **Artefato gerado**: `build/libs/mekanism_biosynthesis-1.21.1-1.1.0.jar`
 - **Pasta de instalação no Prism Launcher**: `C:\Users\amadeus\AppData\Roaming\PrismLauncher\instances\1.21.1(2)\minecraft\mods\`

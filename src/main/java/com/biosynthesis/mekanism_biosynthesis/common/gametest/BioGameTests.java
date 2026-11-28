@@ -20,6 +20,10 @@ import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEnti
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityElitePyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimatePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.MycoBioreactorMultiblockData;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.MycoBioreactorMultiblockData.BioreactorMode;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorValve;
@@ -738,6 +742,177 @@ public final class BioGameTests {
             helper.assertTrue(
                     compost.is(BioItems.HUMIC_COMPOST.get()) && compost.getCount() >= 2,
                     "Expected >= 2 bonus Humic Compost every 4 cycles, got " + compost
+            );
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void ultimateTierInstallerUpgradesEliteToUltimate(GameTestHelper helper) {
+        BlockPos absPos = placeMachine(helper, CENTER_POS, BioBlocks.ELITE_PYROLYTIC_RETORT.get());
+        TileEntityElitePyrolyticRetort eliteTile = helper.getBlockEntity(CENTER_POS);
+        ServerLevel level = helper.getLevel();
+
+        injectEnergy(helper, level, absPos, 45_000);
+        for (int i = 0; i < TileEntityElitePyrolyticRetort.LANES; i++) {
+            eliteTile.getInputSlots().get(i).setStack(new ItemStack(Items.OAK_LOG, 3 + i));
+        }
+        eliteTile.getFluidTank().setStack(BioFluids.WOOD_VINEGAR.asStack(3_000));
+        eliteTile.getChemicalTank().setStack(BioChemicals.SYNGAS.asStack(4_000L));
+        eliteTile.getHeatCapacitor().setHeat(130_000.0D);
+        eliteTile.toggleSorting();
+
+        ItemStack installer = new ItemStack(MekanismItems.ULTIMATE_TIER_INSTALLER.get());
+        Player mockPlayer = helper.makeMockPlayer(GameType.SURVIVAL);
+        mockPlayer.setItemInHand(InteractionHand.MAIN_HAND, installer);
+        installer.useOn(new UseOnContext(
+                level,
+                mockPlayer,
+                InteractionHand.MAIN_HAND,
+                installer,
+                new BlockHitResult(Vec3.atCenterOf(absPos), Direction.NORTH, absPos, false)
+        ));
+
+        helper.succeedIf(() -> {
+            helper.assertBlockPresent(BioBlocks.ULTIMATE_PYROLYTIC_RETORT.get(), CENTER_POS);
+            TileEntityUltimatePyrolyticRetort ultTile = helper.getBlockEntity(CENTER_POS);
+            helper.assertValueEqual(7, ultTile.getLaneCount(), "ultimateLanes");
+            helper.assertValueEqual(3_000, ultTile.getFluidTank().getFluidAmount(), "preservedFluidAmount");
+            helper.assertValueEqual(4_000L, ultTile.getChemicalTank().getStored(), "preservedChemicalAmount");
+            int totalLogs = 0;
+            for (int i = 0; i < ultTile.getLaneCount(); i++) {
+                totalLogs += ultTile.getInputSlots().get(i).getStack().getCount();
+            }
+            helper.assertValueEqual(25, totalLogs, "preservedTotalLogsAcrossLanes");
+            helper.assertTrue(ultTile.isSorting(), "Expected Auto-Sort preserved after Ultimate upgrade");
+            helper.assertTrue(ultTile.getTemperature() > 550.0D, "Expected temperature preserved after Ultimate upgrade");
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void ultimatePyrolyticRetortSevenLanesAndHyperOverdrive(GameTestHelper helper) {
+        BlockPos absPos = placeMachine(helper, CENTER_POS, BioBlocks.ULTIMATE_PYROLYTIC_RETORT.get());
+        TileEntityUltimatePyrolyticRetort tile = helper.getBlockEntity(CENTER_POS);
+        ServerLevel level = helper.getLevel();
+
+        injectEnergy(helper, level, absPos, 350_000);
+        tile.getHeatCapacitor().setHeat(300_000.0D);
+        for (int i = 0; i < TileEntityUltimatePyrolyticRetort.LANES; i++) {
+            tile.getInputSlots().get(i).setStack(new ItemStack(Items.OAK_LOG, 4));
+        }
+
+        helper.succeedWhen(() -> {
+            for (int i = 0; i < TileEntityUltimatePyrolyticRetort.LANES; i++) {
+                ItemStack out = tile.getOutputSlots().get(i).getStack();
+                helper.assertTrue(
+                        out.is(BioItems.ACTIVATED_BIOCHAR.get()) && out.getCount() >= 2,
+                        "Expected >= 2 Activated Biochar in Ultimate lane " + i + ", got " + out
+                );
+            }
+            helper.assertTrue(
+                    tile.getFluidTank().getFluidAmount() >= 3_500,
+                    "Expected >= 3500 mB Wood Vinegar (+100% Ultimate overdrive across 7 lanes), got " + tile.getFluidTank().getFluidAmount()
+            );
+            helper.assertTrue(
+                    tile.getChemicalTank().getStored() >= 7_000L,
+                    "Expected >= 7000 mB Syngas (+100% Ultimate overdrive across 7 lanes), got " + tile.getChemicalTank().getStored()
+            );
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 450)
+    public static void ultimateMicrobialFermenterSevenLanesAndSymbiosis(GameTestHelper helper) {
+        BlockPos absPos = placeMachine(helper, CENTER_POS, BioBlocks.ULTIMATE_MICROBIAL_FERMENTER.get());
+        TileEntityUltimateMicrobialFermenter tile = helper.getBlockEntity(CENTER_POS);
+        ServerLevel level = helper.getLevel();
+
+        tile.getComponent().addUpgrades(Upgrade.SPEED, 8);
+        tile.getComponent().addUpgrades(Upgrade.ENERGY, 8);
+        injectEnergy(helper, level, absPos, 500_000);
+        tile.getInputFluidTank().setStack(new FluidStack(Fluids.WATER, 40_000));
+        tile.getPrimaryInputSlots().get(0).setStack(MekanismItems.BIO_FUEL.asStack(56));
+        tile.getSecondaryInputSlots().get(0).setStack(BioItems.ACTIVATED_BIOCHAR.asStack(28));
+        tile.toggleSorting();
+
+        helper.succeedWhen(() -> {
+            helper.assertTrue(
+                    tile.getCultureMaturity() >= 45 && tile.isHighMaturityActive(),
+                    "Expected Ultimate high maturity >= 45, got " + tile.getCultureMaturity()
+            );
+            int producedInoculant = tile.getOutputFluidTank().getFluidAmount();
+            helper.assertTrue(
+                    producedInoculant >= 22_000,
+                    "Expected >= 22000 mB Microbial Inoculant across 7 Ultimate lanes, got " + producedInoculant
+            );
+            int consumedWater = 40_000 - tile.getInputFluidTank().getFluidAmount();
+            helper.assertTrue(
+                    consumedWater < producedInoculant,
+                    "Expected water consumed (" + consumedWater + ") < produced inoculant (" + producedInoculant + ") via 50% maturity savings"
+            );
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 450)
+    public static void ultimateHydroponicChamberHeptaRackAndRecycle(GameTestHelper helper) {
+        BlockPos absPos = placeMachine(helper, CENTER_POS, BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER.get());
+        TileEntityUltimateHydroponicChamber tile = helper.getBlockEntity(CENTER_POS);
+        ServerLevel level = helper.getLevel();
+
+        helper.assertBlockPresent(MekanismBlocks.BOUNDING_BLOCK.get(), CENTER_POS.above());
+        injectEnergy(helper, level, absPos, 600_000);
+        tile.getFluidTank().setStack(BioFluids.LIQUID_NPK.asStack(10_000));
+        tile.getBulbSlot().setStack(BioItems.SPECTRUM_GROW_BULB_BASIC.asStack());
+        tile.getSeedSlots().get(0).setStack(new ItemStack(Items.WHEAT_SEEDS, 1));
+        tile.getSeedSlots().get(1).setStack(new ItemStack(Items.CARROT, 1));
+        tile.getSeedSlots().get(2).setStack(new ItemStack(Items.POTATO, 1));
+        tile.getSeedSlots().get(3).setStack(new ItemStack(Items.BEETROOT_SEEDS, 1));
+        tile.getSeedSlots().get(4).setStack(new ItemStack(Items.SUGAR_CANE, 1));
+        tile.getSeedSlots().get(5).setStack(new ItemStack(Items.BAMBOO, 1));
+        tile.getSeedSlots().get(6).setStack(new ItemStack(Items.MELON_SEEDS, 1));
+
+        helper.succeedWhen(() -> {
+            int wheat = countSlotItems(tile.getOutputSlots(), Items.WHEAT);
+            int carrots = countSlotItems(tile.getOutputSlots(), Items.CARROT);
+            int potatoes = countSlotItems(tile.getOutputSlots(), Items.POTATO);
+            int beetroots = countSlotItems(tile.getOutputSlots(), Items.BEETROOT);
+            int cane = countSlotItems(tile.getOutputSlots(), Items.SUGAR_CANE);
+            int bamboo = countSlotItems(tile.getOutputSlots(), Items.BAMBOO);
+            int melons = countSlotItems(tile.getOutputSlots(), Items.MELON);
+            helper.assertTrue(
+                    wheat >= 4 && carrots >= 6 && potatoes >= 6 && beetroots >= 4 && cane >= 6 && bamboo >= 8 && melons >= 2,
+                    "Expected all 7 Ultimate hydroponic lanes producing"
+            );
+            helper.assertTrue(
+                    tile.getTotalRecycledCycles() >= 6,
+                    "Expected >= 6 recycled cycles (75% closed-loop recycle), got " + tile.getTotalRecycledCycles()
+            );
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void ultimateNitrogenFixerSevenCoresAndBiCycleCompost(GameTestHelper helper) {
+        BlockPos absPos = placeMachine(helper, CENTER_POS, BioBlocks.ULTIMATE_NITROGEN_FIXER.get());
+        TileEntityUltimateNitrogenFixer tile = helper.getBlockEntity(CENTER_POS);
+        ServerLevel level = helper.getLevel();
+
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
+            helper.setBlock(CENTER_POS.relative(dir), Blocks.STONE.defaultBlockState());
+        }
+        helper.assertValueEqual(0, tile.getOpenSides(), "ultimateEnclosedOpenSides");
+        helper.assertValueEqual(200, tile.getAirEfficiencyPercent(), "ultimateEnclosedMinimumEfficiency");
+
+        injectEnergy(helper, level, absPos, 800_000);
+        tile.getInputTank().setStack(MekanismChemicals.HYDROGEN.asStack(10_000L));
+
+        helper.succeedWhen(() -> {
+            ChemicalStack ammonia = tile.getOutputTank().getStack();
+            helper.assertTrue(
+                    ammonia.is(BioChemicals.AMMONIA.get()) && ammonia.getAmount() >= 4_000L,
+                    "Expected >= 4000 mB Ammonia across 7 Ultimate cores, got " + ammonia
+            );
+            ItemStack compost = tile.getBonusOutputSlot().getStack();
+            helper.assertTrue(
+                    compost.is(BioItems.HUMIC_COMPOST.get()) && compost.getCount() >= 4,
+                    "Expected >= 4 bonus Humic Compost every 2 cycles, got " + compost
             );
         });
     }

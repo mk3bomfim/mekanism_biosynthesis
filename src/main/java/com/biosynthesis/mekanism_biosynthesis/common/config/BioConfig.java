@@ -35,6 +35,14 @@ public final class BioConfig {
     public static final ModConfigSpec.IntValue ELITE_HYDROPONIC_CHAMBER_ENERGY_CAPACITY;
     public static final ModConfigSpec.IntValue ELITE_NITROGEN_FIXER_FE_PER_TICK;
     public static final ModConfigSpec.IntValue ELITE_NITROGEN_FIXER_ENERGY_CAPACITY;
+    public static final ModConfigSpec.IntValue ULTIMATE_PYROLYTIC_RETORT_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ULTIMATE_PYROLYTIC_RETORT_ENERGY_CAPACITY;
+    public static final ModConfigSpec.IntValue ULTIMATE_MICROBIAL_FERMENTER_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ULTIMATE_MICROBIAL_FERMENTER_ENERGY_CAPACITY;
+    public static final ModConfigSpec.IntValue ULTIMATE_HYDROPONIC_CHAMBER_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ULTIMATE_HYDROPONIC_CHAMBER_ENERGY_CAPACITY;
+    public static final ModConfigSpec.IntValue ULTIMATE_NITROGEN_FIXER_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ULTIMATE_NITROGEN_FIXER_ENERGY_CAPACITY;
     public static final ModConfigSpec.IntValue BIOREACTOR_MODE_A_FE_PER_TICK;
     public static final ModConfigSpec.IntValue BIOREACTOR_MODE_B_FE_PER_TICK;
 
@@ -128,6 +136,30 @@ public final class BioConfig {
         ELITE_NITROGEN_FIXER_ENERGY_CAPACITY = builder
                 .comment("Internal energy capacity of the Elite Atmospheric Nitrogen Fixer in FE.")
                 .defineInRange("eliteNitrogenFixerEnergyCapacity", 600_000, 1_000, 10_000_000);
+        ULTIMATE_PYROLYTIC_RETORT_FE_PER_TICK = builder
+                .comment("Base FE/t across all 7 lanes consumed by the Ultimate Pyrolytic Retort.")
+                .defineInRange("ultimatePyrolyticRetortFePerTick", 500, 1, 100_000);
+        ULTIMATE_PYROLYTIC_RETORT_ENERGY_CAPACITY = builder
+                .comment("Internal energy capacity of the Ultimate Pyrolytic Retort in FE.")
+                .defineInRange("ultimatePyrolyticRetortEnergyCapacity", 500_000, 1_000, 10_000_000);
+        ULTIMATE_MICROBIAL_FERMENTER_FE_PER_TICK = builder
+                .comment("Base FE/t across all 7 lanes consumed by the Ultimate Microbial Fermenter.")
+                .defineInRange("ultimateMicrobialFermenterFePerTick", 350, 1, 100_000);
+        ULTIMATE_MICROBIAL_FERMENTER_ENERGY_CAPACITY = builder
+                .comment("Internal energy capacity of the Ultimate Microbial Fermenter in FE.")
+                .defineInRange("ultimateMicrobialFermenterEnergyCapacity", 350_000, 1_000, 10_000_000);
+        ULTIMATE_HYDROPONIC_CHAMBER_FE_PER_TICK = builder
+                .comment("Base FE/t across all 7 lanes consumed by the Ultimate Hydroponic Growth Chamber.")
+                .defineInRange("ultimateHydroponicChamberFePerTick", 700, 1, 100_000);
+        ULTIMATE_HYDROPONIC_CHAMBER_ENERGY_CAPACITY = builder
+                .comment("Internal energy capacity of the Ultimate Hydroponic Growth Chamber in FE.")
+                .defineInRange("ultimateHydroponicChamberEnergyCapacity", 800_000, 1_000, 10_000_000);
+        ULTIMATE_NITROGEN_FIXER_FE_PER_TICK = builder
+                .comment("Base FE/t across all 7 cores consumed by the Ultimate Atmospheric Nitrogen Fixer.")
+                .defineInRange("ultimateNitrogenFixerFePerTick", 2_000, 1, 100_000);
+        ULTIMATE_NITROGEN_FIXER_ENERGY_CAPACITY = builder
+                .comment("Internal energy capacity of the Ultimate Atmospheric Nitrogen Fixer in FE.")
+                .defineInRange("ultimateNitrogenFixerEnergyCapacity", 1_000_000, 1_000, 10_000_000);
         BIOREACTOR_MODE_A_FE_PER_TICK = builder
                 .comment("FE/t consumed by the Myco-Bioreactor in Mode A (Bio-Synthesis).")
                 .defineInRange("bioreactorModeAFePerTick", 400, 1, 1_000_000);

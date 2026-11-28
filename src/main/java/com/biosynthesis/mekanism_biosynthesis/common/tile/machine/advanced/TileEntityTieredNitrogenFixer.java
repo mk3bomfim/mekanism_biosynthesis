@@ -53,8 +53,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Shared parallel Nitrogen Fixer parameterized for Advanced (3 cores, 8-cycle compost)
- * and Elite (5 cores, 150%-250% intake turbo, 4-cycle compost) tiers.
+ * Shared parallel Nitrogen Fixer parameterized for Advanced (3 cores, 8-cycle compost),
+ * Elite (5 cores, 4-cycle compost), and Ultimate (7 cores, 200%-300% intake, 2-cycle compost) tiers.
  */
 public abstract class TileEntityTieredNitrogenFixer extends TileEntityConfigurableMachine {
 
@@ -65,7 +65,7 @@ public abstract class TileEntityTieredNitrogenFixer extends TileEntityConfigurab
             Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST
     };
 
-    protected boolean eliteTier;
+    protected FactoryTier tier;
     protected int lanes;
     protected long tankCapacity;
     protected int baseEffectiveSides;
@@ -125,11 +125,27 @@ public abstract class TileEntityTieredNitrogenFixer extends TileEntityConfigurab
     @Override
     protected void presetVariables() {
         super.presetVariables();
-        eliteTier = Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ELITE);
-        lanes = eliteTier ? 5 : 3;
-        tankCapacity = eliteTier ? 50_000L : 30_000L;
-        baseEffectiveSides = eliteTier ? 6 : 4;
-        cyclesPerBonusCompost = eliteTier ? 4 : 8;
+        tier = resolveFactoryTier();
+        switch (tier) {
+            case ULTIMATE -> {
+                lanes = 7;
+                tankCapacity = 100_000L;
+                baseEffectiveSides = 8;
+                cyclesPerBonusCompost = 2;
+            }
+            case ELITE -> {
+                lanes = 5;
+                tankCapacity = 50_000L;
+                baseEffectiveSides = 6;
+                cyclesPerBonusCompost = 4;
+            }
+            default -> {
+                lanes = 3;
+                tankCapacity = 30_000L;
+                baseEffectiveSides = 4;
+                cyclesPerBonusCompost = 8;
+            }
+        }
         operatingTicks = new int[lanes];
         ticksRequired = new int[lanes];
         for (int i = 0; i < lanes; i++) {
@@ -138,6 +154,15 @@ public abstract class TileEntityTieredNitrogenFixer extends TileEntityConfigurab
         cachedInputChemical = ChemicalStack.EMPTY;
         cachedOutputChemical = ChemicalStack.EMPTY;
         recipeCacheDirty = true;
+    }
+
+    private FactoryTier resolveFactoryTier() {
+        if (Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ULTIMATE)) {
+            return FactoryTier.ULTIMATE;
+        }
+        return Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ELITE)
+                ? FactoryTier.ELITE
+                : FactoryTier.ADVANCED;
     }
 
     @NotNull
@@ -161,9 +186,9 @@ public abstract class TileEntityTieredNitrogenFixer extends TileEntityConfigurab
     @Override
     protected IInventorySlotHolder getInitialInventory(IContentsListener listener) {
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
-        int slotY = eliteTier ? 65 : 53;
-        int outX = eliteTier ? 126 : 114;
-        int bonusX = eliteTier ? 89 : 83;
+        int slotY = tier == FactoryTier.ULTIMATE ? 74 : (tier == FactoryTier.ELITE ? 65 : 53);
+        int outX = tier == FactoryTier.ULTIMATE ? 138 : (tier == FactoryTier.ELITE ? 126 : 114);
+        int bonusX = tier == FactoryTier.ULTIMATE ? 95 : (tier == FactoryTier.ELITE ? 89 : 83);
         builder.addSlot(inputSlot = ChemicalInventorySlot.fillOrConvert(inputTank, this::getLevel, listener, 52, slotY));
         builder.addSlot(outputSlot = ChemicalInventorySlot.drain(outputTank, listener, outX, slotY));
         builder.addSlot(bonusOutputSlot = OutputInventorySlot.at(listener, bonusX, slotY));
@@ -350,8 +375,16 @@ public abstract class TileEntityTieredNitrogenFixer extends TileEntityConfigurab
         return sendUpdatePacket;
     }
 
+    public FactoryTier getTier() {
+        return tier;
+    }
+
     public boolean isEliteTier() {
-        return eliteTier;
+        return tier == FactoryTier.ELITE;
+    }
+
+    public boolean isUltimateTier() {
+        return tier == FactoryTier.ULTIMATE;
     }
 
     public int getLaneCount() {

@@ -81,6 +81,11 @@ public class BioBlockStateProvider extends BlockStateProvider {
         registerTieredMicrobialFermenter(BioBlocks.ELITE_MICROBIAL_FERMENTER, "elite_microbial_fermenter", "block/elite/elite_");
         registerTieredHydroponicChamber(BioBlocks.ELITE_HYDROPONIC_CHAMBER, "elite_hydroponic_chamber", "block/elite/elite_");
         registerTieredNitrogenFixer(BioBlocks.ELITE_NITROGEN_FIXER, "elite_nitrogen_fixer", "block/elite/elite_");
+
+        registerTieredPyrolyticRetort(BioBlocks.ULTIMATE_PYROLYTIC_RETORT, "ultimate_pyrolytic_retort", "block/ultimate/ultimate_");
+        registerTieredMicrobialFermenter(BioBlocks.ULTIMATE_MICROBIAL_FERMENTER, "ultimate_microbial_fermenter", "block/ultimate/ultimate_");
+        registerTieredHydroponicChamber(BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER, "ultimate_hydroponic_chamber", "block/ultimate/ultimate_");
+        registerTieredNitrogenFixer(BioBlocks.ULTIMATE_NITROGEN_FIXER, "ultimate_nitrogen_fixer", "block/ultimate/ultimate_");
     }
 
     private void registerSimpleCube(BlockRegistryObject<? extends Block, ?> blockObj) {

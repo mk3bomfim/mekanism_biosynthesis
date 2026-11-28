@@ -41,6 +41,10 @@ public class BioLanguageProvider extends LanguageProvider {
         addBlock(BioBlocks.ELITE_MICROBIAL_FERMENTER, "Elite Microbial Fermenter");
         addBlock(BioBlocks.ELITE_HYDROPONIC_CHAMBER, "Elite Hydroponic Growth Chamber");
         addBlock(BioBlocks.ELITE_NITROGEN_FIXER, "Elite Atmospheric Nitrogen Fixer");
+        addBlock(BioBlocks.ULTIMATE_PYROLYTIC_RETORT, "Ultimate Pyrolytic Retort");
+        addBlock(BioBlocks.ULTIMATE_MICROBIAL_FERMENTER, "Ultimate Microbial Fermenter");
+        addBlock(BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER, "Ultimate Hydroponic Growth Chamber");
+        addBlock(BioBlocks.ULTIMATE_NITROGEN_FIXER, "Ultimate Atmospheric Nitrogen Fixer");
 
         // Container titles (fallback for Mekanism/Vanilla container keys)
         add("container.mekanism_biosynthesis.pyrolytic_retort", "Pyrolytic Retort");
@@ -55,6 +59,10 @@ public class BioLanguageProvider extends LanguageProvider {
         add("container.mekanism_biosynthesis.elite_microbial_fermenter", "Elite Microbial Fermenter");
         add("container.mekanism_biosynthesis.elite_hydroponic_chamber", "Elite Hydroponic Growth Chamber");
         add("container.mekanism_biosynthesis.elite_nitrogen_fixer", "Elite Atmospheric Nitrogen Fixer");
+        add("container.mekanism_biosynthesis.ultimate_pyrolytic_retort", "Ultimate Pyrolytic Retort");
+        add("container.mekanism_biosynthesis.ultimate_microbial_fermenter", "Ultimate Microbial Fermenter");
+        add("container.mekanism_biosynthesis.ultimate_hydroponic_chamber", "Ultimate Hydroponic Growth Chamber");
+        add("container.mekanism_biosynthesis.ultimate_nitrogen_fixer", "Ultimate Atmospheric Nitrogen Fixer");
 
         // Items
         addItem(BioItems.ACTIVATED_BIOCHAR, "Activated Biochar");
@@ -136,6 +144,14 @@ public class BioLanguageProvider extends LanguageProvider {
                 "Penta-rack 1x2 cultivation unit sharing 1 Spectrum Grow Bulb across 5 crops while recycling 50% of nutrient fluid cycles.");
         add(BioLang.DESCRIPTION_ELITE_NITROGEN_FIXER.getTranslationKey(),
                 "5-core turbocharged Haber-Bosch compressor running at 150%-250% intake speed and producing 1x Humic Compost every 4 cycles.");
+        add(BioLang.DESCRIPTION_ULTIMATE_PYROLYTIC_RETORT.getTranslationKey(),
+                "7-lane thermal retort featuring hyper-thermal Overdrive above 500 K (+150% max thermal speed, +100% gas & fluid yield).");
+        add(BioLang.DESCRIPTION_ULTIMATE_MICROBIAL_FERMENTER.getTranslationKey(),
+                "7-lane bio-fermenter with Symbiotic Culture Matrix: activates at 45%, saving 50% fluid and quadrupling solid byproduct odds.");
+        add(BioLang.DESCRIPTION_ULTIMATE_HYDROPONIC_CHAMBER.getTranslationKey(),
+                "Hepta-rack 1x2 cultivation unit sharing 1 Spectrum Grow Bulb across 7 crops while recycling 75% of nutrient fluid cycles.");
+        add(BioLang.DESCRIPTION_ULTIMATE_NITROGEN_FIXER.getTranslationKey(),
+                "7-core quantum Haber-Bosch compressor running at 200%-300% intake speed and producing 1x Humic Compost every 2 cycles.");
 
         add(BioLang.JEI_PYROLYTIC_RETORT.getTranslationKey(), "Pyrolytic Retort");
         add(BioLang.JEI_MICROBIAL_FERMENTER.getTranslationKey(), "Microbial Fermenter");

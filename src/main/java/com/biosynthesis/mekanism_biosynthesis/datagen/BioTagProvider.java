@@ -84,7 +84,11 @@ public final class BioTagProvider {
                             BioBlocks.ELITE_PYROLYTIC_RETORT.get(),
                             BioBlocks.ELITE_MICROBIAL_FERMENTER.get(),
                             BioBlocks.ELITE_HYDROPONIC_CHAMBER.get(),
-                            BioBlocks.ELITE_NITROGEN_FIXER.get()
+                            BioBlocks.ELITE_NITROGEN_FIXER.get(),
+                            BioBlocks.ULTIMATE_PYROLYTIC_RETORT.get(),
+                            BioBlocks.ULTIMATE_MICROBIAL_FERMENTER.get(),
+                            BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER.get(),
+                            BioBlocks.ULTIMATE_NITROGEN_FIXER.get()
                     );
 
             tag(BlockTags.NEEDS_IRON_TOOL)
@@ -104,7 +108,11 @@ public final class BioTagProvider {
                             BioBlocks.ELITE_PYROLYTIC_RETORT.get(),
                             BioBlocks.ELITE_MICROBIAL_FERMENTER.get(),
                             BioBlocks.ELITE_HYDROPONIC_CHAMBER.get(),
-                            BioBlocks.ELITE_NITROGEN_FIXER.get()
+                            BioBlocks.ELITE_NITROGEN_FIXER.get(),
+                            BioBlocks.ULTIMATE_PYROLYTIC_RETORT.get(),
+                            BioBlocks.ULTIMATE_MICROBIAL_FERMENTER.get(),
+                            BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER.get(),
+                            BioBlocks.ULTIMATE_NITROGEN_FIXER.get()
                     );
         }
     }

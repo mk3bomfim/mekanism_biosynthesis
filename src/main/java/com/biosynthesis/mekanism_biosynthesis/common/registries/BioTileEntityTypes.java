@@ -14,6 +14,10 @@ import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEnti
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityElitePyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimateNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.ultimate.TileEntityUltimatePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorCasing;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorIntakeValve;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorValve;
@@ -120,6 +124,38 @@ public final class BioTileEntityTypes {
 
     public static final TileEntityTypeRegistryObject<TileEntityEliteNitrogenFixer> ELITE_NITROGEN_FIXER =
             TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ELITE_NITROGEN_FIXER, TileEntityEliteNitrogenFixer::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityUltimatePyrolyticRetort> ULTIMATE_PYROLYTIC_RETORT =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ULTIMATE_PYROLYTIC_RETORT, TileEntityUltimatePyrolyticRetort::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityUltimateMicrobialFermenter> ULTIMATE_MICROBIAL_FERMENTER =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ULTIMATE_MICROBIAL_FERMENTER, TileEntityUltimateMicrobialFermenter::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityUltimateHydroponicChamber> ULTIMATE_HYDROPONIC_CHAMBER =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER, TileEntityUltimateHydroponicChamber::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityUltimateNitrogenFixer> ULTIMATE_NITROGEN_FIXER =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ULTIMATE_NITROGEN_FIXER, TileEntityUltimateNitrogenFixer::new)
                     .clientTicker(TileEntityMekanism::tickClient)
                     .serverTicker(TileEntityMekanism::tickServer)
                     .withSimple(Capabilities.CONFIG_CARD)

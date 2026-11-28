@@ -5,6 +5,7 @@ import com.biosynthesis.mekanism_biosynthesis.MekaBioSynthesis;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityTieredMicrobialFermenter;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import mekanism.common.tier.FactoryTier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,7 +21,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Renders dynamic fluid column, spinning culture agitator, and orbiting bio-spores for Advanced & Elite Fermenters.
+ * Renders dynamic fluid column, spinning culture agitator, and orbiting bio-spores for Advanced, Elite & Ultimate Fermenters.
  */
 public class RenderTieredMicrobialFermenter<T extends TileEntityTieredMicrobialFermenter> implements BlockEntityRenderer<T> {
 
@@ -28,6 +29,8 @@ public class RenderTieredMicrobialFermenter<T extends TileEntityTieredMicrobialF
     private static final ResourceLocation ADV_GLOW = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/advanced/advanced_led");
     private static final ResourceLocation ELITE_CHASSIS = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/elite/elite_chassis");
     private static final ResourceLocation ELITE_GLOW = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/elite/elite_led");
+    private static final ResourceLocation ULT_CHASSIS = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/ultimate/ultimate_chassis");
+    private static final ResourceLocation ULT_GLOW = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/ultimate/ultimate_led");
 
     public RenderTieredMicrobialFermenter(BlockEntityRendererProvider.Context context) {
     }
@@ -42,12 +45,14 @@ public class RenderTieredMicrobialFermenter<T extends TileEntityTieredMicrobialF
             int packedOverlay
     ) {
         boolean active = tile.getActive();
-        boolean elite = tile.isEliteTier();
+        FactoryTier tier = tile.getTier();
+        boolean elite = tier == FactoryTier.ELITE;
+        boolean ultimate = tier == FactoryTier.ULTIMATE;
         long gameTime = tile.getLevel() == null ? 0L : tile.getLevel().getGameTime();
         float time = gameTime + partialTick;
 
-        TextureAtlasSprite chassis = BioRenderUtil.getBlockSprite(elite ? ELITE_CHASSIS : ADV_CHASSIS);
-        TextureAtlasSprite glow = BioRenderUtil.getBlockSprite(elite ? ELITE_GLOW : ADV_GLOW);
+        TextureAtlasSprite chassis = BioRenderUtil.getBlockSprite(ultimate ? ULT_CHASSIS : (elite ? ELITE_CHASSIS : ADV_CHASSIS));
+        TextureAtlasSprite glow = BioRenderUtil.getBlockSprite(ultimate ? ULT_GLOW : (elite ? ELITE_GLOW : ADV_GLOW));
         RenderType cutout = RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS);
         RenderType translucent = RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS);
 
@@ -75,7 +80,7 @@ public class RenderTieredMicrobialFermenter<T extends TileEntityTieredMicrobialF
                     r, g, b, 0.85F, packedLight, packedOverlay);
         }
 
-        float spinAngle = active ? time * (elite ? 10.5F : 7.5F) : 0.0F;
+        float spinAngle = active ? time * (ultimate ? 14.0F : (elite ? 10.5F : 7.5F)) : 0.0F;
         poseStack.pushPose();
         poseStack.translate(0.5D, 8.5D / 16.0D, 0.5D);
         poseStack.mulPose(Axis.YP.rotationDegrees(spinAngle));
@@ -88,9 +93,9 @@ public class RenderTieredMicrobialFermenter<T extends TileEntityTieredMicrobialF
         poseStack.popPose();
 
         if (active) {
-            int spores = elite ? 6 : 4;
+            int spores = ultimate ? 8 : (elite ? 6 : 4);
             for (int i = 0; i < spores; i++) {
-                float orbit = time * (elite ? 0.18F : 0.14F) + i * ((float) (Math.PI * 2.0D) / spores);
+                float orbit = time * (ultimate ? 0.22F : (elite ? 0.18F : 0.14F)) + i * ((float) (Math.PI * 2.0D) / spores);
                 float radius = 0.16F;
                 float px = 0.5F + radius * Mth.cos(orbit);
                 float pz = 0.5F + radius * Mth.sin(orbit);
@@ -98,7 +103,9 @@ public class RenderTieredMicrobialFermenter<T extends TileEntityTieredMicrobialF
                 BioRenderUtil.renderTintedBox(poseStack, bufferSource, translucent, glow,
                         px - 0.024F, py, pz - 0.024F,
                         px + 0.024F, py + 0.048F, pz + 0.024F,
-                        elite ? 0.30F : 0.45F, 0.95F, elite ? 0.98F : 0.42F,
+                        ultimate ? 0.92F : (elite ? 0.30F : 0.45F),
+                        ultimate ? 0.55F : 0.95F,
+                        ultimate ? 0.96F : (elite ? 0.98F : 0.42F),
                         0.92F, LightTexture.FULL_BRIGHT, packedOverlay);
             }
         }

@@ -3,7 +3,9 @@ package com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite;
 
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioBlocks;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityTieredHydroponicChamber;
+import mekanism.common.upgrade.IUpgradeData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -17,5 +19,10 @@ public class TileEntityEliteHydroponicChamber extends TileEntityTieredHydroponic
 
     public TileEntityEliteHydroponicChamber(BlockPos pos, BlockState state) {
         super(BioBlocks.ELITE_HYDROPONIC_CHAMBER, pos, state);
+    }
+
+    @Override
+    public IUpgradeData getUpgradeData(HolderLookup.Provider provider) {
+        return buildTierUpgradeData(provider);
     }
 }

@@ -53,7 +53,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Shared parallel Microbial Fermenter parameterized for Advanced (3 lanes) and Elite (5 lanes) tiers.
+ * Shared parallel Microbial Fermenter parameterized for Advanced (3), Elite (5), and Ultimate (7) lanes.
  */
 public abstract class TileEntityTieredMicrobialFermenter extends TileEntityConfigurableMachine implements ISortableMachine {
 
@@ -66,7 +66,7 @@ public abstract class TileEntityTieredMicrobialFermenter extends TileEntityConfi
     private static final String NBT_MATURITY = "cultureMaturity";
     private static final String NBT_SORTING = "sorting";
 
-    protected boolean eliteTier;
+    protected FactoryTier tier;
     protected int lanes;
     protected int fluidCapacity;
     protected int highMaturityThreshold;
@@ -134,13 +134,33 @@ public abstract class TileEntityTieredMicrobialFermenter extends TileEntityConfi
     @Override
     protected void presetVariables() {
         super.presetVariables();
-        eliteTier = Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ELITE);
-        lanes = eliteTier ? 5 : 3;
-        fluidCapacity = eliteTier ? 50_000 : 30_000;
-        highMaturityThreshold = eliteTier ? 60 : 75;
-        highMaturityFluidFactor = eliteTier ? 0.60F : 0.75F;
-        highMaturitySpeedMultiplier = eliteTier ? 1.35F : 1.15F;
-        byproductChanceMultiplier = eliteTier ? 3.0F : 2.0F;
+        tier = resolveFactoryTier();
+        switch (tier) {
+            case ULTIMATE -> {
+                lanes = 7;
+                fluidCapacity = 100_000;
+                highMaturityThreshold = 45;
+                highMaturityFluidFactor = 0.50F;
+                highMaturitySpeedMultiplier = 1.65F;
+                byproductChanceMultiplier = 4.0F;
+            }
+            case ELITE -> {
+                lanes = 5;
+                fluidCapacity = 50_000;
+                highMaturityThreshold = 60;
+                highMaturityFluidFactor = 0.60F;
+                highMaturitySpeedMultiplier = 1.35F;
+                byproductChanceMultiplier = 3.0F;
+            }
+            default -> {
+                lanes = 3;
+                fluidCapacity = 30_000;
+                highMaturityThreshold = 75;
+                highMaturityFluidFactor = 0.75F;
+                highMaturitySpeedMultiplier = 1.15F;
+                byproductChanceMultiplier = 2.0F;
+            }
+        }
         operatingTicks = new int[lanes];
         baseRecipeTicks = new int[lanes];
         ticksRequired = new int[lanes];
@@ -151,6 +171,15 @@ public abstract class TileEntityTieredMicrobialFermenter extends TileEntityConfi
             ticksRequired[i] = BASE_TICKS_REQUIRED;
             recipeCacheDirty[i] = true;
         }
+    }
+
+    private FactoryTier resolveFactoryTier() {
+        if (Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ULTIMATE)) {
+            return FactoryTier.ULTIMATE;
+        }
+        return Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ELITE)
+                ? FactoryTier.ELITE
+                : FactoryTier.ADVANCED;
     }
 
     @NotNull
@@ -181,8 +210,8 @@ public abstract class TileEntityTieredMicrobialFermenter extends TileEntityConfi
         List<InputInventorySlot> primaries = new ArrayList<>(lanes);
         List<InputInventorySlot> secondaries = new ArrayList<>(lanes);
         List<OutputInventorySlot> outs = new ArrayList<>(lanes);
-        int xStart = eliteTier ? 52 : 53;
-        int xPitch = eliteTier ? 26 : 28;
+        int xStart = tier == FactoryTier.ULTIMATE ? 49 : (tier == FactoryTier.ELITE ? 52 : 53);
+        int xPitch = tier == FactoryTier.ULTIMATE ? 24 : (tier == FactoryTier.ELITE ? 26 : 28);
         for (int i = 0; i < lanes; i++) {
             final int lane = i;
             int x = xStart + i * xPitch;
@@ -478,8 +507,20 @@ public abstract class TileEntityTieredMicrobialFermenter extends TileEntityConfi
         return sorting;
     }
 
+    public FactoryTier getTier() {
+        return tier;
+    }
+
     public boolean isEliteTier() {
-        return eliteTier;
+        return tier == FactoryTier.ELITE;
+    }
+
+    public boolean isUltimateTier() {
+        return tier == FactoryTier.ULTIMATE;
+    }
+
+    public int getByproductMultiplierInt() {
+        return Math.round(byproductChanceMultiplier);
     }
 
     public int getLaneCount() {

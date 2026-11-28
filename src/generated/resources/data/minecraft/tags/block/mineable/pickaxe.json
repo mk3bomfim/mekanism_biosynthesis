@@ -15,6 +15,10 @@
     "mekanism_biosynthesis:elite_pyrolytic_retort",
     "mekanism_biosynthesis:elite_microbial_fermenter",
     "mekanism_biosynthesis:elite_hydroponic_chamber",
-    "mekanism_biosynthesis:elite_nitrogen_fixer"
+    "mekanism_biosynthesis:elite_nitrogen_fixer",
+    "mekanism_biosynthesis:ultimate_pyrolytic_retort",
+    "mekanism_biosynthesis:ultimate_microbial_fermenter",
+    "mekanism_biosynthesis:ultimate_hydroponic_chamber",
+    "mekanism_biosynthesis:ultimate_nitrogen_fixer"
   ]
 }

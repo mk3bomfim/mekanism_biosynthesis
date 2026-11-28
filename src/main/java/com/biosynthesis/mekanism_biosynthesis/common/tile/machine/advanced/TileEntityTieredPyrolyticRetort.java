@@ -62,7 +62,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Shared parallel Pyrolytic Retort implementation parameterized for Advanced (3 lanes) and Elite (5 lanes) tiers.
+ * Shared parallel Pyrolytic Retort parameterized for Advanced (3), Elite (5), and Ultimate (7) lanes.
  */
 public abstract class TileEntityTieredPyrolyticRetort extends TileEntityConfigurableMachine implements ISortableMachine {
 
@@ -74,7 +74,7 @@ public abstract class TileEntityTieredPyrolyticRetort extends TileEntityConfigur
     private static final String NBT_OPERATING_TICKS = "operating_ticks";
     private static final String NBT_SORTING = "sorting";
 
-    protected boolean eliteTier;
+    protected FactoryTier tier;
     protected int lanes;
     protected int fluidCapacity;
     protected long chemicalCapacity;
@@ -130,13 +130,33 @@ public abstract class TileEntityTieredPyrolyticRetort extends TileEntityConfigur
     @Override
     protected void presetVariables() {
         super.presetVariables();
-        eliteTier = Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ELITE);
-        lanes = eliteTier ? 5 : 3;
-        fluidCapacity = eliteTier ? 50_000 : 30_000;
-        chemicalCapacity = eliteTier ? 50_000L : 30_000L;
-        heatCapacity = eliteTier ? 200.0 : 150.0;
-        overdriveMaxSpeedBonus = eliteTier ? 1.00 : 0.50;
-        fluidChemicalRecoveryMultiplier = eliteTier ? 1.50 : 1.25;
+        tier = resolveFactoryTier();
+        switch (tier) {
+            case ULTIMATE -> {
+                lanes = 7;
+                fluidCapacity = 100_000;
+                chemicalCapacity = 100_000L;
+                heatCapacity = 300.0;
+                overdriveMaxSpeedBonus = 1.50;
+                fluidChemicalRecoveryMultiplier = 2.00;
+            }
+            case ELITE -> {
+                lanes = 5;
+                fluidCapacity = 50_000;
+                chemicalCapacity = 50_000L;
+                heatCapacity = 200.0;
+                overdriveMaxSpeedBonus = 1.00;
+                fluidChemicalRecoveryMultiplier = 1.50;
+            }
+            default -> {
+                lanes = 3;
+                fluidCapacity = 30_000;
+                chemicalCapacity = 30_000L;
+                heatCapacity = 150.0;
+                overdriveMaxSpeedBonus = 0.50;
+                fluidChemicalRecoveryMultiplier = 1.25;
+            }
+        }
         operatingTicks = new int[lanes];
         ticksRequired = new int[lanes];
         cachedRecipes = new PyrolyticRecipe[lanes];
@@ -148,6 +168,15 @@ public abstract class TileEntityTieredPyrolyticRetort extends TileEntityConfigur
             cachedInputItems[i] = ItemStack.EMPTY;
             recipeCacheDirty[i] = true;
         }
+    }
+
+    private FactoryTier resolveFactoryTier() {
+        if (Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ULTIMATE)) {
+            return FactoryTier.ULTIMATE;
+        }
+        return Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ELITE)
+                ? FactoryTier.ELITE
+                : FactoryTier.ADVANCED;
     }
 
     private static void setAllSides(@Nullable ConfigInfo info, DataType type) {
@@ -214,8 +243,8 @@ public abstract class TileEntityTieredPyrolyticRetort extends TileEntityConfigur
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
         List<InputInventorySlot> ins = new ArrayList<>(lanes);
         List<OutputInventorySlot> outs = new ArrayList<>(lanes);
-        int xStart = eliteTier ? 34 : 35;
-        int xPitch = eliteTier ? 26 : 28;
+        int xStart = tier == FactoryTier.ULTIMATE ? 32 : (tier == FactoryTier.ELITE ? 34 : 35);
+        int xPitch = tier == FactoryTier.ULTIMATE ? 24 : (tier == FactoryTier.ELITE ? 26 : 28);
         for (int i = 0; i < lanes; i++) {
             int laneIndex = i;
             int x = xStart + i * xPitch;
@@ -462,8 +491,16 @@ public abstract class TileEntityTieredPyrolyticRetort extends TileEntityConfigur
         return sorting;
     }
 
+    public FactoryTier getTier() {
+        return tier;
+    }
+
     public boolean isEliteTier() {
-        return eliteTier;
+        return tier == FactoryTier.ELITE;
+    }
+
+    public boolean isUltimateTier() {
+        return tier == FactoryTier.ULTIMATE;
     }
 
     public int getLaneCount() {

@@ -61,8 +61,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Shared parallel Hydroponic Chamber (1x2x1) parameterized for Advanced (3 lanes, 25% fluid recycle)
- * and Elite (5 lanes, 50% fluid recycle) tiers.
+ * Shared parallel Hydroponic Chamber (1x2x1) parameterized for Advanced (3 lanes, 25% recycle),
+ * Elite (5 lanes, 50% recycle), and Ultimate (7 lanes, 75% recycle) tiers.
  */
 public abstract class TileEntityTieredHydroponicChamber extends TileEntityConfigurableMachine implements IBoundingBlock {
 
@@ -79,11 +79,11 @@ public abstract class TileEntityTieredHydroponicChamber extends TileEntityConfig
     private static final String NBT_RECYCLED_CYCLES = "recycledCycles";
     private static final String NBT_REMAINDERS = "yieldRemainders";
 
-    protected boolean eliteTier;
+    protected FactoryTier tier;
     protected int lanes;
     protected int outputSlotCount;
     protected int fluidCapacity;
-    protected int recycleEveryN;
+    protected int recycleKeepEveryN;
 
     protected MachineEnergyContainer<TileEntityTieredHydroponicChamber> energyContainer;
     protected BasicFluidTank fluidTank;
@@ -148,11 +148,25 @@ public abstract class TileEntityTieredHydroponicChamber extends TileEntityConfig
     @Override
     protected void presetVariables() {
         super.presetVariables();
-        eliteTier = Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ELITE);
-        lanes = eliteTier ? 5 : 3;
+        tier = resolveFactoryTier();
+        switch (tier) {
+            case ULTIMATE -> {
+                lanes = 7;
+                fluidCapacity = 100_000;
+                recycleKeepEveryN = 4; // pays fluid only on every 4th cycle -> 75% recycled
+            }
+            case ELITE -> {
+                lanes = 5;
+                fluidCapacity = 50_000;
+                recycleKeepEveryN = 2; // 50% recycled
+            }
+            default -> {
+                lanes = 3;
+                fluidCapacity = 30_000;
+                recycleKeepEveryN = 4; // recycled every 4th cycle -> 25% recycled
+            }
+        }
         outputSlotCount = lanes * 2;
-        fluidCapacity = eliteTier ? 50_000 : 30_000;
-        recycleEveryN = eliteTier ? 2 : 4;
         operatingTicks = new int[lanes];
         baseRecipeTicks = new int[lanes];
         ticksRequired = new int[lanes];
@@ -171,6 +185,22 @@ public abstract class TileEntityTieredHydroponicChamber extends TileEntityConfig
             ticksRequired[i] = BASE_TICKS_REQUIRED;
             recipeCacheDirty[i] = true;
         }
+    }
+
+    private FactoryTier resolveFactoryTier() {
+        if (Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ULTIMATE)) {
+            return FactoryTier.ULTIMATE;
+        }
+        return Attribute.matches(getBlockHolder(), AttributeTier.class, attr -> attr.tier() == FactoryTier.ELITE)
+                ? FactoryTier.ELITE
+                : FactoryTier.ADVANCED;
+    }
+
+    private boolean isCycleRecycled(int cycleIndex) {
+        if (tier == FactoryTier.ULTIMATE) {
+            return (cycleIndex % recycleKeepEveryN) != (recycleKeepEveryN - 1);
+        }
+        return (cycleIndex % recycleKeepEveryN) == (recycleKeepEveryN - 1);
     }
 
     @NotNull
@@ -201,8 +231,8 @@ public abstract class TileEntityTieredHydroponicChamber extends TileEntityConfig
             listener.onContentsChanged();
         };
 
-        int xStart = eliteTier ? 54 : 55;
-        int xPitch = 28;
+        int xStart = tier == FactoryTier.ULTIMATE ? 51 : (tier == FactoryTier.ELITE ? 54 : 55);
+        int xPitch = tier == FactoryTier.ULTIMATE ? 26 : 28;
         List<InputInventorySlot> seeds = new ArrayList<>(lanes);
         for (int i = 0; i < lanes; i++) {
             final int lane = i;
@@ -289,7 +319,7 @@ public abstract class TileEntityTieredHydroponicChamber extends TileEntityConfig
                 continue;
             }
 
-            boolean nextCycleRecycled = (totalCyclesCompleted % recycleEveryN) == (recycleEveryN - 1);
+            boolean nextCycleRecycled = isCycleRecycled(totalCyclesCompleted);
             int requiredFluid = nextCycleRecycled ? 1 : (isNpkFluid ? NPK_COST_PER_CYCLE : WATER_COST_PER_CYCLE);
             boolean hasFluid = (isNpkFluid || isWaterFluid) && fluidTank.getFluidAmount() >= requiredFluid;
 
@@ -308,7 +338,7 @@ public abstract class TileEntityTieredHydroponicChamber extends TileEntityConfig
             }
 
             if (operatingTicks[i] >= ticksRequired[i]) {
-                boolean recycled = (totalCyclesCompleted % recycleEveryN) == (recycleEveryN - 1);
+                boolean recycled = isCycleRecycled(totalCyclesCompleted);
                 int fluidCost = isNpkFluid ? NPK_COST_PER_CYCLE : WATER_COST_PER_CYCLE;
                 completeCycle(i, recipe, recycled ? 0 : fluidCost, yieldMultiplier);
                 totalCyclesCompleted++;
@@ -636,8 +666,16 @@ public abstract class TileEntityTieredHydroponicChamber extends TileEntityConfig
         setChanged();
     }
 
+    public FactoryTier getTier() {
+        return tier;
+    }
+
     public boolean isEliteTier() {
-        return eliteTier;
+        return tier == FactoryTier.ELITE;
+    }
+
+    public boolean isUltimateTier() {
+        return tier == FactoryTier.ULTIMATE;
     }
 
     public int getLaneCount() {
