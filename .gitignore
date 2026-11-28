@@ -16,7 +16,7 @@ run/
 *.log
 
 # External authoring/helper scripts and raw workspace notes (not part of mod runtime)
-scripts/
-tools/
-models/
+/scripts/
+/tools/
+/models/
 SYSTEM.md

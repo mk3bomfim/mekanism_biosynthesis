@@ -30,14 +30,17 @@ import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.prefab.TileEntityConfigurableMachine;
+import mekanism.common.upgrade.IUpgradeData;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -368,5 +371,24 @@ public class TileEntityNitrogenFixer extends TileEntityConfigurableMachine {
         container.track(SyncableInt.create(() -> ticksRequired, value -> ticksRequired = value));
         container.track(SyncableInt.create(() -> openSides, value -> openSides = value));
         container.track(SyncableLong.create(() -> clientEnergyUsed, value -> clientEnergyUsed = value));
+    }
+
+    @Override
+    public IUpgradeData getUpgradeData(HolderLookup.Provider provider) {
+        return new BioMachineUpgradeData(
+                provider,
+                redstone,
+                getControlType(),
+                energyContainer.getEnergy(),
+                List.of(),
+                List.of(inputTank.getStack(), outputTank.getStack()),
+                operatingTicks,
+                List.of(),
+                List.of(),
+                ItemStack.EMPTY,
+                energySlot.getStack(),
+                0.0D,
+                getComponents()
+        );
     }
 }

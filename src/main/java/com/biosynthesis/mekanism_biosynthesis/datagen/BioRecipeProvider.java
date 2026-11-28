@@ -153,6 +153,94 @@ public class BioRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_alloy_biocarbon", has(BioItems.ALLOY_BIOCARBON))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BioBlocks.ADVANCED_PYROLYTIC_RETORT)
+                .pattern("ACA")
+                .pattern("IMI")
+                .pattern("ACA")
+                .define('A', BioItems.ALLOY_BIOCARBON)
+                .define('C', MekanismTags.Items.CIRCUITS_ADVANCED)
+                .define('I', MekanismTags.Items.ALLOYS_INFUSED)
+                .define('M', BioBlocks.PYROLYTIC_RETORT)
+                .unlockedBy("has_pyrolytic_retort", has(BioBlocks.PYROLYTIC_RETORT))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BioBlocks.ADVANCED_MICROBIAL_FERMENTER)
+                .pattern("ACA")
+                .pattern("IMI")
+                .pattern("ACA")
+                .define('A', BioItems.ALLOY_BIOCARBON)
+                .define('C', MekanismTags.Items.CIRCUITS_ADVANCED)
+                .define('I', MekanismTags.Items.ALLOYS_INFUSED)
+                .define('M', BioBlocks.MICROBIAL_FERMENTER)
+                .unlockedBy("has_microbial_fermenter", has(BioBlocks.MICROBIAL_FERMENTER))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BioBlocks.ADVANCED_HYDROPONIC_CHAMBER)
+                .pattern("ACA")
+                .pattern("IMI")
+                .pattern("ACA")
+                .define('A', BioItems.BIO_POLYMER_SHEET)
+                .define('C', MekanismTags.Items.CIRCUITS_ADVANCED)
+                .define('I', MekanismTags.Items.ALLOYS_INFUSED)
+                .define('M', BioBlocks.HYDROPONIC_CHAMBER)
+                .unlockedBy("has_hydroponic_chamber", has(BioBlocks.HYDROPONIC_CHAMBER))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BioBlocks.ADVANCED_NITROGEN_FIXER)
+                .pattern("ACA")
+                .pattern("IMI")
+                .pattern("ACA")
+                .define('A', BioItems.ALLOY_BIOCARBON)
+                .define('C', MekanismTags.Items.CIRCUITS_ADVANCED)
+                .define('I', MekanismTags.Items.ALLOYS_INFUSED)
+                .define('M', BioBlocks.NITROGEN_FIXER)
+                .unlockedBy("has_nitrogen_fixer", has(BioBlocks.NITROGEN_FIXER))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BioBlocks.ELITE_PYROLYTIC_RETORT)
+                .pattern("ACA")
+                .pattern("IMI")
+                .pattern("ACA")
+                .define('A', BioItems.ALLOY_BIOCARBON)
+                .define('C', MekanismTags.Items.CIRCUITS_ELITE)
+                .define('I', MekanismTags.Items.ALLOYS_REINFORCED)
+                .define('M', BioBlocks.ADVANCED_PYROLYTIC_RETORT)
+                .unlockedBy("has_advanced_pyrolytic_retort", has(BioBlocks.ADVANCED_PYROLYTIC_RETORT))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BioBlocks.ELITE_MICROBIAL_FERMENTER)
+                .pattern("ACA")
+                .pattern("IMI")
+                .pattern("ACA")
+                .define('A', BioItems.ALLOY_BIOCARBON)
+                .define('C', MekanismTags.Items.CIRCUITS_ELITE)
+                .define('I', MekanismTags.Items.ALLOYS_REINFORCED)
+                .define('M', BioBlocks.ADVANCED_MICROBIAL_FERMENTER)
+                .unlockedBy("has_advanced_microbial_fermenter", has(BioBlocks.ADVANCED_MICROBIAL_FERMENTER))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BioBlocks.ELITE_HYDROPONIC_CHAMBER)
+                .pattern("ACA")
+                .pattern("IMI")
+                .pattern("ACA")
+                .define('A', BioItems.BIO_POLYMER_SHEET)
+                .define('C', MekanismTags.Items.CIRCUITS_ELITE)
+                .define('I', MekanismTags.Items.ALLOYS_REINFORCED)
+                .define('M', BioBlocks.ADVANCED_HYDROPONIC_CHAMBER)
+                .unlockedBy("has_advanced_hydroponic_chamber", has(BioBlocks.ADVANCED_HYDROPONIC_CHAMBER))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BioBlocks.ELITE_NITROGEN_FIXER)
+                .pattern("ACA")
+                .pattern("IMI")
+                .pattern("ACA")
+                .define('A', BioItems.ALLOY_BIOCARBON)
+                .define('C', MekanismTags.Items.CIRCUITS_ELITE)
+                .define('I', MekanismTags.Items.ALLOYS_REINFORCED)
+                .define('M', BioBlocks.ADVANCED_NITROGEN_FIXER)
+                .unlockedBy("has_advanced_nitrogen_fixer", has(BioBlocks.ADVANCED_NITROGEN_FIXER))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BioItems.BOTANICAL_SCANNER)
                 .pattern("AGA")
                 .pattern("CEC")

@@ -6,6 +6,14 @@ import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityHydr
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityElitePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorCasing;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorIntakeValve;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorValve;
@@ -48,6 +56,70 @@ public final class BioTileEntityTypes {
 
     public static final TileEntityTypeRegistryObject<TileEntityNitrogenFixer> NITROGEN_FIXER =
             TILE_ENTITY_TYPES.mekBuilder(BioBlocks.NITROGEN_FIXER, TileEntityNitrogenFixer::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityAdvancedPyrolyticRetort> ADVANCED_PYROLYTIC_RETORT =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ADVANCED_PYROLYTIC_RETORT, TileEntityAdvancedPyrolyticRetort::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityAdvancedMicrobialFermenter> ADVANCED_MICROBIAL_FERMENTER =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ADVANCED_MICROBIAL_FERMENTER, TileEntityAdvancedMicrobialFermenter::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityAdvancedHydroponicChamber> ADVANCED_HYDROPONIC_CHAMBER =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ADVANCED_HYDROPONIC_CHAMBER, TileEntityAdvancedHydroponicChamber::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityAdvancedNitrogenFixer> ADVANCED_NITROGEN_FIXER =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ADVANCED_NITROGEN_FIXER, TileEntityAdvancedNitrogenFixer::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityElitePyrolyticRetort> ELITE_PYROLYTIC_RETORT =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ELITE_PYROLYTIC_RETORT, TileEntityElitePyrolyticRetort::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityEliteMicrobialFermenter> ELITE_MICROBIAL_FERMENTER =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ELITE_MICROBIAL_FERMENTER, TileEntityEliteMicrobialFermenter::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityEliteHydroponicChamber> ELITE_HYDROPONIC_CHAMBER =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ELITE_HYDROPONIC_CHAMBER, TileEntityEliteHydroponicChamber::new)
+                    .clientTicker(TileEntityMekanism::tickClient)
+                    .serverTicker(TileEntityMekanism::tickServer)
+                    .withSimple(Capabilities.CONFIG_CARD)
+                    .withSimple(Capabilities.CONFIGURABLE)
+                    .build();
+
+    public static final TileEntityTypeRegistryObject<TileEntityEliteNitrogenFixer> ELITE_NITROGEN_FIXER =
+            TILE_ENTITY_TYPES.mekBuilder(BioBlocks.ELITE_NITROGEN_FIXER, TileEntityEliteNitrogenFixer::new)
                     .clientTicker(TileEntityMekanism::tickClient)
                     .serverTicker(TileEntityMekanism::tickServer)
                     .withSimple(Capabilities.CONFIG_CARD)

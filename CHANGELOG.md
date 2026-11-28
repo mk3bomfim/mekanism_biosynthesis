@@ -1,0 +1,38 @@
+# Changelog — Mekanism: Bio-Synthesis
+
+All notable changes to **Mekanism: Bio-Synthesis** (`mekanism_biosynthesis`, Minecraft 1.21.1 / NeoForge + Mekanism 10.7) are documented in this file.
+
+---
+
+## [1.0.1] — Advanced & Elite Machine Tiers
+
+### Added
+- **Advanced Tier Machines (`#C9071F` Mekanism Dark Red, `3` parallel lanes/cores, `30,000 mB/L` tanks):**
+  - `advanced_pyrolytic_retort` (`180 FE/t`, `120,000 FE`): Regenerative Overdrive above `500 K` granting up to `+50%` extra thermal speed and `+25%` bonus `Wood Vinegar` / `Syngas` recovery.
+  - `advanced_microbial_fermenter` (`120 FE/t`, `72,000 FE`): Continuous Culture Matrix (`>= 75%` maturity saves `25%` input fluid, grants `+15%` speed, and `2x` solid byproduct odds) + Auto-Sort.
+  - `advanced_hydroponic_chamber` (`240 FE/t`, `192,000 FE`, `1x2x1`): Triple-Rack cultivates `3` simultaneous crops sharing `1` `Spectrum Grow Bulb`, `6` output slots, and `25%` closed-loop nutrient cycle recycling.
+  - `advanced_nitrogen_fixer` (`750 FE/t`, `360,000 FE`): 3-core Turbocharged Intake (`100%` enclosed baseline up to `200%` with 4 open faces) and bonus `1x Humic Compost` every `8` cycles.
+- **Elite Tier Machines (`#2CB7BD / #2ADBE1` Mekanism Elite Cyan, `5` parallel lanes/cores, `50,000 mB/L` tanks):**
+  - `elite_pyrolytic_retort` (`300 FE/t`, `250,000 FE`, Heat Capacity `200.0`): Plasma Regenerative Overdrive above `500 K` granting up to `+100%` thermal speed and `+50%` extra `Wood Vinegar` / `Syngas` yield.
+  - `elite_microbial_fermenter` (`200 FE/t`, `150,000 FE`): Continuous Culture Matrix threshold lowered to `60%`, saving `40%` input fluid, boosting speed to `1.35x`, and tripling (`3x`) solid byproduct odds.
+  - `elite_hydroponic_chamber` (`400 FE/t`, `400,000 FE`, `1x2x1`): Penta-Rack cultivates `5` crops simultaneously in quincunx formation sharing `1` `Spectrum Grow Bulb`, `10` output slots, and `50%` nutrient cycle recycling.
+  - `elite_nitrogen_fixer` (`1,250 FE/t`, `600,000 FE`): 5-core pressurized intake running at `150%` enclosed up to `250%` open speed, generating bonus `1x Humic Compost` every `4` cycles.
+- **3D Sculpted Models, Emissive Overlays & Real-Time BERs:**
+  - Multi-part `neoforge:composite` 3D block models (`cutout` + fullbright `15/15` LED layers) across all `Advanced` and `Elite` variants.
+  - Animated `BlockEntityRenderer`s (`RenderTieredPyrolyticRetort`, `RenderTieredMicrobialFermenter`, `RenderTieredHydroponicChamber`, `RenderTieredNitrogenFixer`).
+- **In-World Mekanism Tier Installer Support & JEI Integration:**
+  - Direct right-click in-world upgrades (`Basic -> Advanced -> Elite`) via Mekanism's `Advanced Tier Installer` and `Elite Tier Installer` preserving energy, fluids, chemicals, heat, inventory, side config, and Mekanism upgrades.
+  - Shaped crafting recipes, Auto-Sort network packet (`BioToggleSortPacket`), parallel GUIs, and JEI category catalysts/click areas.
+- **Automated Verification:**
+  - Expanded NeoForge GameTest suite to `18` automated server tests covering both Advanced and Elite parallel lanes, unique mechanics, and Tier Installer state preservation.
+
+### Changed
+- Added automatic version property expansion (`minecraft_version`, `mod_version`) in `build.gradle` for `META-INF/neoforge.mods.toml` and bumped mod version to `1.21.1-1.0.1`.
+
+---
+
+## [1.0.0] — Initial Alpha Release
+- Core Bio-Synthesis processing loop: `Pyrolytic Retort`, `Microbial Fermenter`, `Hydroponic Growth Chamber` (`1x2x1`), `Atmospheric Nitrogen Fixer`.
+- `Black Dirt` universally compatible hydrated living soil (`3x` random-tick growth multiplier).
+- Scalable `Myco-Bioreactor` hollow multiblock (`3x3x3` to `7x7x7`) with Mode A (`Bio-Synthesis`), Mode B (`Myco-Remediation`), CTM textures, spatial audio, and floating internal chamber renders.
+- `Spectrum Grow Bulb`s (`Basic`, `Advanced`, `Elite`, `Ultimate`), `Botanical Scanner`, `Nutrient Capsule`, `Biocarbon Alloy`, `Mycelial Fiber`, `Bio-Polymer Sheet`, `Neutralized Ash`, and MekaSuit modules (`Photosynthetic Unit`, `Myco-Detox Unit`).

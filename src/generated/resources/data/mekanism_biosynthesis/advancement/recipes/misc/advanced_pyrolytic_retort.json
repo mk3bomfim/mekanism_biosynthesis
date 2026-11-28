@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pyrolytic_retort": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism_biosynthesis:pyrolytic_retort"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "mekanism_biosynthesis:advanced_pyrolytic_retort"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pyrolytic_retort"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mekanism_biosynthesis:advanced_pyrolytic_retort"
+    ]
+  }
+}

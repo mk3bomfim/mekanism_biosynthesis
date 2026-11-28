@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "mekanism_biosynthesis:alloy_biocarbon"
+    },
+    "C": {
+      "tag": "c:circuits/advanced"
+    },
+    "I": {
+      "tag": "mekanism:alloys/infused"
+    },
+    "M": {
+      "item": "mekanism_biosynthesis:pyrolytic_retort"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "IMI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:advanced_pyrolytic_retort"
+  }
+}

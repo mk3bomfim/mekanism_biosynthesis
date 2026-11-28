@@ -10,6 +10,7 @@ import mekanism.api.AutomationType;
 import mekanism.api.IContentsListener;
 import mekanism.api.RelativeSide;
 import mekanism.api.Upgrade;
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.fluid.IExtendedFluidTank;
 import mekanism.common.capabilities.energy.MachineEnergyContainer;
 import mekanism.common.capabilities.fluid.BasicFluidTank;
@@ -30,6 +31,7 @@ import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.prefab.TileEntityConfigurableMachine;
+import mekanism.common.upgrade.IUpgradeData;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -376,5 +378,24 @@ public class TileEntityMicrobialFermenter extends TileEntityConfigurableMachine 
 
     public OutputInventorySlot getOutputSlot() {
         return outputSlot;
+    }
+
+    @Override
+    public IUpgradeData getUpgradeData(HolderLookup.Provider provider) {
+        return new BioMachineUpgradeData(
+                provider,
+                redstone,
+                getControlType(),
+                energyContainer.getEnergy(),
+                List.of(inputFluidTank.getFluid(), outputFluidTank.getFluid()),
+                List.of(),
+                operatingTicks,
+                List.of(primaryInputSlot.getStack(), secondaryInputSlot.getStack()),
+                List.of(outputSlot.getStack()),
+                ItemStack.EMPTY,
+                energySlot.getStack(),
+                0.0D,
+                getComponents()
+        );
     }
 }

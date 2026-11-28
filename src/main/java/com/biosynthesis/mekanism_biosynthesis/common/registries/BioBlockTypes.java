@@ -6,11 +6,21 @@ import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityHydr
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityElitePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorCasing;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorIntakeValve;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorValve;
 import mekanism.api.Upgrade;
 import mekanism.common.block.attribute.AttributeHasBounding;
+import mekanism.common.block.attribute.AttributeTier;
+import mekanism.common.block.attribute.AttributeUpgradeable;
 import mekanism.common.block.attribute.Attributes;
 import mekanism.common.content.blocktype.BlockTypeTile;
 import mekanism.common.content.blocktype.BlockTypeTile.BlockTileBuilder;
@@ -18,6 +28,7 @@ import mekanism.common.content.blocktype.Machine;
 import mekanism.common.content.blocktype.Machine.MachineBuilder;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismSounds;
+import mekanism.common.tier.FactoryTier;
 import mekanism.common.util.UnitDisplayUtils.EnergyUnit;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -47,6 +58,45 @@ public final class BioBlockTypes {
                     TransmissionType.ENERGY,
                     TransmissionType.HEAT
             )
+            .with(new AttributeTier<>(FactoryTier.BASIC), new AttributeUpgradeable(() -> BioBlocks.ADVANCED_PYROLYTIC_RETORT))
+            .build();
+
+    public static final Machine<TileEntityAdvancedPyrolyticRetort> ADVANCED_PYROLYTIC_RETORT = MachineBuilder
+            .createMachine(() -> BioTileEntityTypes.ADVANCED_PYROLYTIC_RETORT, BioLang.DESCRIPTION_ADVANCED_PYROLYTIC_RETORT)
+            .withGui(() -> BioContainerTypes.ADVANCED_PYROLYTIC_RETORT)
+            .withSound(MekanismSounds.PRESSURIZED_REACTION_CHAMBER)
+            .withEnergyConfig(
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ADVANCED_PYROLYTIC_RETORT_FE_PER_TICK)),
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ADVANCED_PYROLYTIC_RETORT_ENERGY_CAPACITY))
+            )
+            .withSupportedUpgrades(Upgrade.SPEED, Upgrade.ENERGY, Upgrade.MUFFLING)
+            .withSideConfig(
+                    TransmissionType.ITEM,
+                    TransmissionType.FLUID,
+                    TransmissionType.CHEMICAL,
+                    TransmissionType.ENERGY,
+                    TransmissionType.HEAT
+            )
+            .with(new AttributeTier<>(FactoryTier.ADVANCED), new AttributeUpgradeable(() -> BioBlocks.ELITE_PYROLYTIC_RETORT))
+            .build();
+
+    public static final Machine<TileEntityElitePyrolyticRetort> ELITE_PYROLYTIC_RETORT = MachineBuilder
+            .createMachine(() -> BioTileEntityTypes.ELITE_PYROLYTIC_RETORT, BioLang.DESCRIPTION_ELITE_PYROLYTIC_RETORT)
+            .withGui(() -> BioContainerTypes.ELITE_PYROLYTIC_RETORT)
+            .withSound(MekanismSounds.PRESSURIZED_REACTION_CHAMBER)
+            .withEnergyConfig(
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ELITE_PYROLYTIC_RETORT_FE_PER_TICK)),
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ELITE_PYROLYTIC_RETORT_ENERGY_CAPACITY))
+            )
+            .withSupportedUpgrades(Upgrade.SPEED, Upgrade.ENERGY, Upgrade.MUFFLING)
+            .withSideConfig(
+                    TransmissionType.ITEM,
+                    TransmissionType.FLUID,
+                    TransmissionType.CHEMICAL,
+                    TransmissionType.ENERGY,
+                    TransmissionType.HEAT
+            )
+            .with(new AttributeTier<>(FactoryTier.ELITE))
             .build();
 
     public static final Machine<TileEntityMicrobialFermenter> MICROBIAL_FERMENTER = MachineBuilder
@@ -63,6 +113,41 @@ public final class BioBlockTypes {
                     TransmissionType.FLUID,
                     TransmissionType.ENERGY
             )
+            .with(new AttributeTier<>(FactoryTier.BASIC), new AttributeUpgradeable(() -> BioBlocks.ADVANCED_MICROBIAL_FERMENTER))
+            .build();
+
+    public static final Machine<TileEntityAdvancedMicrobialFermenter> ADVANCED_MICROBIAL_FERMENTER = MachineBuilder
+            .createMachine(() -> BioTileEntityTypes.ADVANCED_MICROBIAL_FERMENTER, BioLang.DESCRIPTION_ADVANCED_MICROBIAL_FERMENTER)
+            .withGui(() -> BioContainerTypes.ADVANCED_MICROBIAL_FERMENTER)
+            .withSound(MekanismSounds.NUTRITIONAL_LIQUIFIER)
+            .withEnergyConfig(
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ADVANCED_MICROBIAL_FERMENTER_FE_PER_TICK)),
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ADVANCED_MICROBIAL_FERMENTER_ENERGY_CAPACITY))
+            )
+            .withSupportedUpgrades(Upgrade.SPEED, Upgrade.ENERGY, Upgrade.MUFFLING)
+            .withSideConfig(
+                    TransmissionType.ITEM,
+                    TransmissionType.FLUID,
+                    TransmissionType.ENERGY
+            )
+            .with(new AttributeTier<>(FactoryTier.ADVANCED), new AttributeUpgradeable(() -> BioBlocks.ELITE_MICROBIAL_FERMENTER))
+            .build();
+
+    public static final Machine<TileEntityEliteMicrobialFermenter> ELITE_MICROBIAL_FERMENTER = MachineBuilder
+            .createMachine(() -> BioTileEntityTypes.ELITE_MICROBIAL_FERMENTER, BioLang.DESCRIPTION_ELITE_MICROBIAL_FERMENTER)
+            .withGui(() -> BioContainerTypes.ELITE_MICROBIAL_FERMENTER)
+            .withSound(MekanismSounds.NUTRITIONAL_LIQUIFIER)
+            .withEnergyConfig(
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ELITE_MICROBIAL_FERMENTER_FE_PER_TICK)),
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ELITE_MICROBIAL_FERMENTER_ENERGY_CAPACITY))
+            )
+            .withSupportedUpgrades(Upgrade.SPEED, Upgrade.ENERGY, Upgrade.MUFFLING)
+            .withSideConfig(
+                    TransmissionType.ITEM,
+                    TransmissionType.FLUID,
+                    TransmissionType.ENERGY
+            )
+            .with(new AttributeTier<>(FactoryTier.ELITE))
             .build();
 
     public static final Machine<TileEntityHydroponicChamber> HYDROPONIC_CHAMBER = MachineBuilder
@@ -79,7 +164,43 @@ public final class BioBlockTypes {
                     TransmissionType.FLUID,
                     TransmissionType.ENERGY
             )
-            .with(AttributeHasBounding.ABOVE_ONLY)
+            .with(AttributeHasBounding.ABOVE_ONLY, new AttributeTier<>(FactoryTier.BASIC), new AttributeUpgradeable(() -> BioBlocks.ADVANCED_HYDROPONIC_CHAMBER))
+            .withCustomShape(HYDROPONIC_SHAPE)
+            .build();
+
+    public static final Machine<TileEntityAdvancedHydroponicChamber> ADVANCED_HYDROPONIC_CHAMBER = MachineBuilder
+            .createMachine(() -> BioTileEntityTypes.ADVANCED_HYDROPONIC_CHAMBER, BioLang.DESCRIPTION_ADVANCED_HYDROPONIC_CHAMBER)
+            .withGui(() -> BioContainerTypes.ADVANCED_HYDROPONIC_CHAMBER)
+            .withSound(MekanismSounds.ENRICHMENT_CHAMBER)
+            .withEnergyConfig(
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ADVANCED_HYDROPONIC_CHAMBER_FE_PER_TICK)),
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ADVANCED_HYDROPONIC_CHAMBER_ENERGY_CAPACITY))
+            )
+            .withSupportedUpgrades(Upgrade.SPEED, Upgrade.ENERGY, Upgrade.MUFFLING)
+            .withSideConfig(
+                    TransmissionType.ITEM,
+                    TransmissionType.FLUID,
+                    TransmissionType.ENERGY
+            )
+            .with(AttributeHasBounding.ABOVE_ONLY, new AttributeTier<>(FactoryTier.ADVANCED), new AttributeUpgradeable(() -> BioBlocks.ELITE_HYDROPONIC_CHAMBER))
+            .withCustomShape(HYDROPONIC_SHAPE)
+            .build();
+
+    public static final Machine<TileEntityEliteHydroponicChamber> ELITE_HYDROPONIC_CHAMBER = MachineBuilder
+            .createMachine(() -> BioTileEntityTypes.ELITE_HYDROPONIC_CHAMBER, BioLang.DESCRIPTION_ELITE_HYDROPONIC_CHAMBER)
+            .withGui(() -> BioContainerTypes.ELITE_HYDROPONIC_CHAMBER)
+            .withSound(MekanismSounds.ENRICHMENT_CHAMBER)
+            .withEnergyConfig(
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ELITE_HYDROPONIC_CHAMBER_FE_PER_TICK)),
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ELITE_HYDROPONIC_CHAMBER_ENERGY_CAPACITY))
+            )
+            .withSupportedUpgrades(Upgrade.SPEED, Upgrade.ENERGY, Upgrade.MUFFLING)
+            .withSideConfig(
+                    TransmissionType.ITEM,
+                    TransmissionType.FLUID,
+                    TransmissionType.ENERGY
+            )
+            .with(AttributeHasBounding.ABOVE_ONLY, new AttributeTier<>(FactoryTier.ELITE))
             .withCustomShape(HYDROPONIC_SHAPE)
             .build();
 
@@ -97,6 +218,41 @@ public final class BioBlockTypes {
                     TransmissionType.ITEM,
                     TransmissionType.ENERGY
             )
+            .with(new AttributeTier<>(FactoryTier.BASIC), new AttributeUpgradeable(() -> BioBlocks.ADVANCED_NITROGEN_FIXER))
+            .build();
+
+    public static final Machine<TileEntityAdvancedNitrogenFixer> ADVANCED_NITROGEN_FIXER = MachineBuilder
+            .createMachine(() -> BioTileEntityTypes.ADVANCED_NITROGEN_FIXER, BioLang.DESCRIPTION_ADVANCED_NITROGEN_FIXER)
+            .withGui(() -> BioContainerTypes.ADVANCED_NITROGEN_FIXER)
+            .withSound(MekanismSounds.CHEMICAL_INFUSER)
+            .withEnergyConfig(
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ADVANCED_NITROGEN_FIXER_FE_PER_TICK)),
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ADVANCED_NITROGEN_FIXER_ENERGY_CAPACITY))
+            )
+            .withSupportedUpgrades(Upgrade.SPEED, Upgrade.ENERGY, Upgrade.CHEMICAL, Upgrade.MUFFLING)
+            .withSideConfig(
+                    TransmissionType.CHEMICAL,
+                    TransmissionType.ITEM,
+                    TransmissionType.ENERGY
+            )
+            .with(new AttributeTier<>(FactoryTier.ADVANCED), new AttributeUpgradeable(() -> BioBlocks.ELITE_NITROGEN_FIXER))
+            .build();
+
+    public static final Machine<TileEntityEliteNitrogenFixer> ELITE_NITROGEN_FIXER = MachineBuilder
+            .createMachine(() -> BioTileEntityTypes.ELITE_NITROGEN_FIXER, BioLang.DESCRIPTION_ELITE_NITROGEN_FIXER)
+            .withGui(() -> BioContainerTypes.ELITE_NITROGEN_FIXER)
+            .withSound(MekanismSounds.CHEMICAL_INFUSER)
+            .withEnergyConfig(
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ELITE_NITROGEN_FIXER_FE_PER_TICK)),
+                    () -> feToJoules(BioConfig.getInt(BioConfig.ELITE_NITROGEN_FIXER_ENERGY_CAPACITY))
+            )
+            .withSupportedUpgrades(Upgrade.SPEED, Upgrade.ENERGY, Upgrade.CHEMICAL, Upgrade.MUFFLING)
+            .withSideConfig(
+                    TransmissionType.CHEMICAL,
+                    TransmissionType.ITEM,
+                    TransmissionType.ENERGY
+            )
+            .with(new AttributeTier<>(FactoryTier.ELITE))
             .build();
 
     public static final BlockTypeTile<TileEntityBioreactorCasing> BIOREACTOR_CASING = BlockTileBuilder

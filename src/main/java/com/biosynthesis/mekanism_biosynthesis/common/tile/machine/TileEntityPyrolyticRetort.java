@@ -39,6 +39,7 @@ import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.prefab.TileEntityConfigurableMachine;
+import mekanism.common.upgrade.IUpgradeData;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -441,5 +442,24 @@ public class TileEntityPyrolyticRetort extends TileEntityConfigurableMachine {
         container.track(SyncableLong.create(() -> clientEnergyUsed, value -> clientEnergyUsed = value));
         container.track(SyncableDouble.create(() -> lastEnvironmentLoss, value -> lastEnvironmentLoss = value));
         container.track(SyncableDouble.create(() -> lastTransferLoss, value -> lastTransferLoss = value));
+    }
+
+    @Override
+    public IUpgradeData getUpgradeData(HolderLookup.Provider provider) {
+        return new BioMachineUpgradeData(
+                provider,
+                redstone,
+                getControlType(),
+                energyContainer.getEnergy(),
+                List.of(fluidTank.getFluid()),
+                List.of(chemicalTank.getStack()),
+                operatingTicks,
+                List.of(inputSlot.getStack()),
+                List.of(outputSlot.getStack()),
+                ItemStack.EMPTY,
+                energySlot.getStack(),
+                heatCapacitor.getHeat(),
+                getComponents()
+        );
     }
 }

@@ -7,6 +7,14 @@ import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityHydr
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.TileEntityPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityAdvancedPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityEliteNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.elite.TileEntityElitePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorCasing;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorIntakeValve;
 import com.biosynthesis.mekanism_biosynthesis.common.tile.multiblock.TileEntityBioreactorValve;
@@ -97,6 +105,54 @@ public final class BioBlocks {
             registerSafeDetails(
                     "nitrogen_fixer",
                     () -> new BlockTileModel<>(BioBlockTypes.NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL))
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityAdvancedPyrolyticRetort, Machine<TileEntityAdvancedPyrolyticRetort>>, ItemBlockTooltip<BlockTileModel<TileEntityAdvancedPyrolyticRetort, Machine<TileEntityAdvancedPyrolyticRetort>>>> ADVANCED_PYROLYTIC_RETORT =
+            registerSafeDetails(
+                    "advanced_pyrolytic_retort",
+                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL))
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityAdvancedMicrobialFermenter, Machine<TileEntityAdvancedMicrobialFermenter>>, ItemBlockTooltip<BlockTileModel<TileEntityAdvancedMicrobialFermenter, Machine<TileEntityAdvancedMicrobialFermenter>>>> ADVANCED_MICROBIAL_FERMENTER =
+            registerSafeDetails(
+                    "advanced_microbial_fermenter",
+                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL))
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityAdvancedHydroponicChamber, Machine<TileEntityAdvancedHydroponicChamber>>, ItemBlockTooltip<BlockTileModel<TileEntityAdvancedHydroponicChamber, Machine<TileEntityAdvancedHydroponicChamber>>>> ADVANCED_HYDROPONIC_CHAMBER =
+            registerSafeDetails(
+                    "advanced_hydroponic_chamber",
+                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_HYDROPONIC_CHAMBER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityAdvancedNitrogenFixer, Machine<TileEntityAdvancedNitrogenFixer>>, ItemBlockTooltip<BlockTileModel<TileEntityAdvancedNitrogenFixer, Machine<TileEntityAdvancedNitrogenFixer>>>> ADVANCED_NITROGEN_FIXER =
+            registerSafeDetails(
+                    "advanced_nitrogen_fixer",
+                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL))
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityElitePyrolyticRetort, Machine<TileEntityElitePyrolyticRetort>>, ItemBlockTooltip<BlockTileModel<TileEntityElitePyrolyticRetort, Machine<TileEntityElitePyrolyticRetort>>>> ELITE_PYROLYTIC_RETORT =
+            registerSafeDetails(
+                    "elite_pyrolytic_retort",
+                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL))
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityEliteMicrobialFermenter, Machine<TileEntityEliteMicrobialFermenter>>, ItemBlockTooltip<BlockTileModel<TileEntityEliteMicrobialFermenter, Machine<TileEntityEliteMicrobialFermenter>>>> ELITE_MICROBIAL_FERMENTER =
+            registerSafeDetails(
+                    "elite_microbial_fermenter",
+                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL))
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityEliteHydroponicChamber, Machine<TileEntityEliteHydroponicChamber>>, ItemBlockTooltip<BlockTileModel<TileEntityEliteHydroponicChamber, Machine<TileEntityEliteHydroponicChamber>>>> ELITE_HYDROPONIC_CHAMBER =
+            registerSafeDetails(
+                    "elite_hydroponic_chamber",
+                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_HYDROPONIC_CHAMBER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
+            );
+
+    public static final BlockRegistryObject<BlockTileModel<TileEntityEliteNitrogenFixer, Machine<TileEntityEliteNitrogenFixer>>, ItemBlockTooltip<BlockTileModel<TileEntityEliteNitrogenFixer, Machine<TileEntityEliteNitrogenFixer>>>> ELITE_NITROGEN_FIXER =
+            registerSafeDetails(
+                    "elite_nitrogen_fixer",
+                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL))
             );
 
     private static <B extends Block & IHasDescription> BlockRegistryObject<B, ItemBlockTooltip<B>> registerSafeDetails(String name, Supplier<B> blockSupplier) {

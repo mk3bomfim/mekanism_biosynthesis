@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="mekanism_biosynthesis"
-version="1.21.1-1.0.0"
+version="${minecraft_version}-${mod_version}"
 displayName="Mekanism: Bio-Synthesis"
 logoFile="logo.png"
 authors="BioSynthesis"

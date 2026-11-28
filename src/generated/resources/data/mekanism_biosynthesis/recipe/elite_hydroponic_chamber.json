@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "mekanism_biosynthesis:bio_polymer_sheet"
+    },
+    "C": {
+      "tag": "c:circuits/elite"
+    },
+    "I": {
+      "tag": "mekanism:alloys/reinforced"
+    },
+    "M": {
+      "item": "mekanism_biosynthesis:advanced_hydroponic_chamber"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "IMI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:elite_hydroponic_chamber"
+  }
+}

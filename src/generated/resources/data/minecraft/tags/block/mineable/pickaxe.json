@@ -7,6 +7,14 @@
     "mekanism_biosynthesis:pyrolytic_retort",
     "mekanism_biosynthesis:microbial_fermenter",
     "mekanism_biosynthesis:hydroponic_chamber",
-    "mekanism_biosynthesis:nitrogen_fixer"
+    "mekanism_biosynthesis:nitrogen_fixer",
+    "mekanism_biosynthesis:advanced_pyrolytic_retort",
+    "mekanism_biosynthesis:advanced_microbial_fermenter",
+    "mekanism_biosynthesis:advanced_hydroponic_chamber",
+    "mekanism_biosynthesis:advanced_nitrogen_fixer",
+    "mekanism_biosynthesis:elite_pyrolytic_retort",
+    "mekanism_biosynthesis:elite_microbial_fermenter",
+    "mekanism_biosynthesis:elite_hydroponic_chamber",
+    "mekanism_biosynthesis:elite_nitrogen_fixer"
   ]
 }

@@ -38,7 +38,7 @@ import org.jetbrains.annotations.NotNull;
  */
 public class RenderMycoBioreactor extends MultiblockTileEntityRenderer<MycoBioreactorMultiblockData, TileEntityBioreactorCasing> {
 
-    private static final ResourceLocation SPRITE_MYCELIUM = ResourceLocation.fromNamespaceAndPath("mekanism_biosynthesis", "block/bioreactor_mycelium");
+    private static final ResourceLocation SPRITE_INTAKE_GLOW = ResourceLocation.withDefaultNamespace("block/white_concrete");
 
     public RenderMycoBioreactor(BlockEntityRendererProvider.Context context) {
         super(context);
@@ -342,7 +342,7 @@ public class RenderMycoBioreactor extends MultiblockTileEntityRenderer<MycoBiore
             return;
         }
 
-        TextureAtlasSprite glowSprite = getBlockSprite(SPRITE_MYCELIUM);
+        TextureAtlasSprite glowSprite = getBlockSprite(SPRITE_INTAKE_GLOW);
         VertexConsumer translucentBuffer = bufferSource.getBuffer(Sheets.translucentCullBlockSheet());
 
         float pulse = 0.65F + 0.35F * Mth.sin(time * 0.18F);

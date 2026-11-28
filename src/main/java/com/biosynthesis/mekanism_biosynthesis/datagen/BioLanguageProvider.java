@@ -33,12 +33,28 @@ public class BioLanguageProvider extends LanguageProvider {
         addBlock(BioBlocks.MICROBIAL_FERMENTER, "Microbial Fermenter");
         addBlock(BioBlocks.HYDROPONIC_CHAMBER, "Hydroponic Growth Chamber");
         addBlock(BioBlocks.NITROGEN_FIXER, "Atmospheric Nitrogen Fixer");
+        addBlock(BioBlocks.ADVANCED_PYROLYTIC_RETORT, "Advanced Pyrolytic Retort");
+        addBlock(BioBlocks.ADVANCED_MICROBIAL_FERMENTER, "Advanced Microbial Fermenter");
+        addBlock(BioBlocks.ADVANCED_HYDROPONIC_CHAMBER, "Advanced Hydroponic Growth Chamber");
+        addBlock(BioBlocks.ADVANCED_NITROGEN_FIXER, "Advanced Atmospheric Nitrogen Fixer");
+        addBlock(BioBlocks.ELITE_PYROLYTIC_RETORT, "Elite Pyrolytic Retort");
+        addBlock(BioBlocks.ELITE_MICROBIAL_FERMENTER, "Elite Microbial Fermenter");
+        addBlock(BioBlocks.ELITE_HYDROPONIC_CHAMBER, "Elite Hydroponic Growth Chamber");
+        addBlock(BioBlocks.ELITE_NITROGEN_FIXER, "Elite Atmospheric Nitrogen Fixer");
 
         // Container titles (fallback for Mekanism/Vanilla container keys)
         add("container.mekanism_biosynthesis.pyrolytic_retort", "Pyrolytic Retort");
         add("container.mekanism_biosynthesis.microbial_fermenter", "Microbial Fermenter");
         add("container.mekanism_biosynthesis.hydroponic_chamber", "Hydroponic Growth Chamber");
         add("container.mekanism_biosynthesis.nitrogen_fixer", "Atmospheric Nitrogen Fixer");
+        add("container.mekanism_biosynthesis.advanced_pyrolytic_retort", "Advanced Pyrolytic Retort");
+        add("container.mekanism_biosynthesis.advanced_microbial_fermenter", "Advanced Microbial Fermenter");
+        add("container.mekanism_biosynthesis.advanced_hydroponic_chamber", "Advanced Hydroponic Growth Chamber");
+        add("container.mekanism_biosynthesis.advanced_nitrogen_fixer", "Advanced Atmospheric Nitrogen Fixer");
+        add("container.mekanism_biosynthesis.elite_pyrolytic_retort", "Elite Pyrolytic Retort");
+        add("container.mekanism_biosynthesis.elite_microbial_fermenter", "Elite Microbial Fermenter");
+        add("container.mekanism_biosynthesis.elite_hydroponic_chamber", "Elite Hydroponic Growth Chamber");
+        add("container.mekanism_biosynthesis.elite_nitrogen_fixer", "Elite Atmospheric Nitrogen Fixer");
 
         // Items
         addItem(BioItems.ACTIVATED_BIOCHAR, "Activated Biochar");
@@ -104,6 +120,22 @@ public class BioLanguageProvider extends LanguageProvider {
                 "Closed-loop vertical cultivation chamber powered by Spectrum Grow Bulbs and nutrient fluids.");
         add(BioLang.DESCRIPTION_NITROGEN_FIXER.getTranslationKey(),
                 "Haber-Bosch reactor fixing atmospheric nitrogen with Hydrogen into Ammonia.");
+        add(BioLang.DESCRIPTION_ADVANCED_PYROLYTIC_RETORT.getTranslationKey(),
+                "3-lane thermal retort featuring Regenerative Overdrive above 500 K (+50% max thermal speed, +25% gas & fluid yield).");
+        add(BioLang.DESCRIPTION_ADVANCED_MICROBIAL_FERMENTER.getTranslationKey(),
+                "3-lane bio-fermenter with Continuous Culture Matrix: builds maturity up to 100%, saving 25% fluid and doubling solid byproduct odds.");
+        add(BioLang.DESCRIPTION_ADVANCED_HYDROPONIC_CHAMBER.getTranslationKey(),
+                "Triple-rack 1x2 cultivation unit sharing 1 Spectrum Grow Bulb across 3 crops while recycling 25% of nutrient fluid cycles.");
+        add(BioLang.DESCRIPTION_ADVANCED_NITROGEN_FIXER.getTranslationKey(),
+                "3-core pressurized Haber-Bosch compressor with zero wall-occlusion penalty (100%-200% speed) and periodic Humic Compost recovery.");
+        add(BioLang.DESCRIPTION_ELITE_PYROLYTIC_RETORT.getTranslationKey(),
+                "5-lane thermal retort featuring plasma Regenerative Overdrive above 500 K (+100% max thermal speed, +50% gas & fluid yield).");
+        add(BioLang.DESCRIPTION_ELITE_MICROBIAL_FERMENTER.getTranslationKey(),
+                "5-lane bio-fermenter with Continuous Culture Matrix: reaches threshold at 60%, saving 40% fluid and tripling solid byproduct odds.");
+        add(BioLang.DESCRIPTION_ELITE_HYDROPONIC_CHAMBER.getTranslationKey(),
+                "Penta-rack 1x2 cultivation unit sharing 1 Spectrum Grow Bulb across 5 crops while recycling 50% of nutrient fluid cycles.");
+        add(BioLang.DESCRIPTION_ELITE_NITROGEN_FIXER.getTranslationKey(),
+                "5-core turbocharged Haber-Bosch compressor running at 150%-250% intake speed and producing 1x Humic Compost every 4 cycles.");
 
         add(BioLang.JEI_PYROLYTIC_RETORT.getTranslationKey(), "Pyrolytic Retort");
         add(BioLang.JEI_MICROBIAL_FERMENTER.getTranslationKey(), "Microbial Fermenter");
@@ -119,6 +151,12 @@ public class BioLanguageProvider extends LanguageProvider {
         add(BioLang.GUI_CATALYST_NOT_CONSUMED.getTranslationKey(), "Seed catalyst (not consumed)");
         add(BioLang.GUI_REQUIRE_AIR_FACE.getTranslationKey(), "Blocked: Requires open air face");
         add(BioLang.TOOLTIP_REQUIRES_BULB.getTranslationKey(), "Requires %s+ Spectrum Grow Bulb");
+        add(BioLang.GUI_AUTO_SORT.getTranslationKey(), "Sort");
+        add(BioLang.GUI_CULTURE_MATURITY.getTranslationKey(), "Culture Maturity: %s%% (%s)");
+        add(BioLang.GUI_NUTRIENT_RECYCLE.getTranslationKey(), "Yield: %s | Recycled: %s");
+        add(BioLang.GUI_TURBO_COMPRESSOR.getTranslationKey(), "Intake: %s%% (%s Open) | Compost: %s");
+        add(BioLang.GUI_THERMAL_OVERDRIVE.getTranslationKey(), "Overdrive: %s");
+        add(BioLang.GUI_PARALLEL_LANES.getTranslationKey(), "Parallel Lanes: %s");
 
         // Phase 4 Multiblock
         add(BioLang.MYCO_BIOREACTOR.getTranslationKey(), "Myco-Bioreactor");

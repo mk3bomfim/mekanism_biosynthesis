@@ -17,6 +17,7 @@ import mekanism.api.AutomationType;
 import mekanism.api.IContentsListener;
 import mekanism.api.RelativeSide;
 import mekanism.api.Upgrade;
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.fluid.IExtendedFluidTank;
 import mekanism.api.inventory.IInventorySlot;
 import mekanism.common.capabilities.energy.MachineEnergyContainer;
@@ -41,6 +42,7 @@ import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.component.config.slot.InventorySlotInfo;
 import mekanism.common.tile.interfaces.IBoundingBlock;
 import mekanism.common.tile.prefab.TileEntityConfigurableMachine;
+import mekanism.common.upgrade.IUpgradeData;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -744,5 +746,28 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
         } else {
             seedSlot.setStack(ItemStack.EMPTY);
         }
+    }
+
+    @Override
+    public IUpgradeData getUpgradeData(HolderLookup.Provider provider) {
+        List<ItemStack> outputs = new ArrayList<>(outputSlots.size());
+        for (OutputInventorySlot slot : outputSlots) {
+            outputs.add(slot.getStack());
+        }
+        return new BioMachineUpgradeData(
+                provider,
+                redstone,
+                getControlType(),
+                energyContainer.getEnergy(),
+                List.of(fluidTank.getFluid()),
+                List.of(),
+                operatingTicks,
+                List.of(seedSlot.getStack()),
+                outputs,
+                bulbSlot.getStack(),
+                energySlot.getStack(),
+                0.0D,
+                getComponents()
+        );
     }
 }

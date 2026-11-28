@@ -18,24 +18,26 @@
 
 ## Machinery & Multiblocks
 
-| Machine / Multiblock | Role |
-| :--- | :--- |
-| **Pyrolytic Retort** | Converts biomass and wood into **Activated Biochar** and **Wood Vinegar**. |
-| **Microbial Fermenter** | Cultures **Microbial Inoculant** and **Liquid NPK** from organic feedstocks. |
-| **Hydroponic Growth Chamber** | 1×2 tall cultivation unit powered by tiered **Spectrum Grow Bulbs** and **Liquid NPK** bonuses. |
-| **Atmospheric Nitrogen Fixer** | Extracts ambient atmospheric nitrogen into **Ammonia** and **Humic Compost**. |
-| **Myco-Bioreactor** (`3×3×3` – `7×7×7`) | Scalable hollow multiblock with **Mode A (Bio-Synthesis)** and **Mode B (Myco-Remediation)** for scrubbing chunk radiation or **Spent Nuclear Waste** into **Neutralized Ash**, **Polonium Pellets**, and **Plutonium Pellets**. |
+| Machine / Multiblock | Role | Tiers |
+| :--- | :--- | :--- |
+| **Pyrolytic Retort** | Converts biomass and wood into **Activated Biochar**, **Wood Vinegar**, and **Syngas** with thermal overdrive bonuses. | `Basic` (`1` lane) · `Advanced` (`3` lanes) · `Elite` (`5` lanes) |
+| **Microbial Fermenter** | Cultures **Microbial Inoculant** and **Liquid NPK Slurry** with Continuous Culture Maturity scaling. | `Basic` (`1` lane) · `Advanced` (`3` lanes) · `Elite` (`5` lanes) |
+| **Hydroponic Growth Chamber** | 1×2 tall universal cultivation unit powered by **Spectrum Grow Bulbs** and **Liquid NPK** with closed-loop recycling. | `Basic` (`1` crop) · `Advanced` (`3` crops) · `Elite` (`5` crops) |
+| **Atmospheric Nitrogen Fixer** | Fixes ambient atmospheric nitrogen with Hydrogen into **Ammonia** and bonus **Humic Compost**. | `Basic` (`1` core) · `Advanced` (`3` cores) · `Elite` (`5` cores) |
+| **Myco-Bioreactor** (`3×3×3` – `7×7×7`) | Scalable hollow multiblock with **Mode A (Bio-Synthesis)** and **Mode B (Myco-Remediation)** for scrubbing chunk radiation or **Spent Nuclear Waste** into **Neutralized Ash**, **Polonium Pellets**, and **Plutonium Pellets**. | Multiblock |
+
+> **In-World Upgrades:** Right-click any Basic machine with Mekanism's **Advanced Tier Installer**, or any Advanced machine with **Elite Tier Installer**, to upgrade in place while preserving fluids, gases, heat, inventories, and upgrades.
 
 ---
 
-## Spectrum Grow Bulbs (Official Mekanism Tier Palette)
+## Spectrum Grow Bulbs & Machine Tiers (Mekanism 10.7 Palette)
 
-| Tier | Color | Hex |
-| :--- | :--- | :--- |
-| **Basic** | Bright Green | `#5FFF7F` |
-| **Advanced** | Dark Red | `#C9071F` |
-| **Elite** | Aqua | `#30FFF9` |
-| **Ultimate** | Purple | `#A460FF` |
+| Tier | Color | Hex | Machines / Bulbs |
+| :--- | :--- | :--- | :--- |
+| **Basic** | Bright Green | `#5FFF7F` | Base machines (`1` lane) · `Basic Spectrum Grow Bulb` |
+| **Advanced** | Dark Red | `#C9071F` | `3` parallel lanes · `30,000 mB/L` · `Advanced Spectrum Grow Bulb` |
+| **Elite** | Aqua / Cyan | `#2CB7BD` / `#30FFF9` | `5` parallel lanes · `50,000 mB/L` · `Elite Spectrum Grow Bulb` |
+| **Ultimate** | Purple | `#A460FF` | `Ultimate Spectrum Grow Bulb` *(endgame yield)* |
 
 ---
 
@@ -49,6 +51,7 @@
 
 - **Guia para Novos Jogadores:** consulte [GUIA_INICIANTES.md](GUIA_INICIANTES.md) para progressão passo a passo.
 - **Documentação Técnica:** consulte [MOD_DOCUMENTATION.md](MOD_DOCUMENTATION.md).
+- **Histórico de Versões:** consulte [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -67,4 +70,4 @@ Or manually with Gradle:
 .\gradlew.bat runData build runGameTestServer --no-daemon
 ```
 
-The compiled `.jar` is output to `build/libs/mekanism_biosynthesis-1.21.1-1.0.0.jar`.
+The compiled `.jar` is output to `build/libs/mekanism_biosynthesis-1.21.1-1.0.1.jar`.

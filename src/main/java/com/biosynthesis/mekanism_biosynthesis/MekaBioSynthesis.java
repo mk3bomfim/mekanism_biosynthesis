@@ -4,6 +4,7 @@ package com.biosynthesis.mekanism_biosynthesis;
 import com.biosynthesis.mekanism_biosynthesis.common.config.BioConfig;
 import com.biosynthesis.mekanism_biosynthesis.common.content.item.BotanicalScannerItem;
 import com.biosynthesis.mekanism_biosynthesis.common.content.item.NutrientCapsuleItem;
+import com.biosynthesis.mekanism_biosynthesis.common.network.BioToggleSortPacket;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioBlocks;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioChemicals;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioContainerTypes;
@@ -28,6 +29,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.energy.ComponentEnergyStorage;
 import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
 /**
@@ -57,7 +59,16 @@ public final class MekaBioSynthesis {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::sendImc);
         modEventBus.addListener(this::registerCapabilities);
+        modEventBus.addListener(this::registerPayloads);
         modEventBus.addListener(DataGenerators::gatherData);
+    }
+
+    private void registerPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToServer(
+                BioToggleSortPacket.TYPE,
+                BioToggleSortPacket.STREAM_CODEC,
+                BioToggleSortPacket::handle
+        );
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

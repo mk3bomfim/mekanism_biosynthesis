@@ -44,6 +44,14 @@ public class BioLootTableProvider extends LootTableProvider {
             dropSelf(BioBlocks.MICROBIAL_FERMENTER.get());
             dropSelf(BioBlocks.HYDROPONIC_CHAMBER.get());
             dropSelf(BioBlocks.NITROGEN_FIXER.get());
+            dropSelf(BioBlocks.ADVANCED_PYROLYTIC_RETORT.get());
+            dropSelf(BioBlocks.ADVANCED_MICROBIAL_FERMENTER.get());
+            dropSelf(BioBlocks.ADVANCED_HYDROPONIC_CHAMBER.get());
+            dropSelf(BioBlocks.ADVANCED_NITROGEN_FIXER.get());
+            dropSelf(BioBlocks.ELITE_PYROLYTIC_RETORT.get());
+            dropSelf(BioBlocks.ELITE_MICROBIAL_FERMENTER.get());
+            dropSelf(BioBlocks.ELITE_HYDROPONIC_CHAMBER.get());
+            dropSelf(BioBlocks.ELITE_NITROGEN_FIXER.get());
         }
 
         @Override
@@ -57,7 +65,15 @@ public class BioLootTableProvider extends LootTableProvider {
                     BioBlocks.PYROLYTIC_RETORT.get(),
                     BioBlocks.MICROBIAL_FERMENTER.get(),
                     BioBlocks.HYDROPONIC_CHAMBER.get(),
-                    BioBlocks.NITROGEN_FIXER.get()
+                    BioBlocks.NITROGEN_FIXER.get(),
+                    BioBlocks.ADVANCED_PYROLYTIC_RETORT.get(),
+                    BioBlocks.ADVANCED_MICROBIAL_FERMENTER.get(),
+                    BioBlocks.ADVANCED_HYDROPONIC_CHAMBER.get(),
+                    BioBlocks.ADVANCED_NITROGEN_FIXER.get(),
+                    BioBlocks.ELITE_PYROLYTIC_RETORT.get(),
+                    BioBlocks.ELITE_MICROBIAL_FERMENTER.get(),
+                    BioBlocks.ELITE_HYDROPONIC_CHAMBER.get(),
+                    BioBlocks.ELITE_NITROGEN_FIXER.get()
             );
         }
     }

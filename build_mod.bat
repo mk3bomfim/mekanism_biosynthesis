@@ -11,5 +11,5 @@ echo [2/2] Building mod jar...
 call gradlew.bat build --no-daemon
 if errorlevel 1 exit /b %errorlevel%
 
-echo Build complete: build\libs\mekanism_biosynthesis-1.21.1-1.0.0.jar
+for %%f in (build\libs\mekanism_biosynthesis-*.jar) do echo Build complete: %%f
 endlocal

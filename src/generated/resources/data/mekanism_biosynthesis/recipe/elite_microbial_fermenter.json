@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "mekanism_biosynthesis:alloy_biocarbon"
+    },
+    "C": {
+      "tag": "c:circuits/elite"
+    },
+    "I": {
+      "tag": "mekanism:alloys/reinforced"
+    },
+    "M": {
+      "item": "mekanism_biosynthesis:advanced_microbial_fermenter"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "IMI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanism_biosynthesis:elite_microbial_fermenter"
+  }
+}

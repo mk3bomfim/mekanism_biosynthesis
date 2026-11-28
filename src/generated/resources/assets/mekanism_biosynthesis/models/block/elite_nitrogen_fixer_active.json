@@ -1,0 +1,332 @@
+{
+  "parent": "minecraft:block/block",
+  "children": {
+    "base": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "cullface": "down",
+              "texture": "#chassis"
+            },
+            "east": {
+              "cullface": "east",
+              "texture": "#chassis"
+            },
+            "north": {
+              "cullface": "north",
+              "texture": "#chassis"
+            },
+            "south": {
+              "cullface": "south",
+              "texture": "#chassis"
+            },
+            "up": {
+              "texture": "#chassis"
+            },
+            "west": {
+              "cullface": "west",
+              "texture": "#chassis"
+            }
+          },
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            16,
+            4,
+            16
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#side"
+            },
+            "north": {
+              "texture": "#front",
+              "uv": [
+                0.0,
+                1.5,
+                3.0,
+                12.0
+              ]
+            },
+            "south": {
+              "texture": "#port",
+              "uv": [
+                0.0,
+                1.5,
+                3.0,
+                12.0
+              ]
+            },
+            "up": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                1.5,
+                3.0,
+                14.5
+              ]
+            },
+            "west": {
+              "texture": "#side"
+            }
+          },
+          "from": [
+            0.5,
+            4,
+            1.5
+          ],
+          "to": [
+            3.5,
+            14.5,
+            14.5
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#side"
+            },
+            "north": {
+              "texture": "#front",
+              "uv": [
+                0.0,
+                1.5,
+                3.0,
+                12.0
+              ]
+            },
+            "south": {
+              "texture": "#port",
+              "uv": [
+                0.0,
+                1.5,
+                3.0,
+                12.0
+              ]
+            },
+            "up": {
+              "texture": "#chassis",
+              "uv": [
+                0.0,
+                1.5,
+                3.0,
+                14.5
+              ]
+            },
+            "west": {
+              "texture": "#side"
+            }
+          },
+          "from": [
+            12.5,
+            4,
+            1.5
+          ],
+          "to": [
+            15.5,
+            14.5,
+            14.5
+          ]
+        },
+        {
+          "faces": {
+            "north": {
+              "texture": "#chassis"
+            },
+            "south": {
+              "texture": "#port"
+            }
+          },
+          "from": [
+            4,
+            4,
+            12.5
+          ],
+          "to": [
+            12,
+            14,
+            15.5
+          ]
+        },
+        {
+          "faces": {
+            "down": {
+              "texture": "#chassis"
+            },
+            "east": {
+              "texture": "#chassis"
+            },
+            "north": {
+              "texture": "#chassis"
+            },
+            "south": {
+              "texture": "#chassis"
+            },
+            "up": {
+              "cullface": "up",
+              "texture": "#chassis"
+            },
+            "west": {
+              "texture": "#chassis"
+            }
+          },
+          "from": [
+            1,
+            14,
+            1.5
+          ],
+          "to": [
+            15,
+            16,
+            14.5
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                1.5,
+                2.0,
+                2.5,
+                12.0
+              ]
+            },
+            "north": {
+              "texture": "#front",
+              "uv": [
+                4.0,
+                2.0,
+                6.0,
+                12.0
+              ]
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                4.0,
+                2.0,
+                6.0,
+                12.0
+              ]
+            },
+            "west": {
+              "texture": "#chassis"
+            }
+          },
+          "from": [
+            3.8,
+            4,
+            1.5
+          ],
+          "to": [
+            5.2,
+            14,
+            2.5
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#chassis",
+              "uv": [
+                1.5,
+                2.0,
+                2.5,
+                12.0
+              ]
+            },
+            "north": {
+              "texture": "#front",
+              "uv": [
+                4.0,
+                2.0,
+                6.0,
+                12.0
+              ]
+            },
+            "south": {
+              "texture": "#chassis",
+              "uv": [
+                4.0,
+                2.0,
+                6.0,
+                12.0
+              ]
+            },
+            "west": {
+              "texture": "#chassis"
+            }
+          },
+          "from": [
+            10.8,
+            4,
+            1.5
+          ],
+          "to": [
+            12.2,
+            14,
+            2.5
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "chassis": "mekanism_biosynthesis:block/elite/elite_chassis",
+        "front": "mekanism_biosynthesis:block/elite/elite_nitrogen_front_active",
+        "port": "mekanism_biosynthesis:block/elite/elite_port_rim",
+        "side": "mekanism_biosynthesis:block/elite/elite_nitrogen_side"
+      }
+    },
+    "leds": {
+      "elements": [
+        {
+          "faces": {
+            "north": {
+              "neoforge_data": {
+                "block_light": 15,
+                "sky_light": 15
+              },
+              "texture": "#led",
+              "uv": [
+                0.0,
+                0.0,
+                16.0,
+                16.0
+              ]
+            }
+          },
+          "from": [
+            0.5,
+            4,
+            1.48
+          ],
+          "shade": false,
+          "to": [
+            15.5,
+            14,
+            1.5
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "led": "mekanism_biosynthesis:block/elite/elite_led_active"
+      }
+    }
+  },
+  "item_render_order": [
+    "base",
+    "leds"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "mekanism_biosynthesis:block/elite/elite_chassis"
+  }
+}

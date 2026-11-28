@@ -14,6 +14,14 @@ public enum BioLang implements ILangEntry {
     DESCRIPTION_MICROBIAL_FERMENTER("description", "microbial_fermenter"),
     DESCRIPTION_HYDROPONIC_CHAMBER("description", "hydroponic_chamber"),
     DESCRIPTION_NITROGEN_FIXER("description", "nitrogen_fixer"),
+    DESCRIPTION_ADVANCED_PYROLYTIC_RETORT("description", "advanced_pyrolytic_retort"),
+    DESCRIPTION_ADVANCED_MICROBIAL_FERMENTER("description", "advanced_microbial_fermenter"),
+    DESCRIPTION_ADVANCED_HYDROPONIC_CHAMBER("description", "advanced_hydroponic_chamber"),
+    DESCRIPTION_ADVANCED_NITROGEN_FIXER("description", "advanced_nitrogen_fixer"),
+    DESCRIPTION_ELITE_PYROLYTIC_RETORT("description", "elite_pyrolytic_retort"),
+    DESCRIPTION_ELITE_MICROBIAL_FERMENTER("description", "elite_microbial_fermenter"),
+    DESCRIPTION_ELITE_HYDROPONIC_CHAMBER("description", "elite_hydroponic_chamber"),
+    DESCRIPTION_ELITE_NITROGEN_FIXER("description", "elite_nitrogen_fixer"),
     DESCRIPTION_BIOREACTOR_CASING("description", "bioreactor_casing"),
     DESCRIPTION_BIOREACTOR_GLASS("description", "bioreactor_glass"),
     DESCRIPTION_BIOREACTOR_VALVE("description", "bioreactor_valve"),
@@ -38,6 +46,12 @@ public enum BioLang implements ILangEntry {
     GUI_BIOREACTOR_MODE_SYNTHESIS("gui", "bioreactor_mode_synthesis"),
     GUI_BIOREACTOR_MODE_REMEDIATION("gui", "bioreactor_mode_remediation"),
     GUI_BIOREACTOR_STATS("gui", "bioreactor_stats"),
+    GUI_AUTO_SORT("gui", "auto_sort"),
+    GUI_CULTURE_MATURITY("gui", "culture_maturity"),
+    GUI_NUTRIENT_RECYCLE("gui", "nutrient_recycle"),
+    GUI_TURBO_COMPRESSOR("gui", "turbo_compressor"),
+    GUI_THERMAL_OVERDRIVE("gui", "thermal_overdrive"),
+    GUI_PARALLEL_LANES("gui", "parallel_lanes"),
     TOOLTIP_REQUIRES_BULB("tooltip", "requires_bulb");
 
     private final String key;

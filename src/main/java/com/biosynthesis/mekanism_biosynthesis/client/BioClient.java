@@ -2,13 +2,29 @@
 package com.biosynthesis.mekanism_biosynthesis.client;
 
 import com.biosynthesis.mekanism_biosynthesis.MekaBioSynthesis;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiAdvancedHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiAdvancedMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiAdvancedNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiAdvancedPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiEliteHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiEliteMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiEliteNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiElitePyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiHydroponicChamber;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiMicrobialFermenter;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiMycoBioreactor;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiNitrogenFixer;
 import com.biosynthesis.mekanism_biosynthesis.client.gui.GuiPyrolyticRetort;
+import com.biosynthesis.mekanism_biosynthesis.client.render.RenderAdvancedHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.client.render.RenderAdvancedMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.client.render.RenderAdvancedNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.client.render.RenderAdvancedPyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.client.render.RenderHydroponicChamber;
 import com.biosynthesis.mekanism_biosynthesis.client.render.RenderMycoBioreactor;
+import com.biosynthesis.mekanism_biosynthesis.client.render.RenderTieredHydroponicChamber;
+import com.biosynthesis.mekanism_biosynthesis.client.render.RenderTieredMicrobialFermenter;
+import com.biosynthesis.mekanism_biosynthesis.client.render.RenderTieredNitrogenFixer;
+import com.biosynthesis.mekanism_biosynthesis.client.render.RenderTieredPyrolyticRetort;
 import com.biosynthesis.mekanism_biosynthesis.client.render.model.ConnectedStructureBakedModel;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioBlocks;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioContainerTypes;
@@ -50,6 +66,14 @@ public final class BioClient {
         ClientRegistrationUtil.registerScreen(event, BioContainerTypes.MICROBIAL_FERMENTER, GuiMicrobialFermenter::new);
         ClientRegistrationUtil.registerScreen(event, BioContainerTypes.HYDROPONIC_CHAMBER, GuiHydroponicChamber::new);
         ClientRegistrationUtil.registerScreen(event, BioContainerTypes.NITROGEN_FIXER, GuiNitrogenFixer::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ADVANCED_PYROLYTIC_RETORT, GuiAdvancedPyrolyticRetort::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ADVANCED_MICROBIAL_FERMENTER, GuiAdvancedMicrobialFermenter::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ADVANCED_HYDROPONIC_CHAMBER, GuiAdvancedHydroponicChamber::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ADVANCED_NITROGEN_FIXER, GuiAdvancedNitrogenFixer::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ELITE_PYROLYTIC_RETORT, GuiElitePyrolyticRetort::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ELITE_MICROBIAL_FERMENTER, GuiEliteMicrobialFermenter::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ELITE_HYDROPONIC_CHAMBER, GuiEliteHydroponicChamber::new);
+        ClientRegistrationUtil.registerScreen(event, BioContainerTypes.ELITE_NITROGEN_FIXER, GuiEliteNitrogenFixer::new);
         ClientRegistrationUtil.registerScreen(event, BioContainerTypes.MYCO_BIOREACTOR, GuiMycoBioreactor::new);
     }
 
@@ -67,6 +91,46 @@ public final class BioClient {
                 event,
                 RenderHydroponicChamber::new,
                 BioTileEntityTypes.HYDROPONIC_CHAMBER
+        );
+        ClientRegistrationUtil.bindTileEntityRenderer(
+                event,
+                RenderAdvancedPyrolyticRetort::new,
+                BioTileEntityTypes.ADVANCED_PYROLYTIC_RETORT
+        );
+        ClientRegistrationUtil.bindTileEntityRenderer(
+                event,
+                RenderAdvancedMicrobialFermenter::new,
+                BioTileEntityTypes.ADVANCED_MICROBIAL_FERMENTER
+        );
+        ClientRegistrationUtil.bindTileEntityRenderer(
+                event,
+                RenderAdvancedHydroponicChamber::new,
+                BioTileEntityTypes.ADVANCED_HYDROPONIC_CHAMBER
+        );
+        ClientRegistrationUtil.bindTileEntityRenderer(
+                event,
+                RenderAdvancedNitrogenFixer::new,
+                BioTileEntityTypes.ADVANCED_NITROGEN_FIXER
+        );
+        ClientRegistrationUtil.bindTileEntityRenderer(
+                event,
+                RenderTieredPyrolyticRetort::new,
+                BioTileEntityTypes.ELITE_PYROLYTIC_RETORT
+        );
+        ClientRegistrationUtil.bindTileEntityRenderer(
+                event,
+                RenderTieredMicrobialFermenter::new,
+                BioTileEntityTypes.ELITE_MICROBIAL_FERMENTER
+        );
+        ClientRegistrationUtil.bindTileEntityRenderer(
+                event,
+                RenderTieredHydroponicChamber::new,
+                BioTileEntityTypes.ELITE_HYDROPONIC_CHAMBER
+        );
+        ClientRegistrationUtil.bindTileEntityRenderer(
+                event,
+                RenderTieredNitrogenFixer::new,
+                BioTileEntityTypes.ELITE_NITROGEN_FIXER
         );
     }
 
