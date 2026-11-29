@@ -25,7 +25,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 
 /**
- * Pressurized 8,000 mB nutrient reservoir that replenishes hunger/saturation and grants Regeneration I.
+ * Pressurized 512,000 mB nutrient reservoir that replenishes hunger/saturation and grants Regeneration I.
  */
 public class NutrientCapsuleItem extends Item {
 
@@ -125,6 +125,6 @@ public class NutrientCapsuleItem extends Item {
     }
 
     public static int getMaxCapacity() {
-        return BioConfig.SERVER_SPEC.isLoaded() ? BioConfig.NUTRIENT_CAPSULE_CAPACITY.get() : 8_000;
+        return BioConfig.SERVER_SPEC.isLoaded() ? BioConfig.NUTRIENT_CAPSULE_CAPACITY.get() : 512_000;
     }
 }

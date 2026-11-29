@@ -4,6 +4,8 @@ package com.biosynthesis.mekanism_biosynthesis.common.registries;
 import com.biosynthesis.mekanism_biosynthesis.MekaBioSynthesis;
 import com.biosynthesis.mekanism_biosynthesis.common.content.gear.MycoDetoxModule;
 import com.biosynthesis.mekanism_biosynthesis.common.content.gear.PhotosyntheticModule;
+import com.biosynthesis.mekanism_biosynthesis.common.content.gear.XRayScannerModule;
+import mekanism.api.gear.config.ModuleEnumConfig;
 import mekanism.common.registration.impl.ModuleDeferredRegister;
 import mekanism.common.registration.impl.ModuleRegistryObject;
 
@@ -29,6 +31,24 @@ public final class BioModules {
                     MycoDetoxModule::new,
                     () -> BioItems.MODULE_MYCO_DETOX_UNIT,
                     builder -> builder.maxStackSize(1)
+            );
+
+    public static final ModuleRegistryObject<XRayScannerModule> MODULE_XRAY_SCANNER_UNIT =
+            MODULES.register(
+                    "xray_scanner_unit",
+                    XRayScannerModule::new,
+                    () -> BioItems.MODULE_XRAY_SCANNER_UNIT,
+                    builder -> builder.maxStackSize(1)
+                            .addConfig(
+                                    ModuleEnumConfig.create(XRayScannerModule.CONFIG_SCAN_RADIUS, XRayScannerModule.ScanRadius.R_24),
+                                    ModuleEnumConfig.codec(XRayScannerModule.ScanRadius.CODEC),
+                                    ModuleEnumConfig.streamCodec(XRayScannerModule.ScanRadius.STREAM_CODEC)
+                            )
+                            .addConfig(
+                                    ModuleEnumConfig.create(XRayScannerModule.CONFIG_RENDER_MODE, XRayScannerModule.RenderMode.OUTLINE_AND_FILL),
+                                    ModuleEnumConfig.codec(XRayScannerModule.RenderMode.CODEC),
+                                    ModuleEnumConfig.streamCodec(XRayScannerModule.RenderMode.STREAM_CODEC)
+                            )
             );
 
     private BioModules() {

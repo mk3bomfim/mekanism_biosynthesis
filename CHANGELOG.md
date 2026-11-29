@@ -4,6 +4,22 @@ All notable changes to **Mekanism: Bio-Synthesis** (`mekanism_biosynthesis`, Min
 
 ---
 
+## [1.1.2] — MekaSuit X-Ray Scanner, Bioreactor Glass Fix & Nutrient Capsule Upgrade
+
+### Added
+- **MekaSuit `Bio-Optical X-Ray Scanner Unit` (`XRayScannerModule`, `XRayWorldRenderer`, `XRayScannerScreen`):**
+  - Installable on the MekaSuit Helmet; renders through-walls colored wireframes and translucent fills using pure NeoForge/Minecraft rendering (`100–500 FE/t` scaled by radius).
+  - Configurable in Mekanism's **Module Tweaker** (`Scan Radius`: `8–48` blocks, `Render Mode`: `Outline + Fill`, `Outline Only`, `Fill Only`).
+  - Dedicated Search & Digital Miner-style Tag/Wildcard Filter UI (`G` keybind): search any block or ore from any mod, add exact tags (`c:ores`, `c:ores/diamond`) or wildcards (`*ore*`, `mekanism:*`), toggle filters, and customize highlight colors (`config/mekanism_biosynthesis_xray.json`).
+
+### Fixed
+- **Myco-Bioreactor Glass Interaction (`BioBlocks`):** `bioreactor_glass` now intercepts right-clicks when the multiblock is formed (except with wrenches/configurators) and opens the Bio Reactor GUI instead of placing held blocks onto layer 3.
+
+### Changed
+- **Nutrient Paste Capsule (`NutrientCapsuleItem`, `BioConfig`, `BioRecipeProvider`):** Increased fluid capacity from `8,000 mB` to `512,000 mB` and updated its crafting recipe to use Mekanism's `Canteen` as the base center ingredient.
+
+---
+
 ## [1.1.1] — Tier 2–4 Model, VoxelShape & Renderer Polish
 
 ### Fixed

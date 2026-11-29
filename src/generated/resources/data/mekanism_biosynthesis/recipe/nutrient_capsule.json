@@ -5,19 +5,19 @@
     "A": {
       "item": "mekanism_biosynthesis:alloy_biocarbon"
     },
+    "C": {
+      "item": "mekanism:canteen"
+    },
     "G": {
       "tag": "c:glass_panes"
     },
     "P": {
       "tag": "mekanism:hdpe_sheets"
-    },
-    "T": {
-      "item": "mekanism:basic_fluid_tank"
     }
   },
   "pattern": [
     "APA",
-    "GTG",
+    "GCG",
     "APA"
   ],
   "result": {

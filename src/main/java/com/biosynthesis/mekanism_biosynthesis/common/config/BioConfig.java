@@ -207,7 +207,7 @@ public final class BioConfig {
                 .defineInRange("botanicalScannerCostPerUse", 100, 0, 50_000);
         NUTRIENT_CAPSULE_CAPACITY = builder
                 .comment("Fluid capacity of the Nutrient Paste Capsule in mB.")
-                .defineInRange("nutrientCapsuleCapacity", 8_000, 1_000, 128_000);
+                .defineInRange("nutrientCapsuleCapacity", 512_000, 1_000, 512_000);
         builder.pop();
 
         SERVER_SPEC = builder.build();

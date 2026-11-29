@@ -197,6 +197,15 @@ public class BioLanguageProvider extends LanguageProvider {
         addItem(BioItems.MODULE_MYCO_DETOX_UNIT, "Myco-Detoxification Unit");
         add("description." + MekaBioSynthesis.MOD_ID + ".myco_detox_unit",
                 "Consumes FE and Microbial Inoculant to scrub player radiation dosage during nuclear emergencies.");
+        addItem(BioItems.MODULE_XRAY_SCANNER_UNIT, "Bio-Optical X-Ray Scanner Unit");
+        add("description." + MekaBioSynthesis.MOD_ID + ".xray_scanner_unit",
+                "Highlights selected ores and blocks from any mod through terrain with configurable radius and render mode.");
+        add(BioLang.MODULE_XRAY_RADIUS.getTranslationKey(), "Scan Radius");
+        add(BioLang.MODULE_XRAY_RENDER_MODE.getTranslationKey(), "Render Mode");
+        add("key.categories.mekanism_biosynthesis", "Mekanism: Bio-Synthesis");
+        add("key.mekanism_biosynthesis.xray_scanner", "Open X-Ray Block/Ore Search");
+        add("screen.mekanism_biosynthesis.xray_scanner", "Bio-Optical X-Ray Scanner");
+        add("screen.mekanism_biosynthesis.xray_scanner.search_hint", "Search ore, block, or modid:name...");
 
         // Sound Subtitles
         add("sound.mekanism_biosynthesis.pyrolytic_retort", "Pyrolytic Retort decomposes biomass");

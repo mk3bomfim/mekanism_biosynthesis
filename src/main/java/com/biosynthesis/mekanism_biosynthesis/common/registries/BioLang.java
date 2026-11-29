@@ -56,7 +56,9 @@ public enum BioLang implements ILangEntry {
     GUI_TURBO_COMPRESSOR("gui", "turbo_compressor"),
     GUI_THERMAL_OVERDRIVE("gui", "thermal_overdrive"),
     GUI_PARALLEL_LANES("gui", "parallel_lanes"),
-    TOOLTIP_REQUIRES_BULB("tooltip", "requires_bulb");
+    TOOLTIP_REQUIRES_BULB("tooltip", "requires_bulb"),
+    MODULE_XRAY_RADIUS("module", "xray_radius"),
+    MODULE_XRAY_RENDER_MODE("module", "xray_render_mode");
 
     private final String key;
 

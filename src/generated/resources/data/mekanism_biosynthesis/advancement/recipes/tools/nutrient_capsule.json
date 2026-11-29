@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_alloy_biocarbon": {
+    "has_canteen": {
       "conditions": {
         "items": [
           {
-            "items": "mekanism_biosynthesis:alloy_biocarbon"
+            "items": "mekanism:canteen"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_alloy_biocarbon"
+      "has_canteen"
     ]
   ],
   "rewards": {

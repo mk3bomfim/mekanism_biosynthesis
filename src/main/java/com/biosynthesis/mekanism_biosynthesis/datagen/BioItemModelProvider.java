@@ -36,6 +36,7 @@ public class BioItemModelProvider extends ItemModelProvider {
 
         basicItem(BioItems.MODULE_PHOTOSYNTHETIC_UNIT.get());
         basicItem(BioItems.MODULE_MYCO_DETOX_UNIT.get());
+        basicItem(BioItems.MODULE_XRAY_SCANNER_UNIT.get());
 
         registerBucket(BioFluids.WOOD_VINEGAR.getBucket());
         registerBucket(BioFluids.MICROBIAL_INOCULANT.getBucket());

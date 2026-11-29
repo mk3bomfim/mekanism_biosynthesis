@@ -36,6 +36,9 @@ import com.biosynthesis.mekanism_biosynthesis.common.registries.BioFluids;
 import com.biosynthesis.mekanism_biosynthesis.common.registries.BioTileEntityTypes;
 import java.util.Map;
 import mekanism.client.ClientRegistrationUtil;
+import net.minecraft.client.KeyMapping;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.Material;
@@ -56,7 +59,18 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 @EventBusSubscriber(modid = MekaBioSynthesis.MOD_ID, value = Dist.CLIENT)
 public final class BioClient {
 
+    public static final KeyMapping KEY_XRAY_SCANNER = new KeyMapping(
+            "key.mekanism_biosynthesis.xray_scanner",
+            GLFW.GLFW_KEY_G,
+            "key.categories.mekanism_biosynthesis"
+    );
+
     private BioClient() {
+    }
+
+    @SubscribeEvent
+    public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
+        event.register(KEY_XRAY_SCANNER);
     }
 
     @SubscribeEvent

@@ -299,13 +299,13 @@ public class BioRecipeProvider extends RecipeProvider {
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BioItems.NUTRIENT_CAPSULE)
                 .pattern("APA")
-                .pattern("GTG")
+                .pattern("GCG")
                 .pattern("APA")
                 .define('A', BioItems.ALLOY_BIOCARBON)
                 .define('P', BioTagProvider.HDPE_SHEETS)
                 .define('G', Tags.Items.GLASS_PANES)
-                .define('T', MekanismBlocks.BASIC_FLUID_TANK)
-                .unlockedBy("has_alloy_biocarbon", has(BioItems.ALLOY_BIOCARBON))
+                .define('C', MekanismItems.CANTEEN)
+                .unlockedBy("has_canteen", has(MekanismItems.CANTEEN))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BioItems.SPECTRUM_GROW_BULB_BASIC)

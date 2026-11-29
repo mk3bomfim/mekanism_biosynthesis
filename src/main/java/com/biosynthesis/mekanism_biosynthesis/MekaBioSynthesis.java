@@ -77,7 +77,7 @@ public final class MekaBioSynthesis {
     }
 
     private void sendImc(InterModEnqueueEvent event) {
-        MekanismIMC.addMekaSuitHelmetModules(BioModules.MODULE_PHOTOSYNTHETIC_UNIT);
+        MekanismIMC.addMekaSuitHelmetModules(BioModules.MODULE_PHOTOSYNTHETIC_UNIT, BioModules.MODULE_XRAY_SCANNER_UNIT);
         MekanismIMC.addMekaSuitBodyarmorModules(BioModules.MODULE_PHOTOSYNTHETIC_UNIT, BioModules.MODULE_MYCO_DETOX_UNIT);
     }
 

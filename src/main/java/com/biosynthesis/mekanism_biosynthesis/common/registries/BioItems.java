@@ -64,6 +64,9 @@ public final class BioItems {
     public static final ItemRegistryObject<ItemModule> MODULE_MYCO_DETOX_UNIT =
             ITEMS.registerModule(BioModules.MODULE_MYCO_DETOX_UNIT, Rarity.UNCOMMON);
 
+    public static final ItemRegistryObject<ItemModule> MODULE_XRAY_SCANNER_UNIT =
+            ITEMS.registerModule(BioModules.MODULE_XRAY_SCANNER_UNIT, Rarity.RARE);
+
     private BioItems() {
     }
 }
