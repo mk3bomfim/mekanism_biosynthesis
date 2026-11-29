@@ -207,7 +207,7 @@ public class TileEntityHydroponicChamber extends TileEntityConfigurableMachine i
 
     @Override
     public boolean isOffsetCapabilityDisabled(@NotNull BlockCapability<?, Direction> capability, Direction side, @NotNull Vec3i offset) {
-        return !(offset.getX() == 0 && offset.getY() == 1 && offset.getZ() == 0 && side != Direction.DOWN);
+        return !(offset.getX() == 0 && offset.getY() == 1 && offset.getZ() == 0 && (side == Direction.UP || side == null));
     }
 
     private boolean isValidInputFluid(FluidStack stack) {

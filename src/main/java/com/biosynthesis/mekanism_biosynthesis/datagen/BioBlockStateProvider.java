@@ -326,7 +326,18 @@ public class BioBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(blockObj.get(), idle);
     }
 
+    private static int tierFromPrefix(String texPrefix) {
+        if (texPrefix.contains("ultimate")) {
+            return 4;
+        }
+        if (texPrefix.contains("elite")) {
+            return 3;
+        }
+        return 2;
+    }
+
     private BlockModelBuilder buildTieredPyrolyticComposite(String modelName, boolean active, String texPrefix) {
+        int tier = tierFromPrefix(texPrefix);
         ResourceLocation chassis = modLoc(texPrefix + "chassis");
         ResourceLocation fins = modLoc(texPrefix + "heat_fins");
         ResourceLocation port = modLoc(texPrefix + "port_rim");
@@ -359,17 +370,26 @@ public class BioBlockStateProvider extends BlockStateProvider {
                 .face(Direction.WEST).uvs(1.5F, 2.5F, 15.5F, 12.0F).texture("#chassis").end()
                 .end();
 
-        // Twin extruded copper-steel side heat exchanger manifolds
-        for (float[] xRange : new float[][]{{0.0F, 1.5F}, {14.5F, 16.0F}}) {
-            base.element().from(xRange[0], 5.0F, 3.0F).to(xRange[1], 12.5F, 13.0F)
-                    .face(Direction.UP).uvs(3, 0, 13, 1.5F).texture("#fins").end()
-                    .face(Direction.DOWN).uvs(3, 0, 13, 1.5F).texture("#fins").end()
-                    .face(Direction.NORTH).uvs(0, 3.5F, 1.5F, 11.0F).texture("#chassis").end()
-                    .face(Direction.SOUTH).uvs(0, 3.5F, 1.5F, 11.0F).texture("#chassis").end()
-                    .face(Direction.EAST).uvs(3, 3.5F, 13, 11.0F).texture("#fins").end()
-                    .face(Direction.WEST).uvs(3, 3.5F, 13, 11.0F).texture("#fins").end()
-                    .end();
-        }
+        // Recessed hearth backplate behind transparent front window
+        base.element().from(3.5F, 5.0F, 2.5F).to(12.5F, 12.0F, 3.0F)
+                .face(Direction.NORTH).uvs(3.5F, 4.0F, 12.5F, 11.0F).texture("#port").end()
+                .end();
+
+        // Twin extruded copper-steel side heat exchanger manifolds (outer faces culled, internal flush faces omitted)
+        base.element().from(0.0F, 5.0F, 3.0F).to(1.5F, 12.5F, 13.0F)
+                .face(Direction.UP).uvs(3, 0, 13, 1.5F).texture("#fins").end()
+                .face(Direction.DOWN).uvs(3, 0, 13, 1.5F).texture("#fins").end()
+                .face(Direction.NORTH).uvs(0, 3.5F, 1.5F, 11.0F).texture("#chassis").end()
+                .face(Direction.SOUTH).uvs(0, 3.5F, 1.5F, 11.0F).texture("#chassis").end()
+                .face(Direction.WEST).uvs(3, 3.5F, 13, 11.0F).texture("#fins").cullface(Direction.WEST).end()
+                .end();
+        base.element().from(14.5F, 5.0F, 3.0F).to(16.0F, 12.5F, 13.0F)
+                .face(Direction.UP).uvs(3, 0, 13, 1.5F).texture("#fins").end()
+                .face(Direction.DOWN).uvs(3, 0, 13, 1.5F).texture("#fins").end()
+                .face(Direction.NORTH).uvs(0, 3.5F, 1.5F, 11.0F).texture("#chassis").end()
+                .face(Direction.SOUTH).uvs(0, 3.5F, 1.5F, 11.0F).texture("#chassis").end()
+                .face(Direction.EAST).uvs(3, 3.5F, 13, 11.0F).texture("#fins").cullface(Direction.EAST).end()
+                .end();
 
         // Upper flywheel collar rails surrounding BER turbine (y: 13.5..15.8)
         for (float[] xRail : new float[][]{{1.5F, 3.5F}, {12.5F, 14.5F}}) {
@@ -382,10 +402,31 @@ public class BioBlockStateProvider extends BlockStateProvider {
                     .end();
         }
 
+        // Tier 3+: rear exhaust stack
+        if (tier >= 3) {
+            base.element().from(5.0F, 13.5F, 11.5F).to(11.0F, 15.8F, 14.5F)
+                    .face(Direction.UP).uvs(5, 11.5F, 11, 14.5F).texture("#port").end()
+                    .face(Direction.NORTH).uvs(5, 0, 11, 2.3F).texture("#chassis").end()
+                    .face(Direction.SOUTH).uvs(5, 0, 11, 2.3F).texture("#port").end()
+                    .face(Direction.EAST).uvs(11.5F, 0, 14.5F, 2.3F).texture("#chassis").end()
+                    .face(Direction.WEST).uvs(11.5F, 0, 14.5F, 2.3F).texture("#chassis").end()
+                    .end();
+        }
+
+        // Tier 4: upper cross-gantry bridge
+        if (tier >= 4) {
+            base.element().from(3.5F, 14.5F, 2.0F).to(12.5F, 15.8F, 4.0F)
+                    .face(Direction.UP).uvs(3.5F, 2, 12.5F, 4).texture("#chassis").end()
+                    .face(Direction.DOWN).uvs(3.5F, 2, 12.5F, 4).texture("#chassis").end()
+                    .face(Direction.NORTH).uvs(3.5F, 0, 12.5F, 1.3F).texture("#chassis").end()
+                    .face(Direction.SOUTH).uvs(3.5F, 0, 12.5F, 1.3F).texture("#chassis").end()
+                    .end();
+        }
+
         BlockModelBuilder leds = models().nested()
                 .renderType("cutout")
                 .texture("led", led);
-        var frontLed = leds.element().from(1.5F, 4.0F, 1.48F).to(14.5F, 13.5F, 1.5F).shade(false)
+        var frontLed = leds.element().from(1.5F, 4.0F, 1.43F).to(14.5F, 13.5F, 1.45F).shade(false)
                 .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#led");
         if (active) {
             frontLed.emissivity(15, 15);
@@ -407,6 +448,7 @@ public class BioBlockStateProvider extends BlockStateProvider {
     }
 
     private BlockModelBuilder buildTieredFermenterComposite(String modelName, boolean active, String texPrefix) {
+        int tier = tierFromPrefix(texPrefix);
         ResourceLocation chassis = modLoc(texPrefix + "chassis");
         ResourceLocation port = modLoc(texPrefix + "port_rim");
         ResourceLocation glass = modLoc("block/bioreactor_glass");
@@ -438,30 +480,33 @@ public class BioBlockStateProvider extends BlockStateProvider {
                 .face(Direction.WEST).uvs(0, 2, 3.5F, 12).texture("#port").end()
                 .end();
 
-        // Front cutout viewing plate framing BER culture column
-        base.element().from(0.5F, 4.0F, 1.2F).to(15.5F, 14.0F, 2.0F)
-                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#front").end()
-                .face(Direction.SOUTH).uvs(0, 0, 16, 16).texture("#front").end()
-                .face(Direction.EAST).uvs(1, 2, 2, 12).texture("#chassis").end()
-                .face(Direction.WEST).uvs(1, 2, 2, 12).texture("#chassis").end()
+        // Front cutout viewing plate trimmed between front corner posts (2.5..13.5, 4..14, 1.2..2.0)
+        base.element().from(2.5F, 4.0F, 1.2F).to(13.5F, 14.0F, 2.0F)
+                .face(Direction.NORTH).uvs(2.5F, 2, 13.5F, 12).texture("#front").end()
+                .face(Direction.SOUTH).uvs(2.5F, 2, 13.5F, 12).texture("#front").end()
                 .end();
 
-        // Glass viewing windows around vessel (y: 4.5..13.5)
-        base.element().from(3.2F, 4.5F, 2.2F).to(12.8F, 13.5F, 2.5F)
-                .face(Direction.NORTH).uvs(3, 3, 13, 13).texture("#glass").end()
-                .face(Direction.SOUTH).uvs(3, 3, 13, 13).texture("#glass").end()
+        // Front glass behind bezel (2.5..13.5, 4..14, 2.0..2.5) and side glass strictly between posts (3.2..10.5)
+        base.element().from(2.5F, 4.0F, 2.0F).to(13.5F, 14.0F, 2.5F)
+                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#glass").end()
+                .face(Direction.SOUTH).uvs(0, 0, 16, 16).texture("#glass").end()
                 .end();
-        base.element().from(2.2F, 4.5F, 2.5F).to(2.5F, 13.5F, 12.5F)
-                .face(Direction.WEST).uvs(3, 3, 13, 13).texture("#glass").end()
-                .face(Direction.EAST).uvs(3, 3, 13, 13).texture("#glass").end()
+        base.element().from(1.0F, 4.0F, 3.2F).to(1.5F, 14.0F, 10.5F)
+                .face(Direction.WEST).uvs(0, 0, 16, 16).texture("#glass").end()
+                .face(Direction.EAST).uvs(0, 0, 16, 16).texture("#glass").end()
                 .end();
-        base.element().from(13.5F, 4.5F, 2.5F).to(13.8F, 13.5F, 12.5F)
-                .face(Direction.WEST).uvs(3, 3, 13, 13).texture("#glass").end()
-                .face(Direction.EAST).uvs(3, 3, 13, 13).texture("#glass").end()
+        base.element().from(14.5F, 4.0F, 3.2F).to(15.0F, 14.0F, 10.5F)
+                .face(Direction.WEST).uvs(0, 0, 16, 16).texture("#glass").end()
+                .face(Direction.EAST).uvs(0, 0, 16, 16).texture("#glass").end()
                 .end();
 
-        // 4 front-to-rear corner posts & top inspection cap (14..16)
-        for (float[] p : new float[][]{{0.5F, 1.2F, 2.5F, 3.2F}, {13.5F, 1.2F, 15.5F, 3.2F}}) {
+        // 4 front-to-rear corner posts (front: z=1.2..3.2, rear: z=10.5..12.5)
+        for (float[] p : new float[][]{
+                {0.5F, 1.2F, 2.5F, 3.2F},
+                {13.5F, 1.2F, 15.5F, 3.2F},
+                {0.5F, 10.5F, 2.5F, 12.5F},
+                {13.5F, 10.5F, 15.5F, 12.5F}
+        }) {
             base.element().from(p[0], 4.0F, p[1]).to(p[2], 14.0F, p[3])
                     .face(Direction.NORTH).uvs(0, 2, 2, 12).texture("#chassis").end()
                     .face(Direction.SOUTH).uvs(0, 2, 2, 12).texture("#chassis").end()
@@ -478,11 +523,36 @@ public class BioBlockStateProvider extends BlockStateProvider {
                 .face(Direction.WEST).uvs(0, 0, 15, 2).texture("#chassis").end()
                 .end();
 
+        // Tier 3+: twin side external cooling ribs
+        if (tier >= 3) {
+            for (float[] xRib : new float[][]{{0.0F, 0.5F}, {15.5F, 16.0F}}) {
+                base.element().from(xRib[0], 5.0F, 4.5F).to(xRib[1], 13.0F, 9.5F)
+                        .face(Direction.UP).uvs(4.5F, 0, 9.5F, 0.5F).texture("#port").end()
+                        .face(Direction.DOWN).uvs(4.5F, 0, 9.5F, 0.5F).texture("#port").end()
+                        .face(Direction.NORTH).uvs(0, 3, 0.5F, 11).texture("#port").end()
+                        .face(Direction.SOUTH).uvs(0, 3, 0.5F, 11).texture("#port").end()
+                        .face(Direction.EAST).uvs(4.5F, 3, 9.5F, 11).texture("#port").end()
+                        .face(Direction.WEST).uvs(4.5F, 3, 9.5F, 11).texture("#port").end()
+                        .end();
+            }
+        }
+
+        // Tier 4: front upper visor
+        if (tier >= 4) {
+            base.element().from(2.5F, 14.0F, 0.2F).to(13.5F, 15.5F, 1.0F)
+                    .face(Direction.UP).uvs(2.5F, 0.2F, 13.5F, 1.0F).texture("#port").end()
+                    .face(Direction.DOWN).uvs(2.5F, 0.2F, 13.5F, 1.0F).texture("#port").end()
+                    .face(Direction.NORTH).uvs(2.5F, 0.5F, 13.5F, 2).texture("#port").end()
+                    .face(Direction.EAST).uvs(0.2F, 0.5F, 1.0F, 2).texture("#port").end()
+                    .face(Direction.WEST).uvs(0.2F, 0.5F, 1.0F, 2).texture("#port").end()
+                    .end();
+        }
+
         BlockModelBuilder leds = models().nested()
                 .renderType("cutout")
                 .texture("led", led);
-        var frontLed = leds.element().from(0.5F, 4.0F, 1.18F).to(15.5F, 14.0F, 1.2F).shade(false)
-                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#led");
+        var frontLed = leds.element().from(2.5F, 4.0F, 1.13F).to(13.5F, 14.0F, 1.15F).shade(false)
+                .face(Direction.NORTH).uvs(2.5F, 2, 13.5F, 12).texture("#led");
         if (active) {
             frontLed.emissivity(15, 15);
         }
@@ -503,6 +573,7 @@ public class BioBlockStateProvider extends BlockStateProvider {
     }
 
     private BlockModelBuilder buildTieredHydroponicComposite(String modelName, boolean active, String texPrefix) {
+        int tier = tierFromPrefix(texPrefix);
         ResourceLocation chassis = modLoc(texPrefix + "chassis");
         ResourceLocation port = modLoc(texPrefix + "port_rim");
         ResourceLocation soil = modLoc("block/black_dirt_top");
@@ -519,23 +590,23 @@ public class BioBlockStateProvider extends BlockStateProvider {
                 .texture("glass", glass)
                 .texture("front", front);
 
-        // Lower 1x1x1 rack console
-        base.element().from(0.0F, 0.0F, 0.0F).to(16.0F, 16.0F, 16.0F)
-                .face(Direction.DOWN).uvs(0, 0, 16, 16).texture("#chassis").cullface(Direction.DOWN).end()
-                .face(Direction.UP).uvs(0, 0, 16, 16).texture("#chassis").end()
-                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#front").cullface(Direction.NORTH).end()
+        // Lower 1x1x1 rack console (north recessed to 0.05 so flush LED at z=0..0.02 stays inside [0..16] without Z-fighting)
+        base.element().from(0.0F, 0.0F, 0.05F).to(16.0F, 16.0F, 16.0F)
+                .face(Direction.DOWN).uvs(0, 0.05F, 16, 16).texture("#chassis").cullface(Direction.DOWN).end()
+                .face(Direction.UP).uvs(0, 0.05F, 16, 16).texture("#chassis").end()
+                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#front").end()
                 .face(Direction.SOUTH).uvs(0, 0, 16, 16).texture("#port").cullface(Direction.SOUTH).end()
-                .face(Direction.EAST).uvs(0, 0, 16, 16).texture("#port").cullface(Direction.EAST).end()
-                .face(Direction.WEST).uvs(0, 0, 16, 16).texture("#port").cullface(Direction.WEST).end()
+                .face(Direction.EAST).uvs(0.05F, 0, 16, 16).texture("#port").cullface(Direction.EAST).end()
+                .face(Direction.WEST).uvs(0.05F, 0, 16, 16).texture("#port").cullface(Direction.WEST).end()
                 .end();
 
-        // Biochar triple-rack cultivation bed (15.5..16.5)
-        base.element().from(2.0F, 15.5F, 2.0F).to(14.0F, 16.5F, 14.0F)
+        // Biochar triple-rack cultivation bed (16.0..16.8, no overlap with base[0])
+        base.element().from(2.0F, 16.0F, 2.0F).to(14.0F, 16.8F, 14.0F)
                 .face(Direction.UP).uvs(2, 2, 14, 14).texture("#soil").end()
-                .face(Direction.NORTH).uvs(2, 0, 14, 1).texture("#soil").end()
-                .face(Direction.SOUTH).uvs(2, 0, 14, 1).texture("#soil").end()
-                .face(Direction.EAST).uvs(2, 0, 14, 1).texture("#soil").end()
-                .face(Direction.WEST).uvs(2, 0, 14, 1).texture("#soil").end()
+                .face(Direction.NORTH).uvs(2, 0, 14, 0.8F).texture("#soil").end()
+                .face(Direction.SOUTH).uvs(2, 0, 14, 0.8F).texture("#soil").end()
+                .face(Direction.EAST).uvs(2, 0, 14, 0.8F).texture("#soil").end()
+                .face(Direction.WEST).uvs(2, 0, 14, 0.8F).texture("#soil").end()
                 .end();
 
         // 4 corner pillars & horizontal structural braces (16..30)
@@ -558,33 +629,56 @@ public class BioBlockStateProvider extends BlockStateProvider {
                 .face(Direction.WEST).uvs(0, 0, 16, 2).texture("#chassis").end()
                 .end();
 
-        // 4 greenhouse glass panes (y: 16..30)
+        // 4 greenhouse glass panes (y: 16..30, full [0,0,16,16] UV)
         base.element().from(2.0F, 16.0F, 0.4F).to(14.0F, 30.0F, 0.9F)
-                .face(Direction.NORTH).uvs(2, 2, 14, 16).texture("#glass").end()
-                .face(Direction.SOUTH).uvs(2, 2, 14, 16).texture("#glass").end().end();
+                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#glass").end()
+                .face(Direction.SOUTH).uvs(0, 0, 16, 16).texture("#glass").end().end();
         base.element().from(2.0F, 16.0F, 15.1F).to(14.0F, 30.0F, 15.6F)
-                .face(Direction.NORTH).uvs(2, 2, 14, 16).texture("#glass").end()
-                .face(Direction.SOUTH).uvs(2, 2, 14, 16).texture("#glass").end().end();
+                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#glass").end()
+                .face(Direction.SOUTH).uvs(0, 0, 16, 16).texture("#glass").end().end();
         base.element().from(0.4F, 16.0F, 2.0F).to(0.9F, 30.0F, 14.0F)
-                .face(Direction.WEST).uvs(2, 2, 14, 16).texture("#glass").end()
-                .face(Direction.EAST).uvs(2, 2, 14, 16).texture("#glass").end().end();
+                .face(Direction.WEST).uvs(0, 0, 16, 16).texture("#glass").end()
+                .face(Direction.EAST).uvs(0, 0, 16, 16).texture("#glass").end().end();
         base.element().from(15.1F, 16.0F, 2.0F).to(15.6F, 30.0F, 14.0F)
-                .face(Direction.WEST).uvs(2, 2, 14, 16).texture("#glass").end()
-                .face(Direction.EAST).uvs(2, 2, 14, 16).texture("#glass").end().end();
+                .face(Direction.WEST).uvs(0, 0, 16, 16).texture("#glass").end()
+                .face(Direction.EAST).uvs(0, 0, 16, 16).texture("#glass").end().end();
+
+        // Tier 3+: mid-height horizontal side brace rails
+        if (tier >= 3) {
+            for (float[] xRail : new float[][]{{0.0F, 0.4F}, {15.6F, 16.0F}}) {
+                base.element().from(xRail[0], 22.5F, 2.0F).to(xRail[1], 23.5F, 14.0F)
+                        .face(Direction.UP).uvs(2, 0, 14, 0.4F).texture("#port").end()
+                        .face(Direction.DOWN).uvs(2, 0, 14, 0.4F).texture("#port").end()
+                        .face(Direction.EAST).uvs(2, 6.5F, 14, 7.5F).texture("#port").end()
+                        .face(Direction.WEST).uvs(2, 6.5F, 14, 7.5F).texture("#port").end()
+                        .end();
+            }
+        }
+
+        // Tier 4: upper side crown fins
+        if (tier >= 4) {
+            for (float[] xFin : new float[][]{{0.0F, 0.4F}, {15.6F, 16.0F}}) {
+                base.element().from(xFin[0], 28.5F, 2.0F).to(xFin[1], 30.0F, 14.0F)
+                        .face(Direction.DOWN).uvs(2, 0, 14, 0.4F).texture("#port").end()
+                        .face(Direction.EAST).uvs(2, 0, 14, 1.5F).texture("#port").end()
+                        .face(Direction.WEST).uvs(2, 0, 14, 1.5F).texture("#port").end()
+                        .end();
+            }
+        }
 
         BlockModelBuilder leds = models().nested()
                 .renderType("cutout")
                 .texture("lamp", lamp)
                 .texture("led", led);
         var lampFace = leds.element().from(2.5F, 29.75F, 2.5F).to(13.5F, 30.0F, 13.5F).shade(false)
-                .face(Direction.DOWN).uvs(2, 2, 14, 14).texture("#lamp");
+                .face(Direction.DOWN).uvs(2.5F, 2.5F, 13.5F, 13.5F).texture("#lamp");
         if (active) {
             lampFace.emissivity(15, 15);
         }
         lampFace.end().end();
 
-        var frontLed = leds.element().from(0.0F, 0.0F, -0.02F).to(16.0F, 16.0F, 0.0F).shade(false)
-                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#led");
+        var frontLed = leds.element().from(0.0F, 0.0F, 0.0F).to(16.0F, 16.0F, 0.02F).shade(false)
+                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#led").cullface(Direction.NORTH);
         if (active) {
             frontLed.emissivity(15, 15);
         }
@@ -618,6 +712,7 @@ public class BioBlockStateProvider extends BlockStateProvider {
     }
 
     private BlockModelBuilder buildTieredNitrogenComposite(String modelName, boolean active, String texPrefix) {
+        int tier = tierFromPrefix(texPrefix);
         ResourceLocation chassis = modLoc(texPrefix + "chassis");
         ResourceLocation port = modLoc(texPrefix + "port_rim");
         ResourceLocation side = modLoc(texPrefix + "nitrogen_side");
@@ -641,9 +736,9 @@ public class BioBlockStateProvider extends BlockStateProvider {
                 .face(Direction.WEST).uvs(0, 12, 16, 16).texture("#chassis").cullface(Direction.WEST).end()
                 .end();
 
-        // Twin pressurized air intake side pods (x 0.5..3.5 and 12.5..15.5) flanking center piston core
+        // Twin pressurized air intake side pods capped at y=14.0 (x 0.5..3.5 and 12.5..15.5)
         for (float[] xPod : new float[][]{{0.5F, 3.5F}, {12.5F, 15.5F}}) {
-            base.element().from(xPod[0], 4.0F, 1.5F).to(xPod[1], 14.5F, 14.5F)
+            base.element().from(xPod[0], 4.0F, 1.5F).to(xPod[1], 14.0F, 14.5F)
                     .face(Direction.UP).uvs(0, 1.5F, 3, 14.5F).texture("#chassis").end()
                     .face(Direction.NORTH).uvs(0, 1.5F, 3, 12).texture("#front").end()
                     .face(Direction.SOUTH).uvs(0, 1.5F, 3, 12).texture("#port").end()
@@ -652,10 +747,13 @@ public class BioBlockStateProvider extends BlockStateProvider {
                     .end();
         }
 
-        // Rear manifold column (4..12, 4..14, 12.5..15.5) & top pressure manifold bridge (1..15, 14..16, 1.5..14.5)
-        base.element().from(4.0F, 4.0F, 12.5F).to(12.0F, 14.0F, 15.5F)
-                .face(Direction.NORTH).uvs(4, 2, 12, 12).texture("#chassis").end()
-                .face(Direction.SOUTH).uvs(4, 2, 12, 12).texture("#port").end()
+        // Rear manifold column (3.5..12.5, 4..14, 12.5..15.5) with all 5 faces & top pressure manifold bridge (1..15, 14..16, 1.5..14.5)
+        base.element().from(3.5F, 4.0F, 12.5F).to(12.5F, 14.0F, 15.5F)
+                .face(Direction.UP).uvs(3.5F, 12.5F, 12.5F, 15.5F).texture("#chassis").end()
+                .face(Direction.NORTH).uvs(3.5F, 2, 12.5F, 12).texture("#chassis").end()
+                .face(Direction.SOUTH).uvs(3.5F, 2, 12.5F, 12).texture("#port").end()
+                .face(Direction.EAST).uvs(12.5F, 2, 15.5F, 12).texture("#port").end()
+                .face(Direction.WEST).uvs(12.5F, 2, 15.5F, 12).texture("#port").end()
                 .end();
         base.element().from(1.0F, 14.0F, 1.5F).to(15.0F, 16.0F, 14.5F)
                 .face(Direction.UP).uvs(1, 1.5F, 15, 14.5F).texture("#chassis").cullface(Direction.UP).end()
@@ -676,15 +774,43 @@ public class BioBlockStateProvider extends BlockStateProvider {
                     .end();
         }
 
+        // Tier 3+: outer side intake fins
+        if (tier >= 3) {
+            for (float[] xFin : new float[][]{{0.0F, 0.5F}, {15.5F, 16.0F}}) {
+                base.element().from(xFin[0], 5.0F, 4.0F).to(xFin[1], 13.0F, 12.0F)
+                        .face(Direction.UP).uvs(4, 0, 12, 0.5F).texture("#port").end()
+                        .face(Direction.DOWN).uvs(4, 0, 12, 0.5F).texture("#port").end()
+                        .face(Direction.NORTH).uvs(0, 3, 0.5F, 11).texture("#port").end()
+                        .face(Direction.SOUTH).uvs(0, 3, 0.5F, 11).texture("#port").end()
+                        .face(Direction.EAST).uvs(4, 3, 12, 11).texture("#port").end()
+                        .face(Direction.WEST).uvs(4, 3, 12, 11).texture("#port").end()
+                        .end();
+            }
+        }
+
+        // Tier 4: front upper manifold visor
+        if (tier >= 4) {
+            base.element().from(3.5F, 14.0F, 0.5F).to(12.5F, 15.5F, 1.5F)
+                    .face(Direction.UP).uvs(3.5F, 0.5F, 12.5F, 1.5F).texture("#port").end()
+                    .face(Direction.DOWN).uvs(3.5F, 0.5F, 12.5F, 1.5F).texture("#port").end()
+                    .face(Direction.NORTH).uvs(3.5F, 0.5F, 12.5F, 2).texture("#port").end()
+                    .face(Direction.EAST).uvs(0.5F, 0.5F, 1.5F, 2).texture("#port").end()
+                    .face(Direction.WEST).uvs(0.5F, 0.5F, 1.5F, 2).texture("#port").end()
+                    .end();
+        }
+
         BlockModelBuilder leds = models().nested()
                 .renderType("cutout")
                 .texture("led", led);
-        var frontLed = leds.element().from(0.5F, 4.0F, 1.48F).to(15.5F, 14.0F, 1.5F).shade(false)
-                .face(Direction.NORTH).uvs(0, 0, 16, 16).texture("#led");
-        if (active) {
-            frontLed.emissivity(15, 15);
+        // Restrict #led quads to pod fronts (0.5..3.5, 12.5..15.5) and struts (3.8..5.2, 10.8..12.2)
+        for (float[] xLed : new float[][]{{0.5F, 3.5F}, {3.8F, 5.2F}, {10.8F, 12.2F}, {12.5F, 15.5F}}) {
+            var frontLed = leds.element().from(xLed[0], 4.0F, 1.43F).to(xLed[1], 14.0F, 1.45F).shade(false)
+                    .face(Direction.NORTH).uvs(xLed[0], 2.0F, xLed[1], 12.0F).texture("#led");
+            if (active) {
+                frontLed.emissivity(15, 15);
+            }
+            frontLed.end().end();
         }
-        frontLed.end().end();
 
         return composeMachineModel(modelName, chassis, base, leds);
     }

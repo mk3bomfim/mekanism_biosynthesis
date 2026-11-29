@@ -70,4 +70,4 @@ Or manually with Gradle:
 .\gradlew.bat runData build runGameTestServer --no-daemon
 ```
 
-The compiled `.jar` is output to `build/libs/mekanism_biosynthesis-1.21.1-1.1.0.jar`.
+The compiled `.jar` is output to `build/libs/mekanism_biosynthesis-1.21.1-1.1.1.jar`.

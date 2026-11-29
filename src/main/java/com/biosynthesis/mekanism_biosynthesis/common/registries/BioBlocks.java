@@ -90,13 +90,13 @@ public final class BioBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityPyrolyticRetort, Machine<TileEntityPyrolyticRetort>>, ItemBlockTooltip<BlockTileModel<TileEntityPyrolyticRetort, Machine<TileEntityPyrolyticRetort>>>> PYROLYTIC_RETORT =
             registerSafeDetails(
                     "pyrolytic_retort",
-                    () -> new BlockTileModel<>(BioBlockTypes.PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityMicrobialFermenter, Machine<TileEntityMicrobialFermenter>>, ItemBlockTooltip<BlockTileModel<TileEntityMicrobialFermenter, Machine<TileEntityMicrobialFermenter>>>> MICROBIAL_FERMENTER =
             registerSafeDetails(
                     "microbial_fermenter",
-                    () -> new BlockTileModel<>(BioBlockTypes.MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityHydroponicChamber, Machine<TileEntityHydroponicChamber>>, ItemBlockTooltip<BlockTileModel<TileEntityHydroponicChamber, Machine<TileEntityHydroponicChamber>>>> HYDROPONIC_CHAMBER =
@@ -108,19 +108,19 @@ public final class BioBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityNitrogenFixer, Machine<TileEntityNitrogenFixer>>, ItemBlockTooltip<BlockTileModel<TileEntityNitrogenFixer, Machine<TileEntityNitrogenFixer>>>> NITROGEN_FIXER =
             registerSafeDetails(
                     "nitrogen_fixer",
-                    () -> new BlockTileModel<>(BioBlockTypes.NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityAdvancedPyrolyticRetort, Machine<TileEntityAdvancedPyrolyticRetort>>, ItemBlockTooltip<BlockTileModel<TileEntityAdvancedPyrolyticRetort, Machine<TileEntityAdvancedPyrolyticRetort>>>> ADVANCED_PYROLYTIC_RETORT =
             registerSafeDetails(
                     "advanced_pyrolytic_retort",
-                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityAdvancedMicrobialFermenter, Machine<TileEntityAdvancedMicrobialFermenter>>, ItemBlockTooltip<BlockTileModel<TileEntityAdvancedMicrobialFermenter, Machine<TileEntityAdvancedMicrobialFermenter>>>> ADVANCED_MICROBIAL_FERMENTER =
             registerSafeDetails(
                     "advanced_microbial_fermenter",
-                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityAdvancedHydroponicChamber, Machine<TileEntityAdvancedHydroponicChamber>>, ItemBlockTooltip<BlockTileModel<TileEntityAdvancedHydroponicChamber, Machine<TileEntityAdvancedHydroponicChamber>>>> ADVANCED_HYDROPONIC_CHAMBER =
@@ -132,19 +132,19 @@ public final class BioBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityAdvancedNitrogenFixer, Machine<TileEntityAdvancedNitrogenFixer>>, ItemBlockTooltip<BlockTileModel<TileEntityAdvancedNitrogenFixer, Machine<TileEntityAdvancedNitrogenFixer>>>> ADVANCED_NITROGEN_FIXER =
             registerSafeDetails(
                     "advanced_nitrogen_fixer",
-                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.ADVANCED_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityElitePyrolyticRetort, Machine<TileEntityElitePyrolyticRetort>>, ItemBlockTooltip<BlockTileModel<TileEntityElitePyrolyticRetort, Machine<TileEntityElitePyrolyticRetort>>>> ELITE_PYROLYTIC_RETORT =
             registerSafeDetails(
                     "elite_pyrolytic_retort",
-                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityEliteMicrobialFermenter, Machine<TileEntityEliteMicrobialFermenter>>, ItemBlockTooltip<BlockTileModel<TileEntityEliteMicrobialFermenter, Machine<TileEntityEliteMicrobialFermenter>>>> ELITE_MICROBIAL_FERMENTER =
             registerSafeDetails(
                     "elite_microbial_fermenter",
-                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityEliteHydroponicChamber, Machine<TileEntityEliteHydroponicChamber>>, ItemBlockTooltip<BlockTileModel<TileEntityEliteHydroponicChamber, Machine<TileEntityEliteHydroponicChamber>>>> ELITE_HYDROPONIC_CHAMBER =
@@ -156,19 +156,19 @@ public final class BioBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityEliteNitrogenFixer, Machine<TileEntityEliteNitrogenFixer>>, ItemBlockTooltip<BlockTileModel<TileEntityEliteNitrogenFixer, Machine<TileEntityEliteNitrogenFixer>>>> ELITE_NITROGEN_FIXER =
             registerSafeDetails(
                     "elite_nitrogen_fixer",
-                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.ELITE_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityUltimatePyrolyticRetort, Machine<TileEntityUltimatePyrolyticRetort>>, ItemBlockTooltip<BlockTileModel<TileEntityUltimatePyrolyticRetort, Machine<TileEntityUltimatePyrolyticRetort>>>> ULTIMATE_PYROLYTIC_RETORT =
             registerSafeDetails(
                     "ultimate_pyrolytic_retort",
-                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_PYROLYTIC_RETORT, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityUltimateMicrobialFermenter, Machine<TileEntityUltimateMicrobialFermenter>>, ItemBlockTooltip<BlockTileModel<TileEntityUltimateMicrobialFermenter, Machine<TileEntityUltimateMicrobialFermenter>>>> ULTIMATE_MICROBIAL_FERMENTER =
             registerSafeDetails(
                     "ultimate_microbial_fermenter",
-                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_MICROBIAL_FERMENTER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityUltimateHydroponicChamber, Machine<TileEntityUltimateHydroponicChamber>>, ItemBlockTooltip<BlockTileModel<TileEntityUltimateHydroponicChamber, Machine<TileEntityUltimateHydroponicChamber>>>> ULTIMATE_HYDROPONIC_CHAMBER =
@@ -180,7 +180,7 @@ public final class BioBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityUltimateNitrogenFixer, Machine<TileEntityUltimateNitrogenFixer>>, ItemBlockTooltip<BlockTileModel<TileEntityUltimateNitrogenFixer, Machine<TileEntityUltimateNitrogenFixer>>>> ULTIMATE_NITROGEN_FIXER =
             registerSafeDetails(
                     "ultimate_nitrogen_fixer",
-                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL))
+                    () -> new BlockTileModel<>(BioBlockTypes.ULTIMATE_NITROGEN_FIXER, properties -> properties.mapColor(MapColor.METAL).noOcclusion())
             );
 
     private static <B extends Block & IHasDescription> BlockRegistryObject<B, ItemBlockTooltip<B>> registerSafeDetails(String name, Supplier<B> blockSupplier) {

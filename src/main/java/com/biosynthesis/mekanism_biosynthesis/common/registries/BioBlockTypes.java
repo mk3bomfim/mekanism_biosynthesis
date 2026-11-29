@@ -33,7 +33,9 @@ import mekanism.common.content.blocktype.Machine.MachineBuilder;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismSounds;
 import mekanism.common.tier.FactoryTier;
+import mekanism.common.util.EnumUtils;
 import mekanism.common.util.UnitDisplayUtils.EnergyUnit;
+import mekanism.common.util.VoxelShapeUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -42,9 +44,77 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public final class BioBlockTypes {
 
-    private static final VoxelShape[] HYDROPONIC_SHAPE = new VoxelShape[] {
-            Block.box(0.0D, 0.0D, 0.0D, 16.0D, 32.0D, 16.0D)
-    };
+    private static final VoxelShape[] SINGLE_MACHINE_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] TIERED_PYROLYTIC_ADVANCED_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] TIERED_PYROLYTIC_ELITE_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] TIERED_PYROLYTIC_ULTIMATE_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] TIERED_FERMENTER_ADVANCED_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] TIERED_FERMENTER_ELITE_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] TIERED_FERMENTER_ULTIMATE_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] TIERED_NITROGEN_ADVANCED_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] TIERED_NITROGEN_ELITE_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] TIERED_NITROGEN_ULTIMATE_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    private static final VoxelShape[] HYDROPONIC_SHAPE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+
+    static {
+        VoxelShapeUtils.setShape(
+                VoxelShapeUtils.combine(
+                        Block.box(0, 0, 0, 16, 4, 16),
+                        Block.box(0, 4, 0.75, 16, 16, 16)
+                ),
+                SINGLE_MACHINE_SHAPE
+        );
+        VoxelShape pyrolyticBase = VoxelShapeUtils.combine(
+                Block.box(0, 0, 0, 16, 4, 16),
+                Block.box(1.5, 4, 1.5, 14.5, 13.5, 15.5),
+                Block.box(0, 5, 3, 1.5, 12.5, 13),
+                Block.box(14.5, 5, 3, 16, 12.5, 13),
+                Block.box(1.5, 13.5, 2, 3.5, 15.8, 14),
+                Block.box(12.5, 13.5, 2, 14.5, 15.8, 14)
+        );
+        VoxelShapeUtils.setShape(pyrolyticBase, TIERED_PYROLYTIC_ADVANCED_SHAPE);
+        VoxelShapeUtils.setShape(pyrolyticBase, TIERED_PYROLYTIC_ELITE_SHAPE);
+        VoxelShapeUtils.setShape(pyrolyticBase, TIERED_PYROLYTIC_ULTIMATE_SHAPE);
+
+        VoxelShape fermenterBase = VoxelShapeUtils.combine(
+                Block.box(0, 0, 0, 16, 4, 16),
+                Block.box(0.5, 4, 12.5, 15.5, 14, 16),
+                Block.box(0.5, 4, 1.2, 15.5, 14, 2.2),
+                Block.box(0.5, 4, 1.2, 2.5, 14, 3.2),
+                Block.box(13.5, 4, 1.2, 15.5, 14, 3.2),
+                Block.box(2.2, 4.5, 2.0, 13.8, 14, 12.5),
+                Block.box(0.5, 14, 1.0, 15.5, 16, 16.0)
+        );
+        VoxelShapeUtils.setShape(fermenterBase, TIERED_FERMENTER_ADVANCED_SHAPE);
+        VoxelShapeUtils.setShape(fermenterBase, TIERED_FERMENTER_ELITE_SHAPE);
+        VoxelShapeUtils.setShape(fermenterBase, TIERED_FERMENTER_ULTIMATE_SHAPE);
+
+        VoxelShape nitrogenBase = VoxelShapeUtils.combine(
+                Block.box(0, 0, 0, 16, 4, 16),
+                Block.box(0.5, 4, 1.5, 3.5, 14.0, 14.5),
+                Block.box(12.5, 4, 1.5, 15.5, 14.0, 14.5),
+                Block.box(3.5, 4, 12.5, 12.5, 14.0, 15.5),
+                Block.box(3.8, 4, 1.5, 5.2, 14.0, 2.5),
+                Block.box(10.8, 4, 1.5, 12.2, 14.0, 2.5),
+                Block.box(1.0, 14.0, 1.5, 15.0, 16.0, 14.5)
+        );
+        VoxelShapeUtils.setShape(nitrogenBase, TIERED_NITROGEN_ADVANCED_SHAPE);
+        VoxelShapeUtils.setShape(nitrogenBase, TIERED_NITROGEN_ELITE_SHAPE);
+        VoxelShapeUtils.setShape(nitrogenBase, TIERED_NITROGEN_ULTIMATE_SHAPE);
+
+        VoxelShapeUtils.setShape(
+                VoxelShapeUtils.combine(
+                        Block.box(0, 0, 0, 16, 16, 16),
+                        Block.box(0, 16, 0, 2, 30, 2),
+                        Block.box(14, 16, 0, 16, 30, 2),
+                        Block.box(0, 16, 14, 2, 30, 16),
+                        Block.box(14, 16, 14, 16, 30, 16),
+                        Block.box(0.4, 16, 0.4, 15.6, 30, 15.6),
+                        Block.box(0, 30, 0, 16, 32, 16)
+                ),
+                HYDROPONIC_SHAPE
+        );
+    }
 
     public static final Machine<TileEntityPyrolyticRetort> PYROLYTIC_RETORT = MachineBuilder
             .createMachine(() -> BioTileEntityTypes.PYROLYTIC_RETORT, BioLang.DESCRIPTION_PYROLYTIC_RETORT)
@@ -63,6 +133,7 @@ public final class BioBlockTypes {
                     TransmissionType.HEAT
             )
             .with(new AttributeTier<>(FactoryTier.BASIC), new AttributeUpgradeable(() -> BioBlocks.ADVANCED_PYROLYTIC_RETORT))
+            .withCustomShape(SINGLE_MACHINE_SHAPE)
             .build();
 
     public static final Machine<TileEntityAdvancedPyrolyticRetort> ADVANCED_PYROLYTIC_RETORT = MachineBuilder
@@ -82,6 +153,7 @@ public final class BioBlockTypes {
                     TransmissionType.HEAT
             )
             .with(new AttributeTier<>(FactoryTier.ADVANCED), new AttributeUpgradeable(() -> BioBlocks.ELITE_PYROLYTIC_RETORT))
+            .withCustomShape(TIERED_PYROLYTIC_ADVANCED_SHAPE)
             .build();
 
     public static final Machine<TileEntityElitePyrolyticRetort> ELITE_PYROLYTIC_RETORT = MachineBuilder
@@ -101,6 +173,7 @@ public final class BioBlockTypes {
                     TransmissionType.HEAT
             )
             .with(new AttributeTier<>(FactoryTier.ELITE), new AttributeUpgradeable(() -> BioBlocks.ULTIMATE_PYROLYTIC_RETORT))
+            .withCustomShape(TIERED_PYROLYTIC_ELITE_SHAPE)
             .build();
 
     public static final Machine<TileEntityUltimatePyrolyticRetort> ULTIMATE_PYROLYTIC_RETORT = MachineBuilder
@@ -120,6 +193,7 @@ public final class BioBlockTypes {
                     TransmissionType.HEAT
             )
             .with(new AttributeTier<>(FactoryTier.ULTIMATE))
+            .withCustomShape(TIERED_PYROLYTIC_ULTIMATE_SHAPE)
             .build();
 
     public static final Machine<TileEntityMicrobialFermenter> MICROBIAL_FERMENTER = MachineBuilder
@@ -137,6 +211,7 @@ public final class BioBlockTypes {
                     TransmissionType.ENERGY
             )
             .with(new AttributeTier<>(FactoryTier.BASIC), new AttributeUpgradeable(() -> BioBlocks.ADVANCED_MICROBIAL_FERMENTER))
+            .withCustomShape(SINGLE_MACHINE_SHAPE)
             .build();
 
     public static final Machine<TileEntityAdvancedMicrobialFermenter> ADVANCED_MICROBIAL_FERMENTER = MachineBuilder
@@ -154,6 +229,7 @@ public final class BioBlockTypes {
                     TransmissionType.ENERGY
             )
             .with(new AttributeTier<>(FactoryTier.ADVANCED), new AttributeUpgradeable(() -> BioBlocks.ELITE_MICROBIAL_FERMENTER))
+            .withCustomShape(TIERED_FERMENTER_ADVANCED_SHAPE)
             .build();
 
     public static final Machine<TileEntityEliteMicrobialFermenter> ELITE_MICROBIAL_FERMENTER = MachineBuilder
@@ -171,6 +247,7 @@ public final class BioBlockTypes {
                     TransmissionType.ENERGY
             )
             .with(new AttributeTier<>(FactoryTier.ELITE), new AttributeUpgradeable(() -> BioBlocks.ULTIMATE_MICROBIAL_FERMENTER))
+            .withCustomShape(TIERED_FERMENTER_ELITE_SHAPE)
             .build();
 
     public static final Machine<TileEntityUltimateMicrobialFermenter> ULTIMATE_MICROBIAL_FERMENTER = MachineBuilder
@@ -188,6 +265,7 @@ public final class BioBlockTypes {
                     TransmissionType.ENERGY
             )
             .with(new AttributeTier<>(FactoryTier.ULTIMATE))
+            .withCustomShape(TIERED_FERMENTER_ULTIMATE_SHAPE)
             .build();
 
     public static final Machine<TileEntityHydroponicChamber> HYDROPONIC_CHAMBER = MachineBuilder
@@ -277,6 +355,7 @@ public final class BioBlockTypes {
                     TransmissionType.ENERGY
             )
             .with(new AttributeTier<>(FactoryTier.BASIC), new AttributeUpgradeable(() -> BioBlocks.ADVANCED_NITROGEN_FIXER))
+            .withCustomShape(SINGLE_MACHINE_SHAPE)
             .build();
 
     public static final Machine<TileEntityAdvancedNitrogenFixer> ADVANCED_NITROGEN_FIXER = MachineBuilder
@@ -294,6 +373,7 @@ public final class BioBlockTypes {
                     TransmissionType.ENERGY
             )
             .with(new AttributeTier<>(FactoryTier.ADVANCED), new AttributeUpgradeable(() -> BioBlocks.ELITE_NITROGEN_FIXER))
+            .withCustomShape(TIERED_NITROGEN_ADVANCED_SHAPE)
             .build();
 
     public static final Machine<TileEntityEliteNitrogenFixer> ELITE_NITROGEN_FIXER = MachineBuilder
@@ -311,6 +391,7 @@ public final class BioBlockTypes {
                     TransmissionType.ENERGY
             )
             .with(new AttributeTier<>(FactoryTier.ELITE), new AttributeUpgradeable(() -> BioBlocks.ULTIMATE_NITROGEN_FIXER))
+            .withCustomShape(TIERED_NITROGEN_ELITE_SHAPE)
             .build();
 
     public static final Machine<TileEntityUltimateNitrogenFixer> ULTIMATE_NITROGEN_FIXER = MachineBuilder
@@ -328,6 +409,7 @@ public final class BioBlockTypes {
                     TransmissionType.ENERGY
             )
             .with(new AttributeTier<>(FactoryTier.ULTIMATE))
+            .withCustomShape(TIERED_NITROGEN_ULTIMATE_SHAPE)
             .build();
 
     public static final BlockTypeTile<TileEntityBioreactorCasing> BIOREACTOR_CASING = BlockTileBuilder

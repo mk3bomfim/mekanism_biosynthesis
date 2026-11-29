@@ -43,7 +43,13 @@
         {
           "faces": {
             "east": {
-              "texture": "#side"
+              "texture": "#side",
+              "uv": [
+                1.5,
+                1.5,
+                14.5,
+                12.0
+              ]
             },
             "north": {
               "texture": "#front",
@@ -73,7 +79,13 @@
               ]
             },
             "west": {
-              "texture": "#side"
+              "texture": "#side",
+              "uv": [
+                1.5,
+                1.5,
+                14.5,
+                12.0
+              ]
             }
           },
           "from": [
@@ -83,14 +95,20 @@
           ],
           "to": [
             3.5,
-            14.5,
+            14,
             14.5
           ]
         },
         {
           "faces": {
             "east": {
-              "texture": "#side"
+              "texture": "#side",
+              "uv": [
+                1.5,
+                1.5,
+                14.5,
+                12.0
+              ]
             },
             "north": {
               "texture": "#front",
@@ -120,7 +138,13 @@
               ]
             },
             "west": {
-              "texture": "#side"
+              "texture": "#side",
+              "uv": [
+                1.5,
+                1.5,
+                14.5,
+                12.0
+              ]
             }
           },
           "from": [
@@ -130,26 +154,41 @@
           ],
           "to": [
             15.5,
-            14.5,
+            14,
             14.5
           ]
         },
         {
           "faces": {
+            "east": {
+              "texture": "#port",
+              "uv": [
+                12.5,
+                2.0,
+                15.5,
+                12.0
+              ]
+            },
             "north": {
               "texture": "#chassis"
             },
             "south": {
               "texture": "#port"
+            },
+            "up": {
+              "texture": "#chassis"
+            },
+            "west": {
+              "texture": "#port"
             }
           },
           "from": [
-            4,
+            3.5,
             4,
             12.5
           ],
           "to": [
-            12,
+            12.5,
             14,
             15.5
           ]
@@ -274,6 +313,106 @@
             14,
             2.5
           ]
+        },
+        {
+          "faces": {
+            "down": {
+              "texture": "#port",
+              "uv": [
+                4.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "east": {
+              "texture": "#port"
+            },
+            "north": {
+              "texture": "#port",
+              "uv": [
+                0.0,
+                3.0,
+                0.5,
+                11.0
+              ]
+            },
+            "south": {
+              "texture": "#port"
+            },
+            "up": {
+              "texture": "#port",
+              "uv": [
+                4.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "west": {
+              "texture": "#port"
+            }
+          },
+          "from": [
+            0,
+            5,
+            4
+          ],
+          "to": [
+            0.5,
+            13,
+            12
+          ]
+        },
+        {
+          "faces": {
+            "down": {
+              "texture": "#port",
+              "uv": [
+                4.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "east": {
+              "texture": "#port"
+            },
+            "north": {
+              "texture": "#port"
+            },
+            "south": {
+              "texture": "#port",
+              "uv": [
+                0.0,
+                3.0,
+                0.5,
+                11.0
+              ]
+            },
+            "up": {
+              "texture": "#port",
+              "uv": [
+                4.0,
+                0.0,
+                12.0,
+                0.5
+              ]
+            },
+            "west": {
+              "texture": "#port"
+            }
+          },
+          "from": [
+            15.5,
+            5,
+            4
+          ],
+          "to": [
+            16,
+            13,
+            12
+          ]
         }
       ],
       "render_type": "minecraft:cutout",
@@ -295,23 +434,107 @@
               },
               "texture": "#led",
               "uv": [
-                0.0,
-                0.0,
-                16.0,
-                16.0
+                0.5,
+                2.0,
+                3.5,
+                12.0
               ]
             }
           },
           "from": [
             0.5,
             4,
-            1.48
+            1.43
+          ],
+          "shade": false,
+          "to": [
+            3.5,
+            14,
+            1.45
+          ]
+        },
+        {
+          "faces": {
+            "north": {
+              "neoforge_data": {
+                "block_light": 15,
+                "sky_light": 15
+              },
+              "texture": "#led",
+              "uv": [
+                3.8,
+                2.0,
+                5.2,
+                12.0
+              ]
+            }
+          },
+          "from": [
+            3.8,
+            4,
+            1.43
+          ],
+          "shade": false,
+          "to": [
+            5.2,
+            14,
+            1.45
+          ]
+        },
+        {
+          "faces": {
+            "north": {
+              "neoforge_data": {
+                "block_light": 15,
+                "sky_light": 15
+              },
+              "texture": "#led",
+              "uv": [
+                10.8,
+                2.0,
+                12.2,
+                12.0
+              ]
+            }
+          },
+          "from": [
+            10.8,
+            4,
+            1.43
+          ],
+          "shade": false,
+          "to": [
+            12.2,
+            14,
+            1.45
+          ]
+        },
+        {
+          "faces": {
+            "north": {
+              "neoforge_data": {
+                "block_light": 15,
+                "sky_light": 15
+              },
+              "texture": "#led",
+              "uv": [
+                12.5,
+                2.0,
+                15.5,
+                12.0
+              ]
+            }
+          },
+          "from": [
+            12.5,
+            4,
+            1.43
           ],
           "shade": false,
           "to": [
             15.5,
             14,
-            1.5
+            1.45
           ]
         }
       ],

@@ -11,7 +11,7 @@ Documentação técnica e guia completo de mecânicas, blocos, itens, fluidos, q
 | Propriedade | Valor |
 | :--- | :--- |
 | **Mod ID** | `mekanism_biosynthesis` |
-| **Versão** | `1.1.0` (MC `1.21.1` · NeoForge `21.1+` · Mekanism `10.7.19+`) |
+| **Versão** | `1.1.1` (MC `1.21.1` · NeoForge `21.1+` · Mekanism `10.7.19+`) |
 | **Pacote Base** | `com.biosynthesis.mekanism_biosynthesis` |
 | **Java** | Java 21 LTS |
 | **Integrações** | JEI (`jei`), Just Enough Mekanism Multiblocks (`jei_mekanism_multiblocks`), MekaSuit Modules |
@@ -150,10 +150,10 @@ Consome **`100 mB Spent Nuclear Waste`** (ou **`0,5 Sv` de radiação ambiente**
 # Datagen + Build do .jar (Java 21 LTS)
 .\build_mod.bat
 
-# Rodar suíte de GameTests (23 testes automatizados)
+# Rodar suíte de GameTests (26 testes automatizados)
 $env:JAVA_HOME = 'C:\Users\amadeus\AppData\Roaming\PrismLauncher\java\java-runtime-delta'
 .\gradlew.bat runGameTestServer --no-daemon
 ```
 
-- **Artefato gerado**: `build/libs/mekanism_biosynthesis-1.21.1-1.1.0.jar`
+- **Artefato gerado**: `build/libs/mekanism_biosynthesis-1.21.1-1.1.1.jar`
 - **Pasta de instalação no Prism Launcher**: `C:\Users\amadeus\AppData\Roaming\PrismLauncher\instances\1.21.1(2)\minecraft\mods\`

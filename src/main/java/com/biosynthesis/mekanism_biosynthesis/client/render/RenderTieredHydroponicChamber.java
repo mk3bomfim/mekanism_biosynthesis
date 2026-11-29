@@ -3,6 +3,7 @@ package com.biosynthesis.mekanism_biosynthesis.client.render;
 
 import com.biosynthesis.mekanism_biosynthesis.common.tile.machine.advanced.TileEntityTieredHydroponicChamber;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -24,20 +25,20 @@ public class RenderTieredHydroponicChamber<T extends TileEntityTieredHydroponicC
             { 0.50D, 0.68D }
     };
     private static final double[][] OFFSETS_5 = {
-            { 0.27D, 0.28D },
-            { 0.73D, 0.28D },
+            { 0.28D, 0.28D },
+            { 0.72D, 0.28D },
             { 0.50D, 0.50D },
-            { 0.27D, 0.72D },
-            { 0.73D, 0.72D }
+            { 0.28D, 0.72D },
+            { 0.72D, 0.72D }
     };
     private static final double[][] OFFSETS_7 = {
-            { 0.33D, 0.24D },
-            { 0.67D, 0.24D },
-            { 0.22D, 0.50D },
+            { 0.33D, 0.28D },
+            { 0.67D, 0.28D },
+            { 0.28D, 0.50D },
             { 0.50D, 0.50D },
-            { 0.78D, 0.50D },
-            { 0.33D, 0.76D },
-            { 0.67D, 0.76D }
+            { 0.72D, 0.50D },
+            { 0.33D, 0.72D },
+            { 0.67D, 0.72D }
     };
 
     public RenderTieredHydroponicChamber(BlockEntityRendererProvider.Context context) {
@@ -55,11 +56,13 @@ public class RenderTieredHydroponicChamber<T extends TileEntityTieredHydroponicC
         boolean active = tile.getActive();
         long gameTime = tile.getLevel() == null ? 0L : tile.getLevel().getGameTime();
         float time = gameTime + partialTick;
-        int renderLight = active ? LightTexture.FULL_BRIGHT : packedLight;
+        int renderLight = active
+                ? LightTexture.FULL_BRIGHT
+                : (tile.getLevel() != null ? LevelRenderer.getLightColor(tile.getLevel(), tile.getBlockPos().above()) : packedLight);
 
         int lanes = tile.getLaneCount();
         double[][] offsets = lanes >= 7 ? OFFSETS_7 : (lanes >= 5 ? OFFSETS_5 : OFFSETS_3);
-        float maxScale = lanes >= 7 ? 0.38F : (lanes >= 5 ? 0.46F : 0.58F);
+        float maxScale = lanes >= 7 ? 0.28F : (lanes >= 5 ? 0.34F : 0.42F);
 
         poseStack.pushPose();
         BioRenderUtil.applyFacingRotation(poseStack, tile.getBlockState());

@@ -58,6 +58,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -915,6 +917,80 @@ public final class BioGameTests {
                     "Expected >= 4 bonus Humic Compost every 2 cycles, got " + compost
             );
         });
+    }
+
+    @GameTest(template = "empty")
+    public static void tieredMachinesHaveNonFullShapesAndNoOcclusion(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos absPos = helper.absolutePos(CENTER_POS);
+        Block[] machines = new Block[] {
+                BioBlocks.PYROLYTIC_RETORT.get(),
+                BioBlocks.MICROBIAL_FERMENTER.get(),
+                BioBlocks.NITROGEN_FIXER.get(),
+                BioBlocks.ADVANCED_PYROLYTIC_RETORT.get(),
+                BioBlocks.ELITE_PYROLYTIC_RETORT.get(),
+                BioBlocks.ULTIMATE_PYROLYTIC_RETORT.get(),
+                BioBlocks.ADVANCED_MICROBIAL_FERMENTER.get(),
+                BioBlocks.ELITE_MICROBIAL_FERMENTER.get(),
+                BioBlocks.ULTIMATE_MICROBIAL_FERMENTER.get(),
+                BioBlocks.ADVANCED_NITROGEN_FIXER.get(),
+                BioBlocks.ELITE_NITROGEN_FIXER.get(),
+                BioBlocks.ULTIMATE_NITROGEN_FIXER.get()
+        };
+        for (Block block : machines) {
+            helper.setBlock(CENTER_POS, block);
+            BlockState state = level.getBlockState(absPos);
+            helper.assertFalse(state.canOcclude(), "Expected noOcclusion on " + block);
+            VoxelShape shape = state.getShape(level, absPos);
+            helper.assertFalse(Shapes.block().equals(shape), "Expected non-full VoxelShape on " + block);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void hydroponicBoundingCapabilityTopOnlyAndRotatedShape(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos absPos = helper.absolutePos(CENTER_POS);
+        placeMachine(helper, CENTER_POS, BioBlocks.HYDROPONIC_CHAMBER.get());
+        BlockState state = level.getBlockState(absPos);
+        VoxelShape shape = state.getShape(level, absPos);
+        helper.assertFalse(Shapes.block().equals(shape), "Expected non-full VoxelShape on Hydroponic Chamber");
+
+        BlockPos abovePos = absPos.above();
+        helper.assertTrue(
+                level.getCapability(Capabilities.FluidHandler.BLOCK, abovePos, Direction.UP) != null,
+                "Expected FluidHandler capability on top of Hydroponic Chamber bounding block"
+        );
+        for (Direction side : new Direction[] { Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN }) {
+            helper.assertTrue(
+                    level.getCapability(Capabilities.FluidHandler.BLOCK, abovePos, side) == null,
+                    "Expected no FluidHandler capability on bounding side " + side
+            );
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void eliteHydroponicUpgradesToUltimatePreservingBounding(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos absPos = helper.absolutePos(CENTER_POS);
+        placeMachine(helper, CENTER_POS, BioBlocks.ELITE_HYDROPONIC_CHAMBER.get());
+
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack installer = new ItemStack(MekanismItems.ULTIMATE_TIER_INSTALLER.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, installer);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(absPos), Direction.NORTH, absPos, false);
+        installer.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+
+        helper.assertTrue(
+                level.getBlockState(absPos).is(BioBlocks.ULTIMATE_HYDROPONIC_CHAMBER.get()),
+                "Expected Elite Hydroponic Chamber to upgrade to Ultimate"
+        );
+        helper.assertTrue(
+                level.getCapability(Capabilities.FluidHandler.BLOCK, absPos.above(), Direction.UP) != null,
+                "Expected bounding block top capability preserved after upgrade"
+        );
+        helper.succeed();
     }
 
     private static int countSlotItems(java.util.List<? extends mekanism.api.inventory.IInventorySlot> slots, Item item) {

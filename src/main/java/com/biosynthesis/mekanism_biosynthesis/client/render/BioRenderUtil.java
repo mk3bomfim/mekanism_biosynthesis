@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import org.joml.Matrix4f;
 
 /**
  * Shared 3D BER rendering utilities for Bio-Synthesis animated machines.
@@ -65,28 +64,28 @@ public final class BioRenderUtil {
             int light, int overlay
     ) {
         VertexConsumer vc = bufferSource.getBuffer(renderType);
-        Matrix4f mat = poseStack.last().pose();
+        PoseStack.Pose pose = poseStack.last();
         float u0 = sprite.getU0();
         float u1 = sprite.getU1();
         float v0 = sprite.getV0();
         float v1 = sprite.getV1();
 
         // Down (-Y)
-        addQuad(vc, mat, minX, minY, maxZ, maxX, minY, maxZ, maxX, minY, minZ, minX, minY, minZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 0, -1, 0);
+        addQuad(vc, pose, minX, minY, minZ, maxX, minY, minZ, maxX, minY, maxZ, minX, minY, maxZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 0, -1, 0);
         // Up (+Y)
-        addQuad(vc, mat, minX, maxY, minZ, maxX, maxY, minZ, maxX, maxY, maxZ, minX, maxY, maxZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 0, 1, 0);
+        addQuad(vc, pose, minX, maxY, maxZ, maxX, maxY, maxZ, maxX, maxY, minZ, minX, maxY, minZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 0, 1, 0);
         // North (-Z)
-        addQuad(vc, mat, maxX, minY, minZ, maxX, maxY, minZ, minX, maxY, minZ, minX, minY, minZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 0, 0, -1);
+        addQuad(vc, pose, minX, minY, minZ, minX, maxY, minZ, maxX, maxY, minZ, maxX, minY, minZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 0, 0, -1);
         // South (+Z)
-        addQuad(vc, mat, minX, minY, maxZ, minX, maxY, maxZ, maxX, maxY, maxZ, maxX, minY, maxZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 0, 0, 1);
+        addQuad(vc, pose, maxX, minY, maxZ, maxX, maxY, maxZ, minX, maxY, maxZ, minX, minY, maxZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 0, 0, 1);
         // West (-X)
-        addQuad(vc, mat, minX, minY, minZ, minX, maxY, minZ, minX, maxY, maxZ, minX, minY, maxZ, u0, v0, u1, v1, r, g, b, a, light, overlay, -1, 0, 0);
+        addQuad(vc, pose, minX, minY, maxZ, minX, maxY, maxZ, minX, maxY, minZ, minX, minY, minZ, u0, v0, u1, v1, r, g, b, a, light, overlay, -1, 0, 0);
         // East (+X)
-        addQuad(vc, mat, maxX, minY, maxZ, maxX, maxY, maxZ, maxX, maxY, minZ, maxX, minY, minZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 1, 0, 0);
+        addQuad(vc, pose, maxX, minY, minZ, maxX, maxY, minZ, maxX, maxY, maxZ, maxX, minY, maxZ, u0, v0, u1, v1, r, g, b, a, light, overlay, 1, 0, 0);
     }
 
     private static void addQuad(
-            VertexConsumer vc, Matrix4f mat,
+            VertexConsumer vc, PoseStack.Pose pose,
             float x0, float y0, float z0,
             float x1, float y1, float z1,
             float x2, float y2, float z2,
@@ -96,10 +95,10 @@ public final class BioRenderUtil {
             int light, int overlay,
             float nx, float ny, float nz
     ) {
-        vc.addVertex(mat, x0, y0, z0).setColor(r, g, b, a).setUv(u0, v1).setOverlay(overlay).setLight(light).setNormal(nx, ny, nz);
-        vc.addVertex(mat, x1, y1, z1).setColor(r, g, b, a).setUv(u0, v0).setOverlay(overlay).setLight(light).setNormal(nx, ny, nz);
-        vc.addVertex(mat, x2, y2, z2).setColor(r, g, b, a).setUv(u1, v0).setOverlay(overlay).setLight(light).setNormal(nx, ny, nz);
-        vc.addVertex(mat, x3, y3, z3).setColor(r, g, b, a).setUv(u1, v1).setOverlay(overlay).setLight(light).setNormal(nx, ny, nz);
+        vc.addVertex(pose, x0, y0, z0).setColor(r, g, b, a).setUv(u0, v1).setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
+        vc.addVertex(pose, x1, y1, z1).setColor(r, g, b, a).setUv(u0, v0).setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
+        vc.addVertex(pose, x2, y2, z2).setColor(r, g, b, a).setUv(u1, v0).setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
+        vc.addVertex(pose, x3, y3, z3).setColor(r, g, b, a).setUv(u1, v1).setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
     }
 
     public static void renderGrowingSeed(

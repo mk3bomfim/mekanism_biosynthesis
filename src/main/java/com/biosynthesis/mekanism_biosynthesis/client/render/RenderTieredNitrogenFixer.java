@@ -23,11 +23,9 @@ import org.jetbrains.annotations.NotNull;
 public class RenderTieredNitrogenFixer<T extends TileEntityTieredNitrogenFixer> implements BlockEntityRenderer<T> {
 
     private static final ResourceLocation ADV_CHASSIS = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/advanced/advanced_chassis");
-    private static final ResourceLocation ADV_GLOW = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/advanced/advanced_led");
     private static final ResourceLocation ELITE_CHASSIS = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/elite/elite_chassis");
-    private static final ResourceLocation ELITE_GLOW = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/elite/elite_led");
     private static final ResourceLocation ULT_CHASSIS = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/ultimate/ultimate_chassis");
-    private static final ResourceLocation ULT_GLOW = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/ultimate/ultimate_led");
+    private static final ResourceLocation GLOW_CORE = ResourceLocation.fromNamespaceAndPath(MekaBioSynthesis.MOD_ID, "block/tier_glow_core");
 
     public RenderTieredNitrogenFixer(BlockEntityRendererProvider.Context context) {
     }
@@ -51,7 +49,7 @@ public class RenderTieredNitrogenFixer<T extends TileEntityTieredNitrogenFixer> 
         float speed = active ? (float) tile.getEffectiveSpeedMultiplier() : 0.0F;
 
         TextureAtlasSprite chassis = BioRenderUtil.getBlockSprite(ultimate ? ULT_CHASSIS : (elite ? ELITE_CHASSIS : ADV_CHASSIS));
-        TextureAtlasSprite glow = BioRenderUtil.getBlockSprite(ultimate ? ULT_GLOW : (elite ? ELITE_GLOW : ADV_GLOW));
+        TextureAtlasSprite glow = BioRenderUtil.getBlockSprite(GLOW_CORE);
         RenderType cutout = RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS);
         RenderType translucent = RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS);
 
@@ -61,16 +59,27 @@ public class RenderTieredNitrogenFixer<T extends TileEntityTieredNitrogenFixer> 
         float ringHeight = rings >= 7 ? 0.65F / 16.0F : (rings >= 5 ? 0.8F / 16.0F : 1.1F / 16.0F);
         float pitch = rings >= 7 ? 1.25F / 16.0F : (rings >= 5 ? 1.7F / 16.0F : 2.5F / 16.0F);
         float startY = (rings >= 7 ? 4.7F : (rings >= 5 ? 5.0F : 6.0F)) / 16.0F;
+        float maxStroke = rings >= 7 ? 0.024F : 0.04F;
+        float rr = ultimate ? 0.72F : (elite ? 0.18F : 0.82F);
+        float rg = ultimate ? 0.36F : (elite ? 0.82F : 0.16F);
+        float rb = ultimate ? 0.86F : (elite ? 0.88F : 0.22F);
         for (int i = 0; i < rings; i++) {
-            float stroke = active ? Mth.sin(time * 0.28F * speed + i * ((float) (Math.PI * 2.0D) / rings)) * 0.04F : 0.0F;
+            float stroke = active ? Mth.sin(time * 0.28F * speed + i * ((float) (Math.PI * 2.0D) / rings)) * maxStroke : 0.0F;
             float baseY = startY + i * pitch + stroke;
+            float topY = baseY + ringHeight;
+            // 4 hollow frame bars (outer 4.2..11.8, inner 5.6..10.4)
             BioRenderUtil.renderTintedBox(poseStack, bufferSource, cutout, chassis,
-                    3.2F / 16.0F, baseY, 3.2F / 16.0F,
-                    12.8F / 16.0F, baseY + ringHeight, 12.8F / 16.0F,
-                    ultimate ? 0.72F : (elite ? 0.18F : 0.82F),
-                    ultimate ? 0.36F : (elite ? 0.82F : 0.16F),
-                    ultimate ? 0.86F : (elite ? 0.88F : 0.22F),
-                    1.0F, packedLight, packedOverlay);
+                    4.2F / 16.0F, baseY, 4.2F / 16.0F, 11.8F / 16.0F, topY, 5.6F / 16.0F,
+                    rr, rg, rb, 1.0F, packedLight, packedOverlay);
+            BioRenderUtil.renderTintedBox(poseStack, bufferSource, cutout, chassis,
+                    4.2F / 16.0F, baseY, 10.4F / 16.0F, 11.8F / 16.0F, topY, 11.8F / 16.0F,
+                    rr, rg, rb, 1.0F, packedLight, packedOverlay);
+            BioRenderUtil.renderTintedBox(poseStack, bufferSource, cutout, chassis,
+                    4.2F / 16.0F, baseY, 5.6F / 16.0F, 5.6F / 16.0F, topY, 10.4F / 16.0F,
+                    rr, rg, rb, 1.0F, packedLight, packedOverlay);
+            BioRenderUtil.renderTintedBox(poseStack, bufferSource, cutout, chassis,
+                    10.4F / 16.0F, baseY, 5.6F / 16.0F, 11.8F / 16.0F, topY, 10.4F / 16.0F,
+                    rr, rg, rb, 1.0F, packedLight, packedOverlay);
         }
 
         poseStack.pushPose();

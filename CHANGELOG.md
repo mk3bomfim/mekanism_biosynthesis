@@ -4,6 +4,25 @@ All notable changes to **Mekanism: Bio-Synthesis** (`mekanism_biosynthesis`, Min
 
 ---
 
+## [1.1.1] — Tier 2–4 Model, VoxelShape & Renderer Polish
+
+### Fixed
+- **Tier 2–4 Model Z-Fighting & Coplanar Overlap (`BioBlockStateProvider`):**
+  - Eliminated coplanar quad fighting and overlapping casing geometry across all 12 `Advanced`, `Elite`, and `Ultimate` machine models (`pyrolytic_retort`, `microbial_fermenter`, `hydroponic_chamber`, `nitrogen_fixer`), recessed inner backplates, normalized `bioreactor_glass` and lamp UVs, and added `.cullface` on flush outer faces.
+  - Cut transparent hearth windows (`px 4..11, 5..11`) into `{advanced,elite,ultimate}_pyrolytic_front[_active].png` so the internal animated BER hearth renders cleanly without clipping.
+- **VoxelShapes, Occlusion & `1x2x1` Bounding Delegation (`BioBlocks`, `BioBlockTypes`, `TileEntity*HydroponicChamber`):**
+  - Added `.noOcclusion()` to all sculpted Tier 1–4 machines in `BioBlocks` to prevent adjacent face culling artifacts.
+  - Added horizontally rotated `VoxelShape[4]` bounds (`EnumUtils.HORIZONTAL_DIRECTIONS` + `VoxelShapeUtils.setShape`) across `SINGLE_MACHINE_SHAPE`, per-tier machine shapes, and `HYDROPONIC_SHAPE`.
+  - Tightened `isOffsetCapabilityDisabled` on `TileEntityHydroponicChamber` and `TileEntityTieredHydroponicChamber` so the `(0, 1, 0)` bounding block delegates only `Direction.UP` (and `null`) side capabilities.
+- **BlockEntityRenderer Winding, Sprites & Clipping (`BioRenderUtil`, `RenderTiered*`):**
+  - Fixed outward cube face winding and positive-Y UV orientation in `BioRenderUtil`, switched active glow passes to `RenderType.eyes` backed by a dedicated `16x16` `tier_glow_core.png` sprite, and aligned/clamped animated BER geometry across `RenderTieredPyrolyticRetort`, `RenderTieredMicrobialFermenter`, `RenderTieredHydroponicChamber` (with `pos.above()` idle light sampling), and `RenderTieredNitrogenFixer`.
+
+### Changed
+- **Distinct Tier 2 / Tier 3 / Tier 4 Silhouettes:** Added zero-overlap architectural details differentiating `Elite` (rear exhaust stacks, side cooling ribs, mid-height brace rails, intake fins) and `Ultimate` (upper cross-gantry bridges, front upper visors, crown fins) from `Advanced`.
+- **Automated Verification:** Expanded the NeoForge GameTest suite to `26` automated server tests covering non-full rotated `VoxelShape`s, `.noOcclusion()`, top-only Hydroponic bounding delegation, and `Elite -> Ultimate` bounding preservation; bumped mod version to `1.21.1-1.1.1`.
+
+---
+
 ## [1.1.0] — Ultimate Machine Tier
 
 ### Added
